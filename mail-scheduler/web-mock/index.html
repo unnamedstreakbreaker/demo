@@ -146,6 +146,14 @@ tbody tr{cursor:pointer}
 .task .acts{display:flex;gap:6px;flex-wrap:wrap}
 .task.done b{text-decoration:line-through;color:var(--mute)}
 .addbar{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:14px}
+.profs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.prof{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:14px;align-items:center;background:linear-gradient(90deg,var(--mist),var(--bg) 60%)}
+.prof .av{width:52px;height:52px;font-size:20px}
+.prof h4{font-size:19px}
+.prof .nums{display:flex;gap:18px;margin-top:4px;flex-wrap:wrap}
+.prof .nums span{font-size:13px;color:var(--mute)}
+.prof .nums b{display:block;font:700 20px/1.1 "Space Grotesk",sans-serif;color:var(--ink)}
+@media(max-width:600px){.profs{grid-template-columns:minmax(0,1fr)}}
 .rem{border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0 40px}
 .rem h3{font-size:17px;margin-bottom:8px}
 .dialog{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;padding:16px;z-index:9}
@@ -175,7 +183,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:13px;color
 <!-- HOME -->
 <section class="view" id="v-home">
   <div class="hero"><div class="wrap">
-    <h1 id="greet">Good evening, Sivamani</h1>
+    <h1 id="greet">Good evening, Aashriha &amp; Revati</h1>
     <p>Send and schedule mails or meetings, build newsletters from your inbox, and keep the team's work on track.</p>
     <div class="stats">
       <div class="stat"><b id="sMail">0</b><span>mails &amp; invites queued</span></div>
@@ -272,6 +280,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:13px;color
 <!-- TRACKER -->
 <section class="view" id="v-tracker"><div class="wrap">
   <div class="head"><h2>Team Tracker</h2><div class="people" id="tPeople"></div></div>
+  <div class="profs" id="tProfs"></div>
   <form class="addbar" id="tForm">
     <div class="t"><label class="l" for="tTitle">New task</label><input id="tTitle" placeholder="e.g. Share Q4 access review list" required></div>
     <div><label class="l" for="tOwner">Owner</label><select id="tOwner"></select></div>
@@ -312,12 +321,12 @@ Priya,priya.dm@company.com,Sneha Rao,100567,sneha.rao@company.com,2026-11-28 09:
 Kiran,kiran.dm@company.com,Mahesh Varma,100912,mahesh.varma@company.com,
 Lakshmi,lakshmi.dm@company.com,Divya Reddy,101045,divya.reddy@company.com,2026-11-30 10:00`;
 const mTpls={mail:[
- {name:'Employee details',subject:'Employee details - {EmpName} ({EmpID})',body:'Hi {DMName},\n\nPlease find the details below:\nEmployee: {EmpName}\nEmp ID: {EmpID}\n\nRegards,\nSivamani'},
- {name:'Reminder',subject:'Reminder: action needed for {EmpName}',body:'Hi {DMName},\n\nThis is a gentle reminder regarding {EmpName} ({EmpID}).\nPlease take the required action at the earliest.\n\nRegards,\nSivamani'},
- {name:'Onboarding welcome',subject:'Welcome aboard, {EmpName}',body:'Hi {DMName},\n\n{EmpName} ({EmpID}) joins your team this week. I have copied them here so you can connect directly.\n\nRegards,\nSivamani'}],
+ {name:'Employee details',subject:'Employee details - {EmpName} ({EmpID})',body:'Hi {DMName},\n\nPlease find the details below:\nEmployee: {EmpName}\nEmp ID: {EmpID}\n\nRegards,\nAashriha'},
+ {name:'Reminder',subject:'Reminder: action needed for {EmpName}',body:'Hi {DMName},\n\nThis is a gentle reminder regarding {EmpName} ({EmpID}).\nPlease take the required action at the earliest.\n\nRegards,\nAashriha'},
+ {name:'Onboarding welcome',subject:'Welcome aboard, {EmpName}',body:'Hi {DMName},\n\n{EmpName} ({EmpID}) joins your team this week. I have copied them here so you can connect directly.\n\nRegards,\nAashriha'}],
 meet:[
- {name:'1:1 connect',subject:'1:1 connect - {EmpName} & {DMName}',body:'Hi {DMName},\n\nSetting up a quick connect with {EmpName} ({EmpID}) to align on current priorities.\n\nAgenda:\n- Current work and blockers\n- Next steps\n\nRegards,\nSivamani'},
- {name:'Onboarding sync',subject:'Onboarding sync - {EmpName}',body:'Hi {DMName},\n\nA short onboarding sync for {EmpName} to walk through access, tools and the first week plan.\n\nRegards,\nSivamani'}]};
+ {name:'1:1 connect',subject:'1:1 connect - {EmpName} & {DMName}',body:'Hi {DMName},\n\nSetting up a quick connect with {EmpName} ({EmpID}) to align on current priorities.\n\nAgenda:\n- Current work and blockers\n- Next steps\n\nRegards,\nAashriha'},
+ {name:'Onboarding sync',subject:'Onboarding sync - {EmpName}',body:'Hi {DMName},\n\nA short onboarding sync for {EmpName} to walk through access, tools and the first week plan.\n\nRegards,\nAashriha'}]};
 let rows=[],cols=[],cur=0,mType='mail',mWhen='now',pending=null;
 function parseCSV(text){const out=[];let row=[],f='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c=='"'){if(text[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&text[i+1]=='\n')i++;row.push(f);out.push(row);row=[];f=''}else f+=c}if(f||row.length){row.push(f);out.push(row)}return out.filter(r=>r.some(v=>v.trim()))}
 function mLoad(text,name){const a=parseCSV(text.replace(/^﻿/,''));if(a.length<2){$('mName').textContent='No data rows found';return}cols=a[0].map(h=>h.trim());if(!cols.some(c=>c.toLowerCase()=='dmemail')){$('mName').textContent='Needs a DMEmail column';return}rows=a.slice(1).map(r=>Object.fromEntries(cols.map((c,i)=>[c.toLowerCase(),(r[i]||'').trim()])));cur=0;$('mName').textContent=`${name} · ${rows.length} rows`;mRender()}
@@ -421,7 +430,7 @@ $('nGen').addEventListener('click',()=>{if(!srcs.length){toast('Add a source fir
 $('nCopy').addEventListener('click',async()=>{if(!nOn){toast('Generate it first');return}try{await navigator.clipboard.writeText(`<div style="font-family:Arial,sans-serif;max-width:640px">${nBuild()}</div>`);toast('HTML copied - paste into Outlook')}catch(e){toast('Copy was blocked by the browser')}});
 
 /* ---------- TRACKER ---------- */
-const P=[{id:'a',name:'Sivamani'},{id:'b',name:'Anitha'}];
+const P=[{id:'a',name:'Aashriha'},{id:'b',name:'Revati'}];
 const H=h=>{const d=new Date();d.setMinutes(0,0,0);d.setHours(d.getHours()+h);return d.getTime()};
 let tasks=store.get('tasks',null)||[
  {id:1,title:'Prepare WorkDesk demo for review',owner:'a',due:H(20),pri:'High',st:'todo'},
@@ -436,6 +445,8 @@ function dueTag(t){if(t.st=='done')return'<span class="tag m">Done</span>';const
 function tRender(){
   store.set('tasks',tasks);
   $('tPeople').innerHTML=[{id:'all',name:'Both'},...P].map(p=>`<button class="who ${who==p.id?'on':''}" data-w="${p.id}">${p.id=='all'?'<span class="av" style="background:var(--mist);color:var(--td)">2</span>':`<span class="av ${p.id=='b'?'b':''}">${esc(p.name[0])}</span>`}${esc(p.name)} <span class="note">${tasks.filter(t=>t.st!='done'&&(p.id=='all'||t.owner==p.id)).length}</span></button>`).join('');
+  const eod=new Date();eod.setHours(23,59,59,999);
+  $('tProfs').innerHTML=P.map(p=>{const mine=tasks.filter(t=>t.owner==p.id),open=mine.filter(t=>t.st!='done');return`<div class="prof"><span class="av ${p.id=='b'?'b':''}">${esc(p.name[0])}</span><div><h4>${esc(p.name)}</h4><div class="nums"><span><b>${open.length}</b>open</span><span><b>${open.filter(t=>t.due&&t.due<=eod.getTime()).length}</b>due today</span><span><b>${open.filter(t=>t.due&&t.due<Date.now()).length}</b>overdue</span><span><b>${mine.filter(t=>t.st=='done').length}</b>done</span></div></div></div>`}).join('');
   const vis=tasks.filter(t=>who=='all'||t.owner==who);
   $('tBoard').innerHTML=COLS.map((c,ci)=>{const l=vis.filter(t=>t.st==c.k).sort((x,y)=>(x.due||9e15)-(y.due||9e15));return`<div class="col"><h4>${c.n}<span>${l.length}</span></h4>${l.map(t=>`<div class="task ${t.owner=='b'?'b':''} ${t.st=='done'?'done':''}"><b>${esc(t.title)}</b><div class="meta"><span class="av ${t.owner=='b'?'b':''}" style="width:22px;height:22px;font-size:11px">${esc(nm(t.owner)[0])}</span>${esc(nm(t.owner))}${t.pri=='High'?' · <span style="color:var(--warn);font-weight:600">High</span>':''}</div><div class="meta">${dueTag(t)}</div><div class="acts">${ci>0?`<button class="sm" data-mv="${t.id}" data-d="-1">← ${COLS[ci-1].n}</button>`:''}${ci<2?`<button class="sm" data-mv="${t.id}" data-d="1">${COLS[ci+1].n} →</button>`:''}<button class="sm" data-del="${t.id}" aria-label="Delete task">Delete</button></div></div>`).join('')||'<div class="empty">Nothing here</div>'}</div>`}).join('');
   const up=tasks.filter(t=>t.st!='done'&&t.due).sort((a,b)=>a.due-b.due).slice(0,6);
@@ -451,7 +462,7 @@ $('tForm').addEventListener('submit',e=>{e.preventDefault();const title=$('tTitl
 
 /* ---------- HOME ---------- */
 function renderHome(){
-  const h=new Date().getHours();$('greet').textContent=`Good ${h<12?'morning':h<17?'afternoon':'evening'}, Sivamani`;
+  const h=new Date().getHours();$('greet').textContent=`Good ${h<12?'morning':h<17?'afternoon':'evening'}, Aashriha & Revati`;
   $('sMail').textContent=stats.mail;$('sNews').textContent=stats.news;
   const open=tasks.filter(t=>t.st!='done');$('sTask').textContent=open.length;
   const e=new Date();e.setHours(23,59,59,999);$('sDue').textContent=open.filter(t=>t.due&&t.due<=e.getTime()).length;
