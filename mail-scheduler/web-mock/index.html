@@ -3,260 +3,468 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mail Scheduler Mock</title>
+<title>WorkDesk Mock</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm, shipped desktop utility - office work, precise
-   IDEA: an Outlook-style compose window fed by a mail-merge sheet
-   PICTURE: the working app itself - steps left, live mail preview right
-   COLOUR and TYPE: white, ink, signal green band; Space Grotesk + Inter
-   LAYOUT: modest title, app window full width, stacks below 900px */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f5ee);--mute:light-dark(#5b6170,#9db3a6);--line:light-dark(#e3e6ea,#1d3328);--panel:light-dark(#f7f8f9,#0c1d14);--mist:light-dark(#eafaf2,#0f2a1c);--g:#00a862;--gd:light-dark(#007a47,#4fd69a);--warn:light-dark(#a15c00,#f0b45a)}
+/* VOICE: calm, confident office suite - looks shipped, not a prototype
+   IDEA: a team desk with three working tools, each a real window
+   PICTURE: teal home band with live stats, three dashboard cards with mini previews; each tool is the picture of its own view
+   COLOUR and TYPE: white, deep ink, teal #0d9488 everywhere as the accent and the home band; Space Grotesk + Inter
+   LAYOUT: top nav, hash routes (#mailer #newsletter #tracker), two-column tools stacking under 900px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071514);--ink:light-dark(#0b1414,#e6f4f2);--mute:light-dark(#56676a,#93b1ad);--line:light-dark(#e1e8e8,#17302e);--panel:light-dark(#f5f9f9,#0b201e);--mist:light-dark(#e3f5f3,#0e2b29);--t:#0d9488;--td:light-dark(#0b6f67,#4fd1c5);--deep:light-dark(#0a4f4a,#0a2f2c);--warn:light-dark(#b45309,#f5b453)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;margin:0}
-.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
-.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between}
-h1{font-size:clamp(28px,4vw,40px);line-height:1.05;text-wrap:balance;font-weight:700}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;margin:0;font-weight:500}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:8px;min-height:60px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font:700 19px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--t);display:grid;place-items:center}
+.logo i::after{content:"";width:10px;height:10px;border:2.5px solid #fff;border-radius:3px}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs a{flex:none;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;padding:8px 12px;border-radius:9px;min-height:40px;display:flex;align-items:center}
+.tabs a.on{background:var(--mist);color:var(--td)}
+.view{display:none}.view.on{display:block}
+.hero{background:var(--t);color:#fff;padding:clamp(28px,4vw,52px) 0}
+.hero h1{font-size:clamp(32px,5vw,48px);line-height:1.05;text-wrap:balance}
+.hero p{margin:8px 0 0;opacity:.9;max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font:700 clamp(26px,4vw,36px)/1.1 "Space Grotesk",sans-serif}
+.stat span{font-size:14px;opacity:.9}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:28px 0 18px}
+.card{border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s;background:var(--bg)}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(13,148,136,.55);border-color:var(--t);outline:none}
+.art{height:170px;background:var(--mist);position:relative;overflow:hidden;padding:18px}
+.cbody{padding:16px 18px 18px;display:grid;gap:6px;flex:1}
+.cbody h3{font-size:21px}
+.cbody p{margin:0;color:var(--mute);font-size:15px}
+.cfoot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:14px;color:var(--td);font-weight:600}
+.env{background:var(--bg);border-radius:10px;padding:8px 10px;display:flex;align-items:center;gap:8px;font-size:12.5px;margin-bottom:8px;box-shadow:0 6px 14px -10px rgba(0,0,0,.3)}
+.env:nth-child(2){margin-left:18px}.env:nth-child(3){margin-left:36px;opacity:.85}
+.dot{width:22px;height:22px;border-radius:50%;background:var(--t);flex:none}
+.ln{height:7px;border-radius:4px;background:var(--line);flex:1}
+.pill{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--t);color:#fff;white-space:nowrap}
+.page{background:var(--bg);width:62%;margin:0 auto;height:150px;border-radius:8px;box-shadow:0 10px 24px -14px rgba(0,0,0,.35);padding:10px;display:grid;gap:6px;align-content:start}
+.page .mast{height:24px;border-radius:5px;background:var(--t)}
+.page .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}.page .two i{height:36px;border-radius:5px;background:var(--mist);display:block}
+.kb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;height:100%}
+.kb div{background:var(--bg);border-radius:9px;padding:7px;display:grid;gap:6px;align-content:start}
+.kb i{display:block;height:20px;border-radius:5px;background:var(--mist);border-left:3px solid var(--t)}
+.kb i.b{border-left-color:var(--deep)}
+.recent{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:40px}
+.recent h3{font-size:18px;margin-bottom:8px}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.feed li{display:flex;gap:10px;align-items:baseline;font-size:15px;padding:6px 0;border-bottom:1px solid var(--line)}
+.feed li:last-child{border:0}
+.feed time{color:var(--mute);font-size:13px;white-space:nowrap;min-width:64px}
+.head{padding:24px 0 14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:end}
+.head h2{font-size:clamp(28px,4vw,38px);line-height:1.05}
 .note{font-size:13px;color:var(--mute)}
-.win{margin-top:18px;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 50px -30px rgba(0,0,0,.35);max-width:1240px}
-.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--g);color:#fff;font-weight:600}
-.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.55);display:block}
-.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
-.left{padding:18px;border-right:1px solid var(--line);display:grid;gap:18px;align-content:start}
-.right{padding:18px;background:var(--panel);display:grid;gap:16px;align-content:start}
-.step h3{font-size:17px;font-weight:500;margin-bottom:8px;display:flex;gap:8px;align-items:center}
-.n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--mist);color:var(--gd);font-size:13px;font-weight:700}
+.tool{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);margin-bottom:40px}
+.tl{padding:18px;border-right:1px solid var(--line);display:grid;gap:18px;align-content:start}
+.tr{padding:18px;background:var(--panel);display:grid;gap:14px;align-content:start}
+.step h3{font-size:17px;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--mist);color:var(--td);font-size:13px;font-weight:700}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-button,.filebtn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center}
-button:hover,.filebtn:hover{border-color:var(--g)}
-button.primary{background:var(--g);border-color:var(--g);color:#fff}
-button.primary:disabled{opacity:.5;cursor:not-allowed}
-button:focus-visible,.filebtn:focus-within,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+button,.filebtn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button:hover,.filebtn:hover{border-color:var(--t)}
+button.p{background:var(--t);border-color:var(--t);color:#fff}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.sm{min-height:34px;padding:0 10px;font-size:13.5px}
+:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.filebtn:focus-within{outline:3px solid var(--t);outline-offset:2px}
 input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
 select{min-height:44px}
-textarea{min-height:120px;resize:vertical;font-size:15px;line-height:1.5}
+textarea{min-height:110px;resize:vertical;font-size:15px;line-height:1.5}
 label.l{display:block;font-size:13px;color:var(--mute);margin:8px 0 4px}
-.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-top:10px;max-height:190px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;min-height:38px}
+.seg button.on{background:var(--t);color:#fff}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-top:10px;max-height:180px}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
 th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 th{background:var(--panel);font-weight:600;position:sticky;top:0}
 tr.sel td{background:var(--mist)}
 tbody tr{cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{font-size:13px;padding:4px 9px;border-radius:999px;background:var(--mist);color:var(--gd);border:0;min-height:30px;font-weight:500}
-.when{display:grid;gap:8px}
-.radio{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
-.radio input,.check input{width:20px;height:20px;accent-color:var(--g)}
-.radio.on{border-color:var(--g);background:var(--mist)}
-.dt{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px}
-.check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer}
-.check input{flex:none;margin-top:2px}
+.chip{font-size:13px;padding:4px 9px;border-radius:999px;background:var(--mist);color:var(--td);border:0;min-height:30px;font-weight:500}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer;margin-top:6px}
+.check input{flex:none;width:20px;height:20px;accent-color:var(--t);margin-top:2px}
 .mail{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .mh{padding:12px 14px;border-bottom:1px solid var(--line);display:grid;gap:4px;font-size:14px}
 .mh b{display:inline-block;width:62px;color:var(--mute);font-weight:500}
-.mh .subj{font-family:"Space Grotesk",sans-serif;font-size:19px;font-weight:500;margin-top:4px;color:var(--ink)}
-.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--g);color:#fff;white-space:nowrap}
-.tag.now{background:var(--ink);color:var(--bg)}
-.mb{padding:14px;font-size:15px;min-height:150px}
+.mh .subj{font-family:"Space Grotesk",sans-serif;font-size:19px;font-weight:500;margin-top:4px}
+.tag{display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--t);color:#fff;white-space:nowrap}
+.tag.k{background:var(--ink);color:var(--bg)}.tag.w{background:var(--warn);color:#fff}.tag.m{background:var(--mist);color:var(--td)}
+.mb{padding:14px;font-size:15px;min-height:120px}
+.meet{margin:0 14px 14px;border:1px solid var(--t);border-radius:10px;padding:10px 12px;background:var(--mist);font-size:14px;display:grid;gap:2px}
 .warn{font-size:13.5px;color:var(--warn)}
-.pager{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
-.pager button{min-height:36px;padding:0 12px;font-size:14px}
-.out h3{font-size:17px;font-weight:500;margin-bottom:8px}
+.pager{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute);gap:8px;flex-wrap:wrap}
 .log{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:220px;overflow:auto}
 .log li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
 .log li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .empty{font-size:14px;color:var(--mute);padding:14px;border:1px dashed var(--line);border-radius:10px;text-align:center}
+.srcs{display:grid;gap:6px;margin-top:10px}
+.src{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.src .ic{width:38px;height:38px;border-radius:9px;background:var(--mist);color:var(--td);display:grid;place-items:center;font:700 11px Inter,sans-serif;flex:none}
+.src div{flex:1;overflow:hidden}.src b{display:block;font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.src small{color:var(--mute);font-size:13px}
+.tpls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tp{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);cursor:pointer;text-align:left;display:grid;gap:6px;min-height:auto;font-weight:500}
+.tp.on{border:2px solid var(--t);background:var(--mist)}
+.tp .mini{height:52px;border-radius:6px;background:var(--panel);display:grid;gap:4px;padding:6px;align-content:start}
+.tp .mini i{display:block;height:7px;border-radius:3px;background:var(--line)}.tp .mini i:first-child{background:var(--t);height:12px}
+.nl{background:#fff;color:#14201f;border-radius:12px;overflow:hidden;border:1px solid var(--line);max-height:640px;overflow-y:auto}
+.nl .mast{background:#0d9488;color:#fff;padding:22px 22px 18px}
+.nl .mast h3{font-size:28px;line-height:1.1}.nl .mast small{opacity:.9;font-size:13px}
+.nl .in{padding:16px 22px;display:grid;gap:14px;font-size:15px}
+.nl article{border-bottom:1px solid #e1e8e8;padding-bottom:12px}.nl article:last-child{border:0}
+.nl h4{font-size:18px;color:#0b6f67;margin-bottom:4px}
+.nl .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nl .grid2 article{border:1px solid #d6ecea;border-radius:10px;padding:12px;background:#f2faf9}
+.nl ul{margin:0;padding-left:18px;display:grid;gap:8px}
+.nl .foot{background:#e3f5f3;padding:12px 22px;font-size:13px;color:#3f5654}
+.people{display:flex;flex-wrap:wrap;gap:8px}
+.who{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;background:var(--bg);font-weight:600;font-size:14.5px;min-height:44px;cursor:pointer}
+.who.on{border-color:var(--t);background:var(--mist)}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;background:var(--t);flex:none}
+.av.b{background:var(--deep)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.col{background:var(--panel);border-radius:14px;padding:10px;display:grid;gap:8px;align-content:start;min-height:200px}
+.col h4{font-size:15px;display:flex;justify-content:space-between;padding:2px 4px}
+.col h4 span{color:var(--mute);font-family:Inter,sans-serif;font-weight:500}
+.task{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--t);border-radius:10px;padding:10px;display:grid;gap:6px}
+.task.b{border-left-color:var(--deep)}
+.task b{font-weight:600;font-size:15px;line-height:1.35}
+.task .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
+.task .acts{display:flex;gap:6px;flex-wrap:wrap}
+.task.done b{text-decoration:line-through;color:var(--mute)}
+.addbar{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:14px}
+.rem{border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0 40px}
+.rem h3{font-size:17px;margin-bottom:8px}
 .dialog{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;padding:16px;z-index:9}
 .dialog.open{display:grid}
 .dbox{background:var(--bg);border-radius:14px;padding:22px;max-width:420px;width:100%;display:grid;gap:12px}
 .dbox h3{font-size:22px}
-.foot{font-size:13px;color:var(--mute);margin-top:14px}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.left{border-right:0;border-bottom:1px solid var(--line)}}
-@media(max-width:600px){.left,.right{padding:14px}.dt{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:no-preference){.log li.new{animation:pop .5s ease}@keyframes pop{from{transform:translateY(-6px);background:var(--mist)}}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14.5px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:10}
+.toast.on{opacity:1}
+footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:13px;color:var(--mute)}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.tool{grid-template-columns:minmax(0,1fr)}.tl{border-right:0;border-bottom:1px solid var(--line)}.board{grid-template-columns:minmax(0,1fr)}.addbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.addbar .t{grid-column:1/-1}}
+@media(max-width:600px){.stats{grid-template-columns:minmax(0,1fr)}.stat{display:flex;align-items:baseline;gap:10px}.g3,.tpls{grid-template-columns:minmax(0,1fr)}.tl,.tr{padding:14px}.nl .grid2{grid-template-columns:minmax(0,1fr)}.addbar{grid-template-columns:minmax(0,1fr)}.tabs a{padding:8px 9px;font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.view.on{animation:fade .35s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
 <body>
-<div class="band">
-  <div class="top">
-    <h1>Mail Scheduler</h1>
-    <span class="note">Clickable mock of the desktop app. Sample data; no mail is sent from this page.</span>
+<nav><div class="wrap">
+  <a class="logo" href="#home"><i></i>WorkDesk</a>
+  <div class="tabs">
+    <a href="#home" data-v="home">Home</a>
+    <a href="#mailer" data-v="mailer">Mailer</a>
+    <a href="#newsletter" data-v="newsletter">Newsletter</a>
+    <a href="#tracker" data-v="tracker">Tracker</a>
   </div>
+</div></nav>
 
-  <div class="win">
-    <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Mail Scheduler · Outlook</span></div>
-    <div class="grid">
-      <section class="left">
-        <div class="step">
-          <h3><span class="n">1</span>Data file</h3>
-          <div class="row">
-            <label class="filebtn">Choose CSV…<input type="file" id="file" accept=".csv,text/csv"></label>
-            <button id="sample">Use sample data</button>
-            <span class="note" id="fname">No file selected</span>
-          </div>
-          <div class="scroll" id="tablewrap" hidden><table id="tbl"></table></div>
-        </div>
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="hero"><div class="wrap">
+    <h1 id="greet">Good evening, Sivamani</h1>
+    <p>Send and schedule mails or meetings, build newsletters from your inbox, and keep the team's work on track.</p>
+    <div class="stats">
+      <div class="stat"><b id="sMail">0</b><span>mails &amp; invites queued</span></div>
+      <div class="stat"><b id="sNews">0</b><span>newsletters generated</span></div>
+      <div class="stat"><b id="sTask">0</b><span>open tasks · <span id="sDue">0</span> due today</span></div>
+    </div>
+  </div></div>
+  <div class="wrap">
+    <div class="cards">
+      <a class="card" href="#mailer">
+        <div class="art"><div class="env"><span class="dot"></span><span class="ln"></span><span class="pill">Now</span></div><div class="env"><span class="dot"></span><span class="ln"></span><span class="pill">09:30</span></div><div class="env"><span class="dot"></span><span class="ln"></span><span class="pill">Invite</span></div></div>
+        <div class="cbody"><h3>Mailer &amp; Meetings</h3><p>Upload a CSV, pick a template, and send mails or meeting invites now or on a schedule. DM in To, the person in CC.</p><div class="cfoot"><span id="cMail">4 recipients loaded</span><span>Open →</span></div></div>
+      </a>
+      <a class="card" href="#newsletter">
+        <div class="art"><div class="page"><div class="mast"></div><div class="ln" style="flex:none"></div><div class="two"><i></i><i></i></div><div class="ln" style="flex:none;width:70%"></div></div></div>
+        <div class="cbody"><h3>Newsletter Studio</h3><p>Drop in mails, PDFs or text notes and turn them into a polished newsletter with one of three house templates.</p><div class="cfoot"><span id="cNews">3 sources ready</span><span>Open →</span></div></div>
+      </a>
+      <a class="card" href="#tracker">
+        <div class="art"><div class="kb"><div><i></i><i class="b"></i><i></i></div><div><i class="b"></i><i></i></div><div><i></i></div></div></div>
+        <div class="cbody"><h3>Team Tracker</h3><p>A shared board for two people: daily tasks, scheduled work and reminders, so nothing slips between you.</p><div class="cfoot"><span id="cTask">Tasks</span><span>Open →</span></div></div>
+      </a>
+    </div>
+    <div class="recent"><h3>Recent activity</h3><ul class="feed" id="feed"></ul></div>
+  </div>
+</section>
 
-        <div class="step">
-          <h3><span class="n">2</span>Template</h3>
-          <select id="tpl" aria-label="Template"></select>
-          <label class="l" for="subj">Subject</label>
-          <input id="subj">
-          <label class="l" for="body">Body</label>
-          <textarea id="body"></textarea>
-          <div class="chips" id="chips"></div>
-          <div class="row" style="margin-top:8px">
-            <button id="saveTpl">Save template</button>
-            <span class="note" id="saved"></span>
-          </div>
+<!-- MAILER -->
+<section class="view" id="v-mailer"><div class="wrap">
+  <div class="head"><h2>Mailer &amp; Meetings</h2><span class="note">Sample data · nothing is sent from this mock</span></div>
+  <div class="tool">
+    <div class="tl">
+      <div class="step"><h3><span class="n">1</span>Recipients file</h3>
+        <div class="row"><label class="filebtn">Choose CSV…<input type="file" id="mFile" accept=".csv,text/csv"></label><button id="mSample">Use sample</button><span class="note" id="mName"></span></div>
+        <div class="scroll" id="mWrap"><table id="mTbl"></table></div>
+      </div>
+      <div class="step"><h3><span class="n">2</span>What to send</h3>
+        <div class="seg" id="mType"><button class="on" data-k="mail">Mail</button><button data-k="meet">Meeting invite</button></div>
+        <label class="l" for="mTpl">Template</label><select id="mTpl"></select>
+        <label class="l" for="mSubj">Subject</label><input id="mSubj">
+        <label class="l" for="mBody">Body</label><textarea id="mBody"></textarea>
+        <div class="chips" id="mChips"></div>
+      </div>
+      <div class="step"><h3><span class="n">3</span><span id="whenH">When to send</span></h3>
+        <div class="seg" id="mWhen"><button class="on" data-k="now">Now</button><button data-k="later">Schedule</button></div>
+        <div class="g2" style="margin-top:8px"><input type="date" id="mD" aria-label="Date"><input type="time" id="mT" aria-label="Time" step="300"></div>
+        <div id="meetOpts" hidden>
+          <div class="g2"><div><label class="l" for="mDur">Duration</label><select id="mDur"><option>15 min</option><option selected>30 min</option><option>45 min</option><option>60 min</option></select></div>
+          <div><label class="l" for="mLoc">Where</label><select id="mLoc"><option>Microsoft Teams</option><option>Meeting room</option><option>Phone call</option></select></div></div>
         </div>
-
-        <div class="step">
-          <h3><span class="n">3</span>When to send</h3>
-          <div class="when">
-            <label class="radio on" id="rNow"><input type="radio" name="when" value="now" checked>Send now</label>
-            <label class="radio" id="rLater"><input type="radio" name="when" value="later">Schedule for</label>
-            <div class="dt"><input type="date" id="d" aria-label="Date"><input type="time" id="t" aria-label="Time" step="300"></div>
-            <label class="check"><input type="checkbox" id="useCol" checked>Use the row's own SendTime when it has one</label>
-            <label class="check"><input type="checkbox" id="review">Open each mail in Outlook for review first</label>
-          </div>
-        </div>
-        <button class="primary" id="go" disabled>Send / Schedule</button>
-      </section>
-
-      <section class="right">
-        <div class="pager"><span id="rowinfo">Preview</span><span class="row"><button id="prev" aria-label="Previous row">‹ Prev</button><button id="next" aria-label="Next row">Next ›</button></span></div>
-        <div class="mail">
-          <div class="mh">
-            <div><b>To</b><span id="pTo">—</span></div>
-            <div><b>CC</b><span id="pCc">—</span></div>
-            <div><b>When</b><span id="pWhen"></span></div>
-            <div class="subj" id="pSubj">Choose a file to preview</div>
-          </div>
-          <div class="mb" id="pBody"></div>
-        </div>
-        <div class="warn" id="warn"></div>
-        <div class="out">
-          <h3>Outbox</h3>
-          <ul class="log" id="log"></ul>
-          <div class="empty" id="logEmpty">Nothing sent or scheduled yet.</div>
-        </div>
-      </section>
+        <label class="check"><input type="checkbox" id="mCol" checked>Use the row's own SendTime when it has one</label>
+        <label class="check"><input type="checkbox" id="mRev">Open each in Outlook for review first</label>
+      </div>
+      <button class="p" id="mGo">Send / Schedule</button>
+    </div>
+    <div class="tr">
+      <div class="pager"><span id="mInfo">Preview</span><span class="row"><button class="sm" id="mPrev">‹ Prev</button><button class="sm" id="mNext">Next ›</button></span></div>
+      <div class="mail">
+        <div class="mh"><div><b>To</b><span id="pTo"></span></div><div><b>CC</b><span id="pCc"></span></div><div><b>When</b><span id="pWhen"></span></div><div class="subj" id="pSubj"></div></div>
+        <div class="meet" id="pMeet" hidden></div>
+        <div class="mb" id="pBody"></div>
+      </div>
+      <div class="warn" id="mWarn"></div>
+      <div><h3 style="font-size:17px;margin-bottom:8px">Outbox</h3><ul class="log" id="mLog"></ul><div class="empty" id="mEmpty">Nothing sent or scheduled yet.</div></div>
     </div>
   </div>
-  <p class="foot">The real app is a Python (Tkinter) window that sends through the Outlook signed in on your laptop. Columns: DMEmail (required), CCEmail, SendTime, plus any others as {Placeholders}.</p>
-</div>
+</div></section>
 
-<div class="dialog" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
-  <div class="dbox">
-    <h3 id="dlgT">Confirm</h3>
-    <p id="dlgMsg" style="margin:0"></p>
-    <div class="row" style="justify-content:flex-end"><button id="no">Cancel</button><button class="primary" id="yes">Continue</button></div>
+<!-- NEWSLETTER -->
+<section class="view" id="v-newsletter"><div class="wrap">
+  <div class="head"><h2>Newsletter Studio</h2><span class="note">Sample sources · add your own .txt, .eml or .pdf</span></div>
+  <div class="tool">
+    <div class="tl">
+      <div class="step"><h3><span class="n">1</span>Sources</h3>
+        <div class="row"><label class="filebtn">Add files…<input type="file" id="nFile" multiple accept=".txt,.eml,.pdf,.md,text/plain,application/pdf,message/rfc822"></label><button id="nPaste">Paste a mail</button><span class="note" id="nCount"></span></div>
+        <div id="pasteBox" hidden><textarea id="nText" placeholder="Paste the mail text here. The first line becomes the headline."></textarea><div class="row" style="margin-top:6px"><button class="sm p" id="nAdd">Add source</button><button class="sm" id="nCancel">Cancel</button></div></div>
+        <div class="srcs" id="nSrcs"></div>
+      </div>
+      <div class="step"><h3><span class="n">2</span>Template</h3>
+        <div class="tpls" id="nTpls"></div>
+      </div>
+      <div class="step"><h3><span class="n">3</span>Details</h3>
+        <div class="g2"><div><label class="l" for="nTitle">Title</label><input id="nTitle" value="Topaz COE Monthly"></div><div><label class="l" for="nEd">Edition</label><input id="nEd" value="November 2026"></div></div>
+        <label class="l" for="nIntro">Intro</label><textarea id="nIntro" style="min-height:80px">Here is what moved across the team this month: delivery wins, new faces and what the AI guild is building next.</textarea>
+      </div>
+      <div class="row"><button class="p" id="nGen">Generate newsletter</button><button id="nCopy">Copy HTML</button></div>
+    </div>
+    <div class="tr">
+      <div class="pager"><span>Preview</span><span id="nMeta"></span></div>
+      <div class="nl" id="nOut"></div>
+    </div>
   </div>
-</div>
+</div></section>
 
+<!-- TRACKER -->
+<section class="view" id="v-tracker"><div class="wrap">
+  <div class="head"><h2>Team Tracker</h2><div class="people" id="tPeople"></div></div>
+  <form class="addbar" id="tForm">
+    <div class="t"><label class="l" for="tTitle">New task</label><input id="tTitle" placeholder="e.g. Share Q4 access review list" required></div>
+    <div><label class="l" for="tOwner">Owner</label><select id="tOwner"></select></div>
+    <div><label class="l" for="tDue">Due</label><input type="datetime-local" id="tDue"></div>
+    <div><label class="l" for="tPri">Priority</label><select id="tPri"><option>Normal</option><option>High</option></select></div>
+    <button class="p" type="submit">Add task</button>
+  </form>
+  <div class="board" id="tBoard"></div>
+  <div class="rem"><h3>Reminders</h3><ul class="feed" id="tRem"></ul></div>
+</div></section>
+
+<footer><div class="wrap">WorkDesk mock · the Mailer runs on Outlook through a Python desktop app; this page simulates every action with sample data.</div></footer>
+
+<div class="dialog" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="dbox"><h3 id="dlgT">Confirm</h3><p id="dlgMsg" style="margin:0"></p><div class="row" style="justify-content:flex-end"><button id="no">Cancel</button><button class="p" id="yes">Continue</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>d.toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const store={get(k,d){try{const v=localStorage.getItem('wd_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('wd_'+k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)};
+let feed=store.get('feed',[]),stats=store.get('stats',{mail:0,news:0});
+function log(msg){feed.unshift({t:Date.now(),msg});feed=feed.slice(0,8);store.set('feed',feed);renderHome()}
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+
+/* ---------- routing ---------- */
+const views=['home','mailer','newsletter','tracker'];
+function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';views.forEach(x=>$('v-'+x).classList.toggle('on',x==v));document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v==v));if(v=='home')renderHome();window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ---------- MAILER ---------- */
 const SAMPLE=`DMName,DMEmail,EmpName,EmpID,CCEmail,SendTime
 Ravi,ravi.dm@company.com,Anil Kumar,100234,anil.kumar@company.com,
 Priya,priya.dm@company.com,Sneha Rao,100567,sneha.rao@company.com,2026-11-28 09:30
 Kiran,kiran.dm@company.com,Mahesh Varma,100912,mahesh.varma@company.com,
 Lakshmi,lakshmi.dm@company.com,Divya Reddy,101045,divya.reddy@company.com,2026-11-30 10:00`;
-let templates=[
+const mTpls={mail:[
  {name:'Employee details',subject:'Employee details - {EmpName} ({EmpID})',body:'Hi {DMName},\n\nPlease find the details below:\nEmployee: {EmpName}\nEmp ID: {EmpID}\n\nRegards,\nSivamani'},
  {name:'Reminder',subject:'Reminder: action needed for {EmpName}',body:'Hi {DMName},\n\nThis is a gentle reminder regarding {EmpName} ({EmpID}).\nPlease take the required action at the earliest.\n\nRegards,\nSivamani'},
- {name:'Onboarding welcome',subject:'Welcome aboard, {EmpName}',body:'Hi {DMName},\n\n{EmpName} ({EmpID}) joins your team this week. I have copied them here so you can connect directly.\n\nRegards,\nSivamani'}
-];
-let rows=[],cols=[],cur=0,pending=null;
-
-function parseCSV(text){
-  const out=[];let row=[],f='',q=false;
-  for(let i=0;i<text.length;i++){const c=text[i];
-    if(q){if(c=='"'){if(text[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
-    else if(c=='"')q=true;else if(c==','){row.push(f);f=''}
-    else if(c=='\n'||c=='\r'){if(c=='\r'&&text[i+1]=='\n')i++;row.push(f);out.push(row);row=[];f=''}
-    else f+=c}
-  if(f||row.length){row.push(f);out.push(row)}
-  return out.filter(r=>r.some(v=>v.trim()));
-}
-function load(text,name){
-  const a=parseCSV(text.replace(/^﻿/,''));
-  if(a.length<2){$('fname').textContent='File has no data rows';return}
-  cols=a[0].map(h=>h.trim());
-  if(!cols.some(c=>c.toLowerCase()=='dmemail')){$('fname').textContent='Needs a DMEmail column';rows=[];render();return}
-  rows=a.slice(1).map(r=>Object.fromEntries(cols.map((c,i)=>[c.toLowerCase(),(r[i]||'').trim()])));
-  cur=0;$('fname').textContent=`${name} · ${rows.length} rows`;render();
-}
+ {name:'Onboarding welcome',subject:'Welcome aboard, {EmpName}',body:'Hi {DMName},\n\n{EmpName} ({EmpID}) joins your team this week. I have copied them here so you can connect directly.\n\nRegards,\nSivamani'}],
+meet:[
+ {name:'1:1 connect',subject:'1:1 connect - {EmpName} & {DMName}',body:'Hi {DMName},\n\nSetting up a quick connect with {EmpName} ({EmpID}) to align on current priorities.\n\nAgenda:\n- Current work and blockers\n- Next steps\n\nRegards,\nSivamani'},
+ {name:'Onboarding sync',subject:'Onboarding sync - {EmpName}',body:'Hi {DMName},\n\nA short onboarding sync for {EmpName} to walk through access, tools and the first week plan.\n\nRegards,\nSivamani'}]};
+let rows=[],cols=[],cur=0,mType='mail',mWhen='now',pending=null;
+function parseCSV(text){const out=[];let row=[],f='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c=='"'){if(text[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&text[i+1]=='\n')i++;row.push(f);out.push(row);row=[];f=''}else f+=c}if(f||row.length){row.push(f);out.push(row)}return out.filter(r=>r.some(v=>v.trim()))}
+function mLoad(text,name){const a=parseCSV(text.replace(/^﻿/,''));if(a.length<2){$('mName').textContent='No data rows found';return}cols=a[0].map(h=>h.trim());if(!cols.some(c=>c.toLowerCase()=='dmemail')){$('mName').textContent='Needs a DMEmail column';return}rows=a.slice(1).map(r=>Object.fromEntries(cols.map((c,i)=>[c.toLowerCase(),(r[i]||'').trim()])));cur=0;$('mName').textContent=`${name} · ${rows.length} rows`;mRender()}
 const fill=(t,r)=>t.replace(/\{(\w+)\}/g,(m,k)=>k.toLowerCase() in r?r[k.toLowerCase()]:m);
-function parseT(s){if(!s)return null;const d=new Date(s.replace(' ','T'));return isNaN(d)?null:d}
-function globalT(){if(document.querySelector('[name=when]:checked').value=='now')return null;const d=parseT(`${$('d').value} ${$('t').value}`);return d}
-function rowT(r){const g=globalT();if($('useCol').checked&&r.sendtime){const d=parseT(r.sendtime);return d&&d>new Date()?d:null}return g&&g>new Date()?g:null}
-const fmt=d=>d.toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-
-function render(){
-  $('tablewrap').hidden=!rows.length;
-  $('tbl').innerHTML=rows.length?`<thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr data-i="${i}" class="${i==cur?'sel':''}">${cols.map(c=>`<td>${esc(r[c.toLowerCase()])}</td>`).join('')}</tr>`).join('')}</tbody>`:'';
-  $('chips').innerHTML=cols.map(c=>`<button class="chip" data-c="${esc(c)}">{${esc(c)}}</button>`).join('');
-  $('go').disabled=!rows.length;
-  preview();
+const pT=s=>{if(!s)return null;const d=new Date(s.replace(' ','T'));return isNaN(d)?null:d};
+const gT=()=>mWhen=='now'?null:pT(`${$('mD').value} ${$('mT').value}`);
+function rT(r){if($('mCol').checked&&r.sendtime){const d=pT(r.sendtime);return d&&d>new Date()?d:null}const g=gT();return g&&g>new Date()?g:null}
+function mRender(){
+  $('mTbl').innerHTML=rows.length?`<thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr data-i="${i}" class="${i==cur?'sel':''}">${cols.map(c=>`<td>${esc(r[c.toLowerCase()])}</td>`).join('')}</tr>`).join('')}</tbody>`:'';
+  $('mChips').innerHTML=cols.map(c=>`<button class="chip" data-c="${esc(c)}">{${esc(c)}}</button>`).join('');
+  $('mGo').disabled=!rows.length;mPrev();
 }
-function preview(){
-  const r=rows[cur];
-  $('rowinfo').textContent=rows.length?`Preview · row ${cur+1} of ${rows.length}`:'Preview';
-  $('prev').disabled=cur<=0;$('next').disabled=cur>=rows.length-1;
-  if(!r){$('pTo').textContent='—';$('pCc').textContent='—';$('pWhen').innerHTML='';$('pSubj').textContent='Choose a file to preview';$('pBody').textContent='';$('warn').textContent='';return}
-  $('pTo').textContent=r.dmemail||'(missing - row will be skipped)';
-  $('pCc').textContent=r.ccemail||'—';
-  const w=rowT(r);
-  $('pWhen').innerHTML=w?`<span class="tag">Scheduled · ${esc(fmt(w))}</span>`:'<span class="tag now">Send now</span>';
-  $('pSubj').textContent=fill($('subj').value,r);
-  $('pBody').innerHTML=esc(fill($('body').value,r)).replace(/\n/g,'<br>');
-  const unk=[...new Set(($('subj').value+$('body').value).match(/\{(\w+)\}/g)||[])].filter(p=>!(p.slice(1,-1).toLowerCase() in r));
-  const later=document.querySelector('[name=when]:checked').value=='later',g=globalT();
-  $('warn').textContent=(unk.length?`Not in your file: ${unk.join(', ')} `:'')+(later&&(!g||g<=new Date())?'Pick a future date and time.':'');
+function mPrev(){
+  const r=rows[cur];$('mInfo').textContent=rows.length?`Preview · row ${cur+1} of ${rows.length}`:'Preview';
+  $('mPrev').disabled=cur<=0;$('mNext').disabled=cur>=rows.length-1;
+  if(!r)return;
+  $('pTo').textContent=r.dmemail||'(missing - row skipped)';$('pCc').textContent=r.ccemail||'—';
+  const w=rT(r),meet=mType=='meet';
+  if(meet&&!w){$('pWhen').innerHTML='<span class="tag w">Pick a meeting time</span>'}
+  else $('pWhen').innerHTML=w?`<span class="tag">${meet?'Invite for':'Scheduled'} · ${esc(fmt(w))}</span>`:'<span class="tag k">Send now</span>';
+  $('pSubj').textContent=fill($('mSubj').value,r);
+  $('pBody').innerHTML=esc(fill($('mBody').value,r)).replace(/\n/g,'<br>');
+  $('pMeet').hidden=!meet;
+  if(meet)$('pMeet').innerHTML=`<b>${w?esc(fmt(w)):'Time not set'} · ${esc($('mDur').value)}</b><span>${esc($('mLoc').value)} · Required: ${esc(r.dmemail)} · Optional: ${esc(r.ccemail||'—')}</span>`;
+  const unk=[...new Set(($('mSubj').value+$('mBody').value).match(/\{(\w+)\}/g)||[])].filter(p=>!(p.slice(1,-1).toLowerCase() in r));
+  const g=gT();$('mWarn').textContent=(unk.length?`Not in your file: ${unk.join(', ')}. `:'')+(mWhen=='later'&&(!g||g<=new Date())?'Pick a future date and time.':'');
 }
-function fillTpl(i){const t=templates[i];$('subj').value=t.subject;$('body').value=t.body;preview()}
-function tplList(sel){$('tpl').innerHTML=templates.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('');$('tpl').value=sel;fillTpl(sel)}
-
-$('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>load(rd.result,f.name);rd.readAsText(f)});
-$('sample').addEventListener('click',()=>load(SAMPLE,'sample_mail_list.csv'));
-$('tbl').addEventListener('click',e=>{const tr=e.target.closest('tr[data-i]');if(tr){cur=+tr.dataset.i;render()}});
-$('chips').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(!c)return;const b=$('body'),p=b.selectionStart??b.value.length;b.value=b.value.slice(0,p)+`{${c.dataset.c}}`+b.value.slice(b.selectionEnd??p);b.focus();preview()});
-$('tpl').addEventListener('change',()=>fillTpl(+$('tpl').value));
-['subj','body','d','t'].forEach(id=>$(id).addEventListener('input',preview));
-$('useCol').addEventListener('change',preview);
-document.querySelectorAll('[name=when]').forEach(r=>r.addEventListener('change',()=>{const now=document.querySelector('[value=now]').checked;$('rNow').classList.toggle('on',now);$('rLater').classList.toggle('on',!now);preview()}));
-$('d').addEventListener('focus',()=>{document.querySelector('[value=later]').click()});
-$('t').addEventListener('focus',()=>{document.querySelector('[value=later]').click()});
-$('saveTpl').addEventListener('click',()=>{const i=+$('tpl').value;templates[i].subject=$('subj').value;templates[i].body=$('body').value;$('saved').textContent=`Saved "${templates[i].name}"`;setTimeout(()=>$('saved').textContent='',2000)});
-$('prev').addEventListener('click',()=>{if(cur>0){cur--;render()}});
-$('next').addEventListener('click',()=>{if(cur<rows.length-1){cur++;render()}});
-
-$('go').addEventListener('click',()=>{
-  const later=document.querySelector('[name=when]:checked').value=='later',g=globalT();
-  if(later&&(!g||g<=new Date())){preview();return}
-  const sched=rows.filter(r=>r.dmemail&&rowT(r)).length,now=rows.filter(r=>r.dmemail&&!rowT(r)).length,skip=rows.length-sched-now;
-  $('dlgMsg').textContent=$('review').checked?`${rows.length-skip} mails will open in Outlook for review.`:`${now} sent now, ${sched} scheduled${skip?`, ${skip} skipped (no DMEmail)`:''}.`;
-  pending=true;$('dlg').classList.add('open');$('yes').focus();
+function mTplList(){$('mTpl').innerHTML=mTpls[mType].map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('');mFillTpl(0)}
+function mFillTpl(i){const t=mTpls[mType][i];$('mSubj').value=t.subject;$('mBody').value=t.body;mPrev()}
+function seg(id,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));cb(b.dataset.k)})}
+seg('mType',k=>{mType=k;$('meetOpts').hidden=k!='meet';$('whenH').textContent=k=='meet'?'Meeting time':'When to send';if(k=='meet'){mWhen='later';$('mWhen').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.k=='later'))}mTplList()});
+seg('mWhen',k=>{mWhen=k;mPrev()});
+$('mFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>mLoad(rd.result,f.name);rd.readAsText(f)});
+$('mSample').addEventListener('click',()=>mLoad(SAMPLE,'sample_mail_list.csv'));
+$('mTbl').addEventListener('click',e=>{const tr=e.target.closest('tr[data-i]');if(tr){cur=+tr.dataset.i;mRender()}});
+$('mChips').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(!c)return;const b=$('mBody'),p=b.selectionStart??b.value.length;b.value=b.value.slice(0,p)+`{${c.dataset.c}}`+b.value.slice(b.selectionEnd??p);b.focus();mPrev()});
+$('mTpl').addEventListener('change',()=>mFillTpl(+$('mTpl').value));
+['mSubj','mBody','mD','mT'].forEach(id=>$(id).addEventListener('input',mPrev));
+['mCol','mDur','mLoc'].forEach(id=>$(id).addEventListener('change',mPrev));
+$('mPrev').addEventListener('click',()=>{if(cur>0){cur--;mRender()}});
+$('mNext').addEventListener('click',()=>{if(cur<rows.length-1){cur++;mRender()}});
+$('mGo').addEventListener('click',()=>{
+  const g=gT();if(mWhen=='later'&&(!g||g<=new Date())){mPrev();toast('Pick a future date and time');return}
+  const ok=rows.filter(r=>r.dmemail),sch=ok.filter(r=>rT(r)).length,skip=rows.length-ok.length;
+  $('dlgMsg').textContent=$('mRev').checked?`${ok.length} ${mType=='meet'?'invites':'mails'} will open in Outlook for review.`:mType=='meet'?`${ok.length} meeting invites will be sent${skip?`, ${skip} skipped`:''}.`:`${ok.length-sch} sent now, ${sch} scheduled${skip?`, ${skip} skipped (no DMEmail)`:''}.`;
+  pending=()=>{
+    const items=rows.map(r=>{if(!r.dmemail)return{to:'(no DMEmail)',s:'Skipped',c:'m'};const w=rT(r);if($('mRev').checked)return{to:r.dmemail,s:'Opened for review',c:'k'};if(mType=='meet')return{to:r.dmemail,s:`Invite ${fmt(w||g)}`,c:''};return{to:r.dmemail,s:w?`Scheduled ${fmt(w)}`:'Sent',c:w?'':'k'}});
+    $('mLog').innerHTML=items.map(x=>`<li><span>${esc(x.to)}</span><span class="tag ${x.c}">${esc(x.s)}</span></li>`).join('')+$('mLog').innerHTML;$('mEmpty').hidden=true;
+    stats.mail+=ok.length;store.set('stats',stats);log(`${ok.length} ${mType=='meet'?'meeting invites':'mails'} queued from ${$('mName').textContent.split(' ·')[0]}`);toast('Done - see the Outbox');
+  };
+  $('dlg').classList.add('open');$('yes').focus();
 });
 $('no').addEventListener('click',()=>{$('dlg').classList.remove('open');pending=null});
-$('yes').addEventListener('click',()=>{
-  $('dlg').classList.remove('open');if(!pending)return;pending=null;
-  const items=rows.map(r=>{if(!r.dmemail)return{to:'(no DMEmail)',s:'Skipped'};const w=rowT(r);return{to:r.dmemail,s:$('review').checked?'Opened for review':w?`Scheduled ${fmt(w)}`:'Sent'}});
-  $('log').innerHTML=items.map(x=>`<li class="new"><span>${esc(x.to)}</span><span class="tag ${x.s=='Sent'||x.s=='Opened for review'?'now':''}">${esc(x.s)}</span></li>`).join('')+$('log').innerHTML;
-  $('logEmpty').hidden=true;
-});
+$('yes').addEventListener('click',()=>{$('dlg').classList.remove('open');if(pending)pending();pending=null});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')$('no').click()});
 
-const tm=new Date(Date.now()+864e5);tm.setHours(9,30,0,0);
-$('d').value=tm.toISOString().slice(0,10);$('t').value='09:30';
-tplList(0);load(SAMPLE,'sample_mail_list.csv');
+/* ---------- NEWSLETTER ---------- */
+let srcs=[
+ {name:'Q4 delivery wins.eml',type:'EML',title:'Q4 delivery wins',text:'The CMA CGM release went live on schedule with zero P1 defects in the first week. The team closed 46 stories across two sprints and cut the average review time from three days to one. Special thanks to everyone who covered the weekend cutover.'},
+ {name:'New joiners.eml',type:'EML',title:'Five new faces in Topaz COE',text:'We welcome five engineers to the COE this month, joining the RAG and agentic AI tracks. They start with a two-week ramp-up on LangChain, Spring AI and our internal evaluation harness. Say hello on the team channel and help them settle in.'},
+ {name:'AI guild notes.txt',type:'TXT',title:'AI guild: what we are building',text:'The guild demoed an L1 support agent that resolves password and access tickets without hand-off. Next month the focus moves to a market signal agent and a reusable invoice validator. Anyone can join the Thursday build hour to pair on these.'}];
+const nT=[{id:'digest',name:'Monthly digest',d:'Masthead, intro, full stories'},{id:'brief',name:'Highlights brief',d:'One-line bullets, quick read'},{id:'spot',name:'Card grid',d:'Story cards in two columns'}];
+let nSel='digest',nOn=true;
+const sum=(t,n)=>{const s=t.replace(/\s+/g,' ').trim().match(/[^.!?]+[.!?]+/g)||[t];return s.slice(0,n).join(' ').trim()};
+function nRenderSrcs(){
+  $('nSrcs').innerHTML=srcs.length?srcs.map((s,i)=>`<div class="src"><span class="ic">${esc(s.type)}</span><div><b>${esc(s.title)}</b><small>${esc(s.name)} · ${s.text.split(/\s+/).length} words</small></div><button class="sm" data-x="${i}" aria-label="Remove ${esc(s.name)}">Remove</button></div>`).join(''):'<div class="empty">Add mails, PDFs or text files to start.</div>';
+  $('nCount').textContent=`${srcs.length} source${srcs.length==1?'':'s'}`;$('cNews').textContent=`${srcs.length} sources ready`;
+}
+function nRenderTpls(){$('nTpls').innerHTML=nT.map(t=>`<button class="tp ${t.id==nSel?'on':''}" data-t="${t.id}"><span class="mini"><i></i><i></i><i style="width:70%"></i></span><b style="font-size:14.5px">${esc(t.name)}</b><small class="note">${esc(t.d)}</small></button>`).join('')}
+function nBuild(){
+  const title=esc($('nTitle').value),ed=esc($('nEd').value),intro=esc($('nIntro').value);
+  let inner;
+  if(!srcs.length)inner='<p>Add at least one source.</p>';
+  else if(nSel=='brief')inner=`<p>${intro}</p><ul>${srcs.map(s=>`<li><b>${esc(s.title)}</b> - ${esc(sum(s.text,1))}</li>`).join('')}</ul>`;
+  else if(nSel=='spot')inner=`<p>${intro}</p><div class="grid2">${srcs.map(s=>`<article><h4>${esc(s.title)}</h4><div>${esc(sum(s.text,2))}</div></article>`).join('')}</div>`;
+  else inner=`<p>${intro}</p>${srcs.map(s=>`<article><h4>${esc(s.title)}</h4><div>${esc(sum(s.text,3))}</div></article>`).join('')}`;
+  return `<div class="mast"><small>${ed}</small><h3>${title}</h3></div><div class="in">${inner}</div><div class="foot">Compiled from ${srcs.length} source${srcs.length==1?'':'s'} · reply to this mail to suggest a story</div>`;
+}
+function nShow(){$('nOut').innerHTML=nOn?nBuild():`<div class="in" style="color:#56676a;padding:40px 22px;text-align:center"><p style="margin:0">Pick a template and press <b>Generate newsletter</b>.</p></div>`;$('nMeta').textContent=nOn?nT.find(t=>t.id==nSel).name:''}
+async function readFile(f){
+  const ext=f.name.split('.').pop().toLowerCase();
+  if(ext=='pdf'){
+    if(!window.pdfjsLib)throw new Error('PDF reader not available');
+    pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let t='';
+    for(let p=1;p<=Math.min(doc.numPages,10);p++){const c=await(await doc.getPage(p)).getTextContent();t+=c.items.map(i=>i.str).join(' ')+' '}
+    return{type:'PDF',title:f.name.replace(/\.pdf$/i,''),text:t};
+  }
+  const raw=await f.text();
+  if(ext=='eml'){const [h,...b]=raw.split(/\r?\n\r?\n/);const s=(h.match(/^Subject:\s*(.+)$/mi)||[])[1];return{type:'EML',title:s||f.name,text:b.join('\n\n').replace(/<[^>]+>/g,' ')}}
+  const lines=raw.trim().split(/\r?\n/);return{type:ext.toUpperCase().slice(0,4),title:lines[0].slice(0,80)||f.name,text:lines.slice(1).join(' ')||lines[0]};
+}
+$('nFile').addEventListener('change',async e=>{for(const f of e.target.files){try{const r=await readFile(f);if(!r.text.trim())throw new Error('no text found');srcs.push({name:f.name,...r})}catch(err){toast(`Couldn't read ${f.name}: ${err.message}`)}}e.target.value='';nRenderSrcs();if(nOn)nShow()});
+$('nPaste').addEventListener('click',()=>{$('pasteBox').hidden=false;$('nText').focus()});
+$('nCancel').addEventListener('click',()=>{$('pasteBox').hidden=true;$('nText').value=''});
+$('nAdd').addEventListener('click',()=>{const v=$('nText').value.trim();if(!v)return;const l=v.split(/\r?\n/);srcs.push({name:'Pasted mail',type:'MAIL',title:l[0].replace(/^Subject:\s*/i,'').slice(0,80),text:l.slice(1).join(' ')||l[0]});$('nText').value='';$('pasteBox').hidden=true;nRenderSrcs();if(nOn)nShow()});
+$('nSrcs').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b){srcs.splice(+b.dataset.x,1);nRenderSrcs();if(nOn)nShow()}});
+$('nTpls').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){nSel=b.dataset.t;nRenderTpls();if(nOn)nShow()}});
+['nTitle','nEd','nIntro'].forEach(id=>$(id).addEventListener('input',()=>{if(nOn)nShow()}));
+$('nGen').addEventListener('click',()=>{if(!srcs.length){toast('Add a source first');return}nOn=true;nShow();stats.news++;store.set('stats',stats);log(`Newsletter "${$('nTitle').value}" generated (${nT.find(t=>t.id==nSel).name})`);toast('Newsletter generated')});
+$('nCopy').addEventListener('click',async()=>{if(!nOn){toast('Generate it first');return}try{await navigator.clipboard.writeText(`<div style="font-family:Arial,sans-serif;max-width:640px">${nBuild()}</div>`);toast('HTML copied - paste into Outlook')}catch(e){toast('Copy was blocked by the browser')}});
+
+/* ---------- TRACKER ---------- */
+const P=[{id:'a',name:'Sivamani'},{id:'b',name:'Anitha'}];
+const H=h=>{const d=new Date();d.setMinutes(0,0,0);d.setHours(d.getHours()+h);return d.getTime()};
+let tasks=store.get('tasks',null)||[
+ {id:1,title:'Prepare WorkDesk demo for review',owner:'a',due:H(20),pri:'High',st:'todo'},
+ {id:2,title:'Validate CSV columns for DM mail run',owner:'b',due:H(3),pri:'Normal',st:'doing'},
+ {id:3,title:'Draft November newsletter intro',owner:'a',due:H(-2),pri:'Normal',st:'todo'},
+ {id:4,title:'Book 1:1 slots with new joiners',owner:'b',due:H(44),pri:'Normal',st:'todo'},
+ {id:5,title:'Close L1 automation retro notes',owner:'a',due:H(-26),pri:'Normal',st:'done'}];
+let who='all';
+const COLS=[{k:'todo',n:'To do'},{k:'doing',n:'In progress'},{k:'done',n:'Done'}];
+const nm=id=>P.find(p=>p.id==id).name;
+function dueTag(t){if(t.st=='done')return'<span class="tag m">Done</span>';const d=t.due-Date.now();if(!t.due)return'';if(d<0)return`<span class="tag w">Overdue · ${esc(fmt(new Date(t.due)))}</span>`;if(d<864e5)return`<span class="tag">Due ${esc(fmt(new Date(t.due)))}</span>`;return`<span class="tag m">${esc(fmt(new Date(t.due)))}</span>`}
+function tRender(){
+  store.set('tasks',tasks);
+  $('tPeople').innerHTML=[{id:'all',name:'Both'},...P].map(p=>`<button class="who ${who==p.id?'on':''}" data-w="${p.id}">${p.id=='all'?'<span class="av" style="background:var(--mist);color:var(--td)">2</span>':`<span class="av ${p.id=='b'?'b':''}">${esc(p.name[0])}</span>`}${esc(p.name)} <span class="note">${tasks.filter(t=>t.st!='done'&&(p.id=='all'||t.owner==p.id)).length}</span></button>`).join('');
+  const vis=tasks.filter(t=>who=='all'||t.owner==who);
+  $('tBoard').innerHTML=COLS.map((c,ci)=>{const l=vis.filter(t=>t.st==c.k).sort((x,y)=>(x.due||9e15)-(y.due||9e15));return`<div class="col"><h4>${c.n}<span>${l.length}</span></h4>${l.map(t=>`<div class="task ${t.owner=='b'?'b':''} ${t.st=='done'?'done':''}"><b>${esc(t.title)}</b><div class="meta"><span class="av ${t.owner=='b'?'b':''}" style="width:22px;height:22px;font-size:11px">${esc(nm(t.owner)[0])}</span>${esc(nm(t.owner))}${t.pri=='High'?' · <span style="color:var(--warn);font-weight:600">High</span>':''}</div><div class="meta">${dueTag(t)}</div><div class="acts">${ci>0?`<button class="sm" data-mv="${t.id}" data-d="-1">← ${COLS[ci-1].n}</button>`:''}${ci<2?`<button class="sm" data-mv="${t.id}" data-d="1">${COLS[ci+1].n} →</button>`:''}<button class="sm" data-del="${t.id}" aria-label="Delete task">Delete</button></div></div>`).join('')||'<div class="empty">Nothing here</div>'}</div>`}).join('');
+  const up=tasks.filter(t=>t.st!='done'&&t.due).sort((a,b)=>a.due-b.due).slice(0,6);
+  $('tRem').innerHTML=up.length?up.map(t=>`<li><time>${t.due<Date.now()?'Overdue':esc(fmt(new Date(t.due)).split(',')[0])}</time><span><b>${esc(nm(t.owner))}</b> - ${esc(t.title)} ${dueTag(t)}</span></li>`).join(''):'<li>No upcoming reminders.</li>';
+  const open=tasks.filter(t=>t.st!='done');$('cTask').textContent=`${open.length} open · ${open.filter(t=>t.due&&t.due<Date.now()).length} overdue`;
+}
+$('tOwner').innerHTML=P.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+$('tPeople').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){who=b.dataset.w;tRender()}});
+$('tBoard').addEventListener('click',e=>{const m=e.target.closest('[data-mv]'),d=e.target.closest('[data-del]');
+  if(m){const t=tasks.find(x=>x.id==m.dataset.mv),i=COLS.findIndex(c=>c.k==t.st)+ +m.dataset.d;t.st=COLS[i].k;if(t.st=='done')log(`${nm(t.owner)} completed "${t.title}"`);tRender()}
+  if(d){const t=tasks.find(x=>x.id==d.dataset.del);tasks=tasks.filter(x=>x!=t);tRender();toast('Task deleted')}});
+$('tForm').addEventListener('submit',e=>{e.preventDefault();const title=$('tTitle').value.trim();if(!title)return;const due=$('tDue').value?new Date($('tDue').value).getTime():null;tasks.push({id:Date.now(),title,owner:$('tOwner').value,due,pri:$('tPri').value,st:'todo'});log(`New task for ${nm($('tOwner').value)}: "${title}"`);$('tTitle').value='';tRender();toast(due?'Task added with reminder':'Task added')});
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  const h=new Date().getHours();$('greet').textContent=`Good ${h<12?'morning':h<17?'afternoon':'evening'}, Sivamani`;
+  $('sMail').textContent=stats.mail;$('sNews').textContent=stats.news;
+  const open=tasks.filter(t=>t.st!='done');$('sTask').textContent=open.length;
+  const e=new Date();e.setHours(23,59,59,999);$('sDue').textContent=open.filter(t=>t.due&&t.due<=e.getTime()).length;
+  $('cMail').textContent=rows.length?`${rows.length} recipients loaded`:'No file loaded';
+  const f=feed.length?feed:[{t:Date.now(),msg:'Welcome to WorkDesk. Open a dashboard to get started.'}];
+  $('feed').innerHTML=f.map(x=>`<li><time>${esc(ago(x.t))}</time><span>${esc(x.msg)}</span></li>`).join('');
+}
+
+/* ---------- init ---------- */
+const tm=new Date(Date.now()+864e5);
+$('mD').value=`${tm.getFullYear()}-${String(tm.getMonth()+1).padStart(2,'0')}-${String(tm.getDate()).padStart(2,'0')}`;$('mT').value='09:30';
+const dd=new Date(H(24));$('tDue').value=`${dd.getFullYear()}-${String(dd.getMonth()+1).padStart(2,'0')}-${String(dd.getDate()).padStart(2,'0')}T10:00`;
+mTplList();mLoad(SAMPLE,'sample_mail_list.csv');nRenderSrcs();nRenderTpls();nShow();tRender();route();
 }
 </script>
 </body>
