@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mail Scheduler Mock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, shipped desktop utility - office work, precise
+   IDEA: an Outlook-style compose window fed by a mail-merge sheet
+   PICTURE: the working app itself - steps left, live mail preview right
+   COLOUR and TYPE: white, ink, signal green band; Space Grotesk + Inter
+   LAYOUT: modest title, app window full width, stacks below 900px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f5ee);--mute:light-dark(#5b6170,#9db3a6);--line:light-dark(#e3e6ea,#1d3328);--panel:light-dark(#f7f8f9,#0c1d14);--mist:light-dark(#eafaf2,#0f2a1c);--g:#00a862;--gd:light-dark(#007a47,#4fd69a);--warn:light-dark(#a15c00,#f0b45a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;margin:0}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;text-wrap:balance;font-weight:700}
+.note{font-size:13px;color:var(--mute)}
+.win{margin-top:18px;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 50px -30px rgba(0,0,0,.35);max-width:1240px}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--g);color:#fff;font-weight:600}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.55);display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.left{padding:18px;border-right:1px solid var(--line);display:grid;gap:18px;align-content:start}
+.right{padding:18px;background:var(--panel);display:grid;gap:16px;align-content:start}
+.step h3{font-size:17px;font-weight:500;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--mist);color:var(--gd);font-size:13px;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.filebtn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center}
+button:hover,.filebtn:hover{border-color:var(--g)}
+button.primary{background:var(--g);border-color:var(--g);color:#fff}
+button.primary:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,.filebtn:focus-within,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+select{min-height:44px}
+textarea{min-height:120px;resize:vertical;font-size:15px;line-height:1.5}
+label.l{display:block;font-size:13px;color:var(--mute);margin:8px 0 4px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-top:10px;max-height:190px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--panel);font-weight:600;position:sticky;top:0}
+tr.sel td{background:var(--mist)}
+tbody tr{cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:13px;padding:4px 9px;border-radius:999px;background:var(--mist);color:var(--gd);border:0;min-height:30px;font-weight:500}
+.when{display:grid;gap:8px}
+.radio{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.radio input,.check input{width:20px;height:20px;accent-color:var(--g)}
+.radio.on{border-color:var(--g);background:var(--mist)}
+.dt{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer}
+.check input{flex:none;margin-top:2px}
+.mail{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mh{padding:12px 14px;border-bottom:1px solid var(--line);display:grid;gap:4px;font-size:14px}
+.mh b{display:inline-block;width:62px;color:var(--mute);font-weight:500}
+.mh .subj{font-family:"Space Grotesk",sans-serif;font-size:19px;font-weight:500;margin-top:4px;color:var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--g);color:#fff;white-space:nowrap}
+.tag.now{background:var(--ink);color:var(--bg)}
+.mb{padding:14px;font-size:15px;min-height:150px}
+.warn{font-size:13.5px;color:var(--warn)}
+.pager{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+.pager button{min-height:36px;padding:0 12px;font-size:14px}
+.out h3{font-size:17px;font-weight:500;margin-bottom:8px}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:220px;overflow:auto}
+.log li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
+.log li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{font-size:14px;color:var(--mute);padding:14px;border:1px dashed var(--line);border-radius:10px;text-align:center}
+.dialog{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;padding:16px;z-index:9}
+.dialog.open{display:grid}
+.dbox{background:var(--bg);border-radius:14px;padding:22px;max-width:420px;width:100%;display:grid;gap:12px}
+.dbox h3{font-size:22px}
+.foot{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.left{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:600px){.left,.right{padding:14px}.dt{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.log li.new{animation:pop .5s ease}@keyframes pop{from{transform:translateY(-6px);background:var(--mist)}}}
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="top">
+    <h1>Mail Scheduler</h1>
+    <span class="note">Clickable mock of the desktop app. Sample data; no mail is sent from this page.</span>
+  </div>
+
+  <div class="win">
+    <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Mail Scheduler · Outlook</span></div>
+    <div class="grid">
+      <section class="left">
+        <div class="step">
+          <h3><span class="n">1</span>Data file</h3>
+          <div class="row">
+            <label class="filebtn">Choose CSV…<input type="file" id="file" accept=".csv,text/csv"></label>
+            <button id="sample">Use sample data</button>
+            <span class="note" id="fname">No file selected</span>
+          </div>
+          <div class="scroll" id="tablewrap" hidden><table id="tbl"></table></div>
+        </div>
+
+        <div class="step">
+          <h3><span class="n">2</span>Template</h3>
+          <select id="tpl" aria-label="Template"></select>
+          <label class="l" for="subj">Subject</label>
+          <input id="subj">
+          <label class="l" for="body">Body</label>
+          <textarea id="body"></textarea>
+          <div class="chips" id="chips"></div>
+          <div class="row" style="margin-top:8px">
+            <button id="saveTpl">Save template</button>
+            <span class="note" id="saved"></span>
+          </div>
+        </div>
+
+        <div class="step">
+          <h3><span class="n">3</span>When to send</h3>
+          <div class="when">
+            <label class="radio on" id="rNow"><input type="radio" name="when" value="now" checked>Send now</label>
+            <label class="radio" id="rLater"><input type="radio" name="when" value="later">Schedule for</label>
+            <div class="dt"><input type="date" id="d" aria-label="Date"><input type="time" id="t" aria-label="Time" step="300"></div>
+            <label class="check"><input type="checkbox" id="useCol" checked>Use the row's own SendTime when it has one</label>
+            <label class="check"><input type="checkbox" id="review">Open each mail in Outlook for review first</label>
+          </div>
+        </div>
+        <button class="primary" id="go" disabled>Send / Schedule</button>
+      </section>
+
+      <section class="right">
+        <div class="pager"><span id="rowinfo">Preview</span><span class="row"><button id="prev" aria-label="Previous row">‹ Prev</button><button id="next" aria-label="Next row">Next ›</button></span></div>
+        <div class="mail">
+          <div class="mh">
+            <div><b>To</b><span id="pTo">—</span></div>
+            <div><b>CC</b><span id="pCc">—</span></div>
+            <div><b>When</b><span id="pWhen"></span></div>
+            <div class="subj" id="pSubj">Choose a file to preview</div>
+          </div>
+          <div class="mb" id="pBody"></div>
+        </div>
+        <div class="warn" id="warn"></div>
+        <div class="out">
+          <h3>Outbox</h3>
+          <ul class="log" id="log"></ul>
+          <div class="empty" id="logEmpty">Nothing sent or scheduled yet.</div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <p class="foot">The real app is a Python (Tkinter) window that sends through the Outlook signed in on your laptop. Columns: DMEmail (required), CCEmail, SendTime, plus any others as {Placeholders}.</p>
+</div>
+
+<div class="dialog" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <div class="dbox">
+    <h3 id="dlgT">Confirm</h3>
+    <p id="dlgMsg" style="margin:0"></p>
+    <div class="row" style="justify-content:flex-end"><button id="no">Cancel</button><button class="primary" id="yes">Continue</button></div>
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SAMPLE=`DMName,DMEmail,EmpName,EmpID,CCEmail,SendTime
+Ravi,ravi.dm@company.com,Anil Kumar,100234,anil.kumar@company.com,
+Priya,priya.dm@company.com,Sneha Rao,100567,sneha.rao@company.com,2026-11-28 09:30
+Kiran,kiran.dm@company.com,Mahesh Varma,100912,mahesh.varma@company.com,
+Lakshmi,lakshmi.dm@company.com,Divya Reddy,101045,divya.reddy@company.com,2026-11-30 10:00`;
+let templates=[
+ {name:'Employee details',subject:'Employee details - {EmpName} ({EmpID})',body:'Hi {DMName},\n\nPlease find the details below:\nEmployee: {EmpName}\nEmp ID: {EmpID}\n\nRegards,\nSivamani'},
+ {name:'Reminder',subject:'Reminder: action needed for {EmpName}',body:'Hi {DMName},\n\nThis is a gentle reminder regarding {EmpName} ({EmpID}).\nPlease take the required action at the earliest.\n\nRegards,\nSivamani'},
+ {name:'Onboarding welcome',subject:'Welcome aboard, {EmpName}',body:'Hi {DMName},\n\n{EmpName} ({EmpID}) joins your team this week. I have copied them here so you can connect directly.\n\nRegards,\nSivamani'}
+];
+let rows=[],cols=[],cur=0,pending=null;
+
+function parseCSV(text){
+  const out=[];let row=[],f='',q=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){if(c=='"'){if(text[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c=='"')q=true;else if(c==','){row.push(f);f=''}
+    else if(c=='\n'||c=='\r'){if(c=='\r'&&text[i+1]=='\n')i++;row.push(f);out.push(row);row=[];f=''}
+    else f+=c}
+  if(f||row.length){row.push(f);out.push(row)}
+  return out.filter(r=>r.some(v=>v.trim()));
+}
+function load(text,name){
+  const a=parseCSV(text.replace(/^﻿/,''));
+  if(a.length<2){$('fname').textContent='File has no data rows';return}
+  cols=a[0].map(h=>h.trim());
+  if(!cols.some(c=>c.toLowerCase()=='dmemail')){$('fname').textContent='Needs a DMEmail column';rows=[];render();return}
+  rows=a.slice(1).map(r=>Object.fromEntries(cols.map((c,i)=>[c.toLowerCase(),(r[i]||'').trim()])));
+  cur=0;$('fname').textContent=`${name} · ${rows.length} rows`;render();
+}
+const fill=(t,r)=>t.replace(/\{(\w+)\}/g,(m,k)=>k.toLowerCase() in r?r[k.toLowerCase()]:m);
+function parseT(s){if(!s)return null;const d=new Date(s.replace(' ','T'));return isNaN(d)?null:d}
+function globalT(){if(document.querySelector('[name=when]:checked').value=='now')return null;const d=parseT(`${$('d').value} ${$('t').value}`);return d}
+function rowT(r){const g=globalT();if($('useCol').checked&&r.sendtime){const d=parseT(r.sendtime);return d&&d>new Date()?d:null}return g&&g>new Date()?g:null}
+const fmt=d=>d.toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+
+function render(){
+  $('tablewrap').hidden=!rows.length;
+  $('tbl').innerHTML=rows.length?`<thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr data-i="${i}" class="${i==cur?'sel':''}">${cols.map(c=>`<td>${esc(r[c.toLowerCase()])}</td>`).join('')}</tr>`).join('')}</tbody>`:'';
+  $('chips').innerHTML=cols.map(c=>`<button class="chip" data-c="${esc(c)}">{${esc(c)}}</button>`).join('');
+  $('go').disabled=!rows.length;
+  preview();
+}
+function preview(){
+  const r=rows[cur];
+  $('rowinfo').textContent=rows.length?`Preview · row ${cur+1} of ${rows.length}`:'Preview';
+  $('prev').disabled=cur<=0;$('next').disabled=cur>=rows.length-1;
+  if(!r){$('pTo').textContent='—';$('pCc').textContent='—';$('pWhen').innerHTML='';$('pSubj').textContent='Choose a file to preview';$('pBody').textContent='';$('warn').textContent='';return}
+  $('pTo').textContent=r.dmemail||'(missing - row will be skipped)';
+  $('pCc').textContent=r.ccemail||'—';
+  const w=rowT(r);
+  $('pWhen').innerHTML=w?`<span class="tag">Scheduled · ${esc(fmt(w))}</span>`:'<span class="tag now">Send now</span>';
+  $('pSubj').textContent=fill($('subj').value,r);
+  $('pBody').innerHTML=esc(fill($('body').value,r)).replace(/\n/g,'<br>');
+  const unk=[...new Set(($('subj').value+$('body').value).match(/\{(\w+)\}/g)||[])].filter(p=>!(p.slice(1,-1).toLowerCase() in r));
+  const later=document.querySelector('[name=when]:checked').value=='later',g=globalT();
+  $('warn').textContent=(unk.length?`Not in your file: ${unk.join(', ')} `:'')+(later&&(!g||g<=new Date())?'Pick a future date and time.':'');
+}
+function fillTpl(i){const t=templates[i];$('subj').value=t.subject;$('body').value=t.body;preview()}
+function tplList(sel){$('tpl').innerHTML=templates.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('');$('tpl').value=sel;fillTpl(sel)}
+
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>load(rd.result,f.name);rd.readAsText(f)});
+$('sample').addEventListener('click',()=>load(SAMPLE,'sample_mail_list.csv'));
+$('tbl').addEventListener('click',e=>{const tr=e.target.closest('tr[data-i]');if(tr){cur=+tr.dataset.i;render()}});
+$('chips').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(!c)return;const b=$('body'),p=b.selectionStart??b.value.length;b.value=b.value.slice(0,p)+`{${c.dataset.c}}`+b.value.slice(b.selectionEnd??p);b.focus();preview()});
+$('tpl').addEventListener('change',()=>fillTpl(+$('tpl').value));
+['subj','body','d','t'].forEach(id=>$(id).addEventListener('input',preview));
+$('useCol').addEventListener('change',preview);
+document.querySelectorAll('[name=when]').forEach(r=>r.addEventListener('change',()=>{const now=document.querySelector('[value=now]').checked;$('rNow').classList.toggle('on',now);$('rLater').classList.toggle('on',!now);preview()}));
+$('d').addEventListener('focus',()=>{document.querySelector('[value=later]').click()});
+$('t').addEventListener('focus',()=>{document.querySelector('[value=later]').click()});
+$('saveTpl').addEventListener('click',()=>{const i=+$('tpl').value;templates[i].subject=$('subj').value;templates[i].body=$('body').value;$('saved').textContent=`Saved "${templates[i].name}"`;setTimeout(()=>$('saved').textContent='',2000)});
+$('prev').addEventListener('click',()=>{if(cur>0){cur--;render()}});
+$('next').addEventListener('click',()=>{if(cur<rows.length-1){cur++;render()}});
+
+$('go').addEventListener('click',()=>{
+  const later=document.querySelector('[name=when]:checked').value=='later',g=globalT();
+  if(later&&(!g||g<=new Date())){preview();return}
+  const sched=rows.filter(r=>r.dmemail&&rowT(r)).length,now=rows.filter(r=>r.dmemail&&!rowT(r)).length,skip=rows.length-sched-now;
+  $('dlgMsg').textContent=$('review').checked?`${rows.length-skip} mails will open in Outlook for review.`:`${now} sent now, ${sched} scheduled${skip?`, ${skip} skipped (no DMEmail)`:''}.`;
+  pending=true;$('dlg').classList.add('open');$('yes').focus();
+});
+$('no').addEventListener('click',()=>{$('dlg').classList.remove('open');pending=null});
+$('yes').addEventListener('click',()=>{
+  $('dlg').classList.remove('open');if(!pending)return;pending=null;
+  const items=rows.map(r=>{if(!r.dmemail)return{to:'(no DMEmail)',s:'Skipped'};const w=rowT(r);return{to:r.dmemail,s:$('review').checked?'Opened for review':w?`Scheduled ${fmt(w)}`:'Sent'}});
+  $('log').innerHTML=items.map(x=>`<li class="new"><span>${esc(x.to)}</span><span class="tag ${x.s=='Sent'||x.s=='Opened for review'?'now':''}">${esc(x.s)}</span></li>`).join('')+$('log').innerHTML;
+  $('logEmpty').hidden=true;
+});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')$('no').click()});
+
+const tm=new Date(Date.now()+864e5);tm.setHours(9,30,0,0);
+$('d').value=tm.toISOString().slice(0,10);$('t').value='09:30';
+tplList(0);load(SAMPLE,'sample_mail_list.csv');
+}
+</script>
+</body>
+</html>
