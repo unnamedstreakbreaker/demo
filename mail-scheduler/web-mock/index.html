@@ -403,6 +403,18 @@ button.danger{color:light-dark(#b91c1c,#fca5a5)}
 @media(max-width:600px){.board4{grid-template-columns:minmax(0,1fr)}#tSearch{max-width:none!important;flex:1}}
 
 @media(max-width:600px){#v-tracker .tbar>.row{flex:1 1 100%}#v-tracker .tbar>.row:last-child{flex-wrap:nowrap}#tAdd{flex:none}.prof{padding:12px 14px;gap:12px}.prof .av{width:44px;height:44px;font-size:17px}.prof h4{font-size:17px}.prof .nums{gap:14px}.prof .nums b{font-size:18px}}
+
+/* newsletter v2 */
+.refine{padding:16px;border-radius:16px;background:light-dark(#fff,#16222a);border:1px solid light-dark(color-mix(in srgb,var(--t) 25%,#fff),#24343b)}
+.refine .chip{font-weight:500}
+.vsel{min-height:36px;padding:4px 10px;width:auto;max-width:240px;font-size:14px}
+.src.data .ic{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.filebtn.fp{background:var(--t)!important;color:#fff!important;border-color:var(--t)!important}
+.nl.busy{opacity:.55;transition:opacity .2s}
+.nl table{font-variant-numeric:tabular-nums}
+#v-newsletter .nl{max-height:none}
+#v-newsletter .tool{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+@media(max-width:1180px){#v-newsletter .tool{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -540,8 +552,10 @@ button.danger{color:light-dark(#b91c1c,#fca5a5)}
   <div class="tool glass">
     <div class="tl">
       <div class="step"><h3><span class="n">1</span>Sources</h3>
-        <div class="row"><label class="filebtn">Add files…<input type="file" id="nFile" multiple accept=".txt,.eml,.pdf,.md,text/plain,application/pdf,message/rfc822"></label><button id="nPaste">Paste a mail</button><span class="note" id="nCount"></span></div>
+        <div class="row"><label class="filebtn fp">Upload ZIP…<input type="file" id="nZip" accept=".zip,application/zip"></label><label class="filebtn">Add files…<input type="file" id="nFile" multiple accept=".txt,.eml,.pdf,.md,.csv,.html,text/plain,application/pdf,message/rfc822,text/csv"></label><button id="nPaste">Paste a mail</button><button id="nSampleZip">Load sample pack</button></div>
+        <p class="note" style="margin:8px 0 0">A ZIP can hold mails (.eml), PDFs, notes (.txt, .md) and figures (.csv). Name figure files by year, like hr_metrics_2025.csv, or use one CSV with a column per year.</p>
         <div id="pasteBox" hidden><textarea id="nText" placeholder="Paste the mail text here. The first line becomes the headline."></textarea><div class="row" style="margin-top:6px"><button class="sm p" id="nAdd">Add source</button><button class="sm" id="nCancel">Cancel</button></div></div>
+        <p class="note" id="nCount" style="margin:10px 0 0;font-weight:600"></p>
         <div class="srcs" id="nSrcs"></div>
       </div>
       <div class="step"><h3><span class="n">2</span>Template</h3>
@@ -549,12 +563,19 @@ button.danger{color:light-dark(#b91c1c,#fca5a5)}
       </div>
       <div class="step"><h3><span class="n">3</span>Details</h3>
         <div class="g2"><div><label class="l" for="nTitle">Title</label><input id="nTitle" value="Topaz COE Monthly"></div><div><label class="l" for="nEd">Edition</label><input id="nEd" value="November 2026"></div></div>
-        <label class="l" for="nIntro">Intro</label><textarea id="nIntro" style="min-height:80px">Here is what moved across the team this month: delivery wins, new faces and what the AI guild is building next.</textarea>
+        <label class="l" for="nIntro">Intro</label><textarea id="nIntro" style="min-height:80px">Here is what moved across the team this month: delivery wins, new faces, what the AI guild is building next, and how this year compares with last year.</textarea>
+        <label class="check"><input type="checkbox" id="nCmp" checked><span>Add a this year vs last year comparison<br><small class="note" id="nCmpNote"></small></span></label>
       </div>
       <div class="row"><button class="p" id="nGen">Generate newsletter</button><button id="nCopy">Copy HTML</button></div>
     </div>
     <div class="tr">
-      <div class="pager"><span>Preview</span><span id="nMeta"></span></div>
+      <div class="refine">
+        <label class="l" for="nPrompt" style="margin-top:0">Ask Claude to change it</label>
+        <div class="chips" id="nSug" style="margin:0 0 10px"></div>
+        <textarea id="nPrompt" placeholder="e.g. Make it shorter, more formal, and add a thank-you note for the wellness team" style="min-height:76px"></textarea>
+        <div class="row" style="margin-top:10px"><button class="p" id="nApply">Apply changes</button><span class="note" id="nAIst" style="flex:1;min-width:160px"></span></div>
+      </div>
+      <div class="pager"><span>Preview · <span id="nMeta"></span></span><span class="row"><label class="note" for="nVer">Version</label><select id="nVer" class="vsel"></select></span></div>
       <div class="nl" id="nOut"></div>
     </div>
   </div>
@@ -671,6 +692,7 @@ Your case is {Status}. Pending: {ActionPending}.</pre>
 <div class="toast glass" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -685,7 +707,7 @@ const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?
 
 /* ---------- routing ---------- */
 const views=['home','mailer','newsletter','tracker','admin'];
-const VT={home:['Dashboard','Mail runs, newsletters and team tasks at a glance'],mailer:['Mailer & Meetings','Sample data · nothing is sent from this mock'],newsletter:['Newsletter Studio','Sample sources · add your own .txt, .eml or .pdf'],tracker:['Team Tracker','Shared board for Aashriha and Revati'],admin:['Admin','Templates, variables and CSV checks used across WorkDesk']};
+const VT={home:['Dashboard','Mail runs, newsletters and team tasks at a glance'],mailer:['Mailer & Meetings','Sample data · nothing is sent from this mock'],newsletter:['Newsletter Studio','Build a newsletter from a ZIP of mails, PDFs and figures, then refine it with Claude'],tracker:['Team Tracker','Shared board for Aashriha and Revati'],admin:['Admin','Templates, variables and CSV checks used across WorkDesk']};
 function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';views.forEach(x=>$('v-'+x).classList.toggle('on',x==v));document.querySelectorAll('.navl a').forEach(a=>a.classList.toggle('on',a.dataset.v==v));$('vTitle').textContent=VT[v][0];$('vSub').textContent=VT[v][1];if(v=='home')renderHome();window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
@@ -794,31 +816,96 @@ $('yes').addEventListener('click',()=>{$('dlg').classList.remove('open');if(pend
 document.addEventListener('keydown',e=>{if(e.key=='Escape')$('no').click()});
 
 /* ---------- NEWSLETTER ---------- */
-let srcs=[
+const S_STORIES=[
  {name:'Q4 delivery wins.eml',type:'EML',title:'Q4 delivery wins',text:'The CMA CGM release went live on schedule with zero P1 defects in the first week. The team closed 46 stories across two sprints and cut the average review time from three days to one. Special thanks to everyone who covered the weekend cutover.'},
  {name:'New joiners.eml',type:'EML',title:'Five new faces in Topaz COE',text:'We welcome five engineers to the COE this month, joining the RAG and agentic AI tracks. They start with a two-week ramp-up on LangChain, Spring AI and our internal evaluation harness. Say hello on the team channel and help them settle in.'},
- {name:'AI guild notes.txt',type:'TXT',title:'AI guild: what we are building',text:'The guild demoed an L1 support agent that resolves password and access tickets without hand-off. Next month the focus moves to a market signal agent and a reusable invoice validator. Anyone can join the Thursday build hour to pair on these.'}];
-let nSel='n1',nOn=true;
+ {name:'AI guild notes.txt',type:'TXT',title:'AI guild: what we are building',text:'The guild demoed an L1 support agent that resolves password and access tickets without hand-off. Next month the focus moves to a market signal agent and a reusable invoice validator. Anyone can join the Thursday build hour to pair on these.'},
+ {name:'Wellness week recap.pdf',type:'PDF',title:'Wellness week recap',text:'Over 300 colleagues joined the yoga, nutrition and mental health sessions during wellness week. The most requested follow-up was a monthly mindfulness hour, which starts in December. Thank you to the wellness champions who ran every session.'}];
+const S_DATA={'hr_metrics_2025.csv':`Metric,Value
+Headcount,412
+New joiners,58
+Exits,74
+Attrition rate (%),18.2
+Training hours per employee,16
+Engagement score (%),71
+Internal promotions,22
+Average time to hire (days),41
+Offer acceptance rate (%),86`,'hr_metrics_2026.csv':`Metric,Value
+Headcount,468
+New joiners,84
+Exits,61
+Attrition rate (%),13.9
+Training hours per employee,24
+Engagement score (%),78
+Internal promotions,31
+Average time to hire (days),33
+Offer acceptance rate (%),81`};
+let srcs=[],dfs=[],nDoc=null,nVers=[],nVi=0,zipName='';
+let nSel='n1',nOn=true,aiS=null,aiBusy=false;
 const nList=()=>lib.filter(t=>t.type=='news'),nCur=()=>nList().find(t=>t.id==nSel)||nList()[0],nName=()=>(nCur()||{name:''}).name;
-const sum=(t,n)=>{const s=t.replace(/\s+/g,' ').trim().match(/[^.!?]+[.!?]+/g)||[t];return s.slice(0,n).join(' ').trim()};
+const sum=(t,n)=>{const s=String(t).replace(/\s+/g,' ').trim().match(/[^.!?]+[.!?]+/g)||[t];return s.slice(0,n).join(' ').trim()};
+const num=v=>{const x=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isNaN(x)?null:x};
+const LOWER=/attrition|exit|leaver|time to hire|absen|cost|ticket|overdue|complaint|incident|turnover/i;
+/* data files */
+function parseData(name,text){
+  const a=parseCSV(text.replace(/^﻿/,''));if(a.length<2)return[];
+  const h=a[0].map(x=>x.trim()),yrN=(name.match(/(19|20)\d\d/)||[])[0];
+  const yearCols=h.map((x,i)=>/^(19|20)\d\d$/.test(x)?i:-1).filter(i=>i>0);
+  if(yearCols.length>=2)return yearCols.map(i=>({name,year:h[i],m:a.slice(1).filter(r=>r[0]).map(r=>({k:r[0].trim(),v:num(r[i])})).filter(x=>x.v!=null)}));
+  const yi=h.findIndex(x=>/^year$/i.test(x)),vi=h.findIndex((x,i)=>i>0&&/value|count|total|score/i.test(x));
+  if(yi>=0){const by={};a.slice(1).forEach(r=>{const y=r[yi];if(!y)return;(by[y]=by[y]||[]).push({k:r[0].trim(),v:num(r[vi>0?vi:1])})});return Object.entries(by).map(([y,m])=>({name,year:y,m:m.filter(x=>x.v!=null)}))}
+  return[{name,year:yrN||'Year '+(dfs.length+1),m:a.slice(1).filter(r=>r[0]).map(r=>({k:r[0].trim(),v:num(r[vi>0?vi:1])})).filter(x=>x.v!=null)}];
+}
+function compare(){
+  const ys=[...new Set(dfs.map(d=>d.year))].sort();if(ys.length<2)return null;
+  const last=ys[ys.length-2],cur=ys[ys.length-1],A=dfs.filter(d=>d.year==last).flatMap(d=>d.m),B=dfs.filter(d=>d.year==cur).flatMap(d=>d.m);
+  const rows=B.map(b=>{const a=A.find(x=>norm(x.k)==norm(b.k));if(!a)return null;const d=b.v-a.v,pct=a.v?d/a.v*100:0,lb=LOWER.test(b.k);return{m:b.k,a:a.v,b:b.v,d,pct,pctM:/%|percent|rate|score/i.test(b.k),good:d==0?null:(lb?d<0:d>0)}}).filter(Boolean);
+  return rows.length?{last,cur,rows}:null;
+}
+const fv=(r,v)=>`${Number.isInteger(v)?v.toLocaleString('en-IN'):v.toLocaleString('en-IN',{maximumFractionDigits:1})}${r.pctM&&/%/.test(r.m)?'%':''}`;
+const chg=r=>r.d==0?'no change':r.pctM&&/%/.test(r.m)?`${r.d>0?'+':''}${r.d.toFixed(1)} pts`:`${r.d>0?'+':''}${r.pct.toFixed(1)}%`;
+function ruleAnalysis(c){if(!c)return[];const R=c.rows,imp=R.filter(r=>r.good===true),dec=R.filter(r=>r.good===false),by=x=>x.slice().sort((p,q)=>Math.abs(q.pct)-Math.abs(p.pct));
+  const out=[`${imp.length} of ${R.length} measures improved between ${c.last} and ${c.cur}${dec.length?`, and ${dec.length} slipped`:''}.`];
+  by(imp).slice(0,3).forEach(r=>out.push(`${r.m} ${r.d>0?'rose':'fell'} from ${fv(r,r.a)} to ${fv(r,r.b)} (${chg(r)}), a clear improvement.`));
+  by(dec).slice(0,2).forEach(r=>out.push(`${r.m} moved the wrong way, from ${fv(r,r.a)} to ${fv(r,r.b)} (${chg(r)}). Worth a closer look.`));
+  return out}
+/* build doc + render */
+function nGenerate(label){
+  const c=compare();
+  nDoc={title:$('nTitle').value,edition:$('nEd').value,intro:$('nIntro').value,stories:srcs.map(s=>({title:s.title,body:sum(s.text,3)})),cmp:c,analysis:ruleAnalysis(c)};
+  nVers.push({label:label||'Generated from sources',doc:JSON.parse(JSON.stringify(nDoc))});nVi=nVers.length-1;nVerR();
+}
+function nVerR(){$('nVer').innerHTML=nVers.map((v,i)=>`<option value="${i}" ${i==nVi?'selected':''}>v${i+1} · ${esc(v.label.length>34?v.label.slice(0,34)+'…':v.label)}</option>`).join('')}
+function cmpHTML(d){const c=d.cmp;if(!c||!$('nCmp').checked)return'';
+  const rows=c.rows.map(r=>{const mx=Math.max(Math.abs(r.a),Math.abs(r.b))||1,col=r.good===true?'#15803d':r.good===false?'#b91c1c':'#64748b',ar=r.d>0?'▲':r.d<0?'▼':'■';
+    return`<tr><td style="padding:7px 6px;border-bottom:1px solid #e2e8f0">${esc(r.m)}<div style="height:5px;width:${Math.round(Math.abs(r.a)/mx*100)}%;background:#cbd5e1;border-radius:3px;margin-top:5px"></div><div style="height:5px;width:${Math.round(Math.abs(r.b)/mx*100)}%;background:#0d9488;border-radius:3px;margin-top:2px"></div></td><td align="right" style="padding:7px 6px;border-bottom:1px solid #e2e8f0;color:#64748b;white-space:nowrap">${esc(fv(r,r.a))}</td><td align="right" style="padding:7px 6px;border-bottom:1px solid #e2e8f0;font-weight:700;white-space:nowrap">${esc(fv(r,r.b))}</td><td align="right" style="padding:7px 6px;border-bottom:1px solid #e2e8f0;color:${col};font-weight:700;white-space:nowrap">${ar} ${esc(chg(r))}</td></tr>`}).join('');
+  const imp=c.rows.filter(r=>r.good===true).length;
+  return`<div style="margin-top:18px;border-top:1px solid #e2e8f0;padding-top:16px"><h3 style="font-size:19px;margin:0 0 2px;color:#0f172a">${esc(c.cur)} vs ${esc(c.last)}: how we did</h3><p style="margin:0 0 10px;color:#475569;font-size:13px">${imp} of ${c.rows.length} measures improved · grey bar ${esc(c.last)}, teal bar ${esc(c.cur)}</p>
+  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13.5px"><tr style="background:#f1f5f9"><th align="left" style="padding:8px">Measure</th><th align="right" style="padding:8px">${esc(c.last)}</th><th align="right" style="padding:8px">${esc(c.cur)}</th><th align="right" style="padding:8px">Change</th></tr>${rows}</table></div>
+  ${d.analysis&&d.analysis.length?`<h4 style="font-size:16px;margin:16px 0 6px;color:#0f766e">What the numbers say</h4><ul style="margin:0;padding-left:18px;display:grid;gap:6px">${d.analysis.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`}
+function nBuild(){const t=nCur();return t?newsHTML(t):''}
+function newsHTML(t,d){d=d||nDoc;if(!d)return'';
+  const title=esc(d.title),ed=esc(d.edition),intro=esc(d.intro),S=d.stories||[],cm=cmpHTML(d);
+  if(!t.builtin){const stories=S.map(s=>`<h3 style="color:#0f766e;margin:16px 0 4px;font-size:17px">${esc(s.title)}</h3><p style="margin:0">${esc(s.body)}</p>`).join('');
+    let b=String(t.body);const hasC=/\{Comparison\}/i.test(b);
+    b=b.replace(/\{Title\}/gi,()=>title).replace(/\{Edition\}/gi,()=>ed).replace(/\{Intro\}/gi,()=>intro).replace(/\{Stories\}/gi,()=>stories+(hasC?'':cm)).replace(/\{Comparison\}/gi,()=>cm).replace(/\{Date\}/gi,()=>esc(new Date().toLocaleDateString('en-IN')));
+    return clean(b)}
+  const k=t.builtin;let inner;
+  if(!S.length)inner='<p>Add at least one source.</p>';
+  else if(k=='brief')inner=`<p>${intro}</p><ul>${S.map(s=>`<li><b>${esc(s.title)}</b> - ${esc(sum(s.body,1))}</li>`).join('')}</ul>`;
+  else if(k=='spot')inner=`<p>${intro}</p><div class="grid2">${S.map(s=>`<article><h4>${esc(s.title)}</h4><div>${esc(sum(s.body,2))}</div></article>`).join('')}</div>`;
+  else inner=`<p>${intro}</p>${S.map(s=>`<article><h4>${esc(s.title)}</h4><div>${esc(s.body)}</div></article>`).join('')}`;
+  return `<div class="mast"><small>${ed}</small><h3>${title}</h3></div><div class="in">${inner}${cm}</div><div class="foot">Compiled from ${srcs.length} source${srcs.length==1?'':'s'}${dfs.length?` and ${dfs.length} data file${dfs.length==1?'':'s'}`:''} · reply to this mail to suggest a story</div>`;
+}
+function nShow(){$('nOut').innerHTML=nOn&&nDoc?nBuild():`<div class="in" style="color:#56676a;padding:40px 22px;text-align:center"><p style="margin:0">Pick a template and press <b>Generate newsletter</b>.</p></div>`;$('nMeta').textContent=nOn?nName():''}
 function nRenderSrcs(){
-  $('nSrcs').innerHTML=srcs.length?srcs.map((s,i)=>`<div class="src"><span class="ic">${esc(s.type)}</span><div><b>${esc(s.title)}</b><small>${esc(s.name)} · ${s.text.split(/\s+/).length} words</small></div><button class="sm" data-x="${i}" aria-label="Remove ${esc(s.name)}">Remove</button></div>`).join(''):'<div class="empty">Add mails, PDFs or text files to start.</div>';
-  $('nCount').textContent=`${srcs.length} source${srcs.length==1?'':'s'}`;
+  const yrs=[...new Set(dfs.map(d=>d.year))].sort();
+  $('nSrcs').innerHTML=(srcs.length||dfs.length)?srcs.map((s,i)=>`<div class="src"><span class="ic">${esc(s.type)}</span><div><b>${esc(s.title)}</b><small>${esc(s.name)} · ${String(s.text).split(/\s+/).length} words</small></div><button class="sm" data-x="${i}" aria-label="Remove ${esc(s.name)}">Remove</button></div>`).join('')+dfs.map((d,i)=>`<div class="src data"><span class="ic">DATA</span><div><b>${esc(d.year)} figures</b><small>${esc(d.name)} · ${d.m.length} measures</small></div><button class="sm" data-dx="${i}" aria-label="Remove ${esc(d.name)}">Remove</button></div>`).join(''):'<div class="empty">Upload a ZIP of mails, PDFs, notes and data files to start.</div>';
+  $('nCount').textContent=`${srcs.length} stor${srcs.length==1?'y':'ies'} · ${dfs.length} data file${dfs.length==1?'':'s'}${zipName?' · from '+zipName:''}`;
+  const ok=yrs.length>=2;$('nCmp').disabled=!ok;$('nCmpNote').textContent=ok?`Compares ${yrs[yrs.length-1]} with ${yrs[yrs.length-2]}`:'Add data files for two years (e.g. hr_metrics_2025.csv and hr_metrics_2026.csv) to compare';
 }
 function nRenderTpls(){if(!nList().some(t=>t.id==nSel)&&nList().length)nSel=nList()[0].id;$('nTpls').innerHTML=nList().map(t=>`<button class="tp ${t.id==nSel?'on':''}" data-t="${esc(t.id)}"><span class="mini"><i></i><i></i><i style="width:70%"></i></span><b style="font-size:14.5px">${esc(t.name)}</b><small class="note">${t.builtin?esc(t.body):'Uploaded format'}</small></button>`).join('')}
-function nBuild(){const t=nCur();return t?newsHTML(t):''}
-function newsHTML(t){
-  const title=esc($('nTitle').value),ed=esc($('nEd').value),intro=esc($('nIntro').value);
-  if(!t.builtin){const stories=srcs.map(s=>`<h3 style="color:#0f766e;margin:16px 0 4px;font-size:17px">${esc(s.title)}</h3><p style="margin:0">${esc(sum(s.text,2))}</p>`).join('');
-    return clean(String(t.body).replace(/\{Title\}/gi,()=>title).replace(/\{Edition\}/gi,()=>ed).replace(/\{Intro\}/gi,()=>intro).replace(/\{Stories\}/gi,()=>stories).replace(/\{Date\}/gi,()=>esc(new Date().toLocaleDateString('en-IN'))))}
-  const k=t.builtin;let inner;
-  if(!srcs.length)inner='<p>Add at least one source.</p>';
-  else if(k=='brief')inner=`<p>${intro}</p><ul>${srcs.map(s=>`<li><b>${esc(s.title)}</b> - ${esc(sum(s.text,1))}</li>`).join('')}</ul>`;
-  else if(k=='spot')inner=`<p>${intro}</p><div class="grid2">${srcs.map(s=>`<article><h4>${esc(s.title)}</h4><div>${esc(sum(s.text,2))}</div></article>`).join('')}</div>`;
-  else inner=`<p>${intro}</p>${srcs.map(s=>`<article><h4>${esc(s.title)}</h4><div>${esc(sum(s.text,3))}</div></article>`).join('')}`;
-  return `<div class="mast"><small>${ed}</small><h3>${title}</h3></div><div class="in">${inner}</div><div class="foot">Compiled from ${srcs.length} source${srcs.length==1?'':'s'} · reply to this mail to suggest a story</div>`;
-}
-function nShow(){$('nOut').innerHTML=nOn?nBuild():`<div class="in" style="color:#56676a;padding:40px 22px;text-align:center"><p style="margin:0">Pick a template and press <b>Generate newsletter</b>.</p></div>`;$('nMeta').textContent=nOn?nName():''}
+/* reading files */
 async function readFile(f){
   const ext=f.name.split('.').pop().toLowerCase();
   if(ext=='pdf'){
@@ -830,17 +917,73 @@ async function readFile(f){
   }
   const raw=await f.text();
   if(ext=='eml'){const [h,...b]=raw.split(/\r?\n\r?\n/);const s=(h.match(/^Subject:\s*(.+)$/mi)||[])[1];return{type:'EML',title:s||f.name,text:b.join('\n\n').replace(/<[^>]+>/g,' ')}}
-  const lines=raw.trim().split(/\r?\n/);return{type:ext.toUpperCase().slice(0,4),title:lines[0].slice(0,80)||f.name,text:lines.slice(1).join(' ')||lines[0]};
+  if(ext=='html'||ext=='htm'){const d=new DOMParser().parseFromString(raw,'text/html');return{type:'HTML',title:(d.title||f.name).slice(0,80),text:(d.body?d.body.textContent:raw).replace(/\s+/g,' ').trim()}}
+  const lines=raw.trim().split(/\r?\n/);return{type:ext.toUpperCase().slice(0,4),title:lines[0].replace(/^#+\s*/,'').slice(0,80)||f.name,text:lines.slice(1).join(' ')||lines[0]};
 }
-$('nFile').addEventListener('change',async e=>{for(const f of e.target.files){try{const r=await readFile(f);if(!r.text.trim())throw new Error('no text found');srcs.push({name:f.name,...r})}catch(err){toast(`Couldn't read ${f.name}: ${err.message}`)}}e.target.value='';nRenderSrcs();if(nOn)nShow()});
+async function ingest(f){const ext=f.name.split('.').pop().toLowerCase();
+  if(ext=='csv'){const p=parseData(f.name,await f.text());if(!p.length)throw new Error('no figures found');dfs.push(...p);return}
+  if(!['txt','md','eml','pdf','html','htm'].includes(ext))return;
+  const r=await readFile(f);if(!String(r.text).trim())throw new Error('no text found');srcs.push({name:f.name,...r})}
+async function readZip(f){
+  if(!window.JSZip)throw new Error('ZIP reader not available');
+  const z=await JSZip.loadAsync(f);let n=0;
+  for(const e of Object.values(z.files)){const base=e.name.split('/').pop();if(e.dir||!base||/(^|\/)(__MACOSX|\.)/.test(e.name)||base.startsWith('.'))continue;
+    if(!/\.(txt|md|eml|pdf|csv|html?)$/i.test(base))continue;
+    try{await ingest(new File([await e.async('blob')],base));n++}catch(err){toast(`Skipped ${base}: ${err.message}`)}}
+  return n}
+function afterAdd(){nRenderSrcs();nGenerate('Generated from sources');nOn=true;nShow()}
+$('nZip').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('nCount').textContent='Reading ZIP…';
+  try{srcs=[];dfs=[];zipName=f.name;const n=await readZip(f);if(!n){toast('No mails, PDFs, notes or CSV files found in that ZIP');nRenderSrcs();return}afterAdd();log(`Newsletter sources loaded from ${f.name} (${n} files)`);toast(`${n} files read from ${f.name}`)}catch(err){toast(`Couldn't open ZIP: ${err.message}`);nRenderSrcs()}});
+$('nFile').addEventListener('change',async e=>{for(const f of e.target.files){try{await ingest(f)}catch(err){toast(`Couldn't read ${f.name}: ${err.message}`)}}e.target.value='';afterAdd()});
+$('nSampleZip').addEventListener('click',()=>{srcs=JSON.parse(JSON.stringify(S_STORIES));dfs=[];Object.entries(S_DATA).forEach(([n,t])=>dfs.push(...parseData(n,t)));zipName='sample_hr_pack.zip';afterAdd();toast('Sample pack loaded: 4 stories and 2 years of figures')});
 $('nPaste').addEventListener('click',()=>{$('pasteBox').hidden=false;$('nText').focus()});
 $('nCancel').addEventListener('click',()=>{$('pasteBox').hidden=true;$('nText').value=''});
-$('nAdd').addEventListener('click',()=>{const v=$('nText').value.trim();if(!v)return;const l=v.split(/\r?\n/);srcs.push({name:'Pasted mail',type:'MAIL',title:l[0].replace(/^Subject:\s*/i,'').slice(0,80),text:l.slice(1).join(' ')||l[0]});$('nText').value='';$('pasteBox').hidden=true;nRenderSrcs();if(nOn)nShow()});
-$('nSrcs').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b){srcs.splice(+b.dataset.x,1);nRenderSrcs();if(nOn)nShow()}});
+$('nAdd').addEventListener('click',()=>{const v=$('nText').value.trim();if(!v)return;const l=v.split(/\r?\n/);srcs.push({name:'Pasted mail',type:'MAIL',title:l[0].replace(/^Subject:\s*/i,'').slice(0,80),text:l.slice(1).join(' ')||l[0]});$('nText').value='';$('pasteBox').hidden=true;afterAdd()});
+$('nSrcs').addEventListener('click',e=>{const b=e.target.closest('[data-x]'),d=e.target.closest('[data-dx]');if(b)srcs.splice(+b.dataset.x,1);else if(d)dfs.splice(+d.dataset.dx,1);else return;afterAdd()});
 $('nTpls').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){nSel=b.dataset.t;nRenderTpls();if(nOn)nShow()}});
-['nTitle','nEd','nIntro'].forEach(id=>$(id).addEventListener('input',()=>{if(nOn)nShow()}));
-$('nGen').addEventListener('click',()=>{if(!srcs.length){toast('Add a source first');return}nOn=true;nShow();stats.news++;store.set('stats2',stats);log(`Newsletter "${$('nTitle').value}" generated (${nName()})`);toast('Newsletter generated')});
-$('nCopy').addEventListener('click',async()=>{if(!nOn){toast('Generate it first');return}try{await navigator.clipboard.writeText(`<div style="font-family:Arial,sans-serif;max-width:640px">${nBuild()}</div>`);toast('HTML copied - paste into Outlook')}catch(e){toast('Copy was blocked by the browser')}});
+$('nCmp').addEventListener('change',nShow);
+[['nTitle','title'],['nEd','edition'],['nIntro','intro']].forEach(([id,k])=>$(id).addEventListener('input',()=>{if(nDoc){nDoc[k]=$(id).value;nShow()}}));
+$('nVer').addEventListener('change',()=>{nVi=+$('nVer').value;nDoc=JSON.parse(JSON.stringify(nVers[nVi].doc));$('nTitle').value=nDoc.title;$('nEd').value=nDoc.edition;$('nIntro').value=nDoc.intro;nShow()});
+$('nGen').addEventListener('click',()=>{if(!srcs.length){toast('Add a source first');return}nGenerate('Regenerated from sources');nOn=true;nShow();stats.news++;store.set('stats2',stats);log(`Newsletter "${$('nTitle').value}" generated (${nName()})`);toast('Newsletter generated')});
+$('nCopy').addEventListener('click',async()=>{if(!nOn){toast('Generate it first');return}try{await navigator.clipboard.writeText(`<div style="font-family:Arial,sans-serif;max-width:680px">${nBuild()}</div>`);toast('HTML copied - paste into Outlook')}catch(e){toast('Copy was blocked by the browser')}});
+/* AI: refine with a prompt (Claude via the sample capability) */
+const SUGG=['Make it shorter and punchier','Use a more formal tone for leadership','Explain the year-on-year trends in more depth','Add a closing note thanking all teams','Lead with the strongest numbers'];
+$('nSug').innerHTML=SUGG.map(s=>`<button class="chip" data-s="${esc(s)}">${esc(s)}</button>`).join('');
+$('nSug').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){$('nPrompt').value=b.dataset.s;$('nPrompt').focus()}});
+function aiState(msg,ready){$('nAIst').textContent=msg;$('nApply').disabled=!ready||aiBusy;$('nPrompt').disabled=!ready}
+aiState('Connecting to Claude…',false);
+if(window.claude&&window.claude.use){window.claude.use('sample').then(s=>{aiS=s;aiState(s?'Claude rewrites the text. Figures always come from your data files.':'AI edits are available when this page is opened in Claude.',!!s)}).catch(()=>aiState('AI edits are not available in this view.',false))}else aiState('AI edits are available when this page is opened in Claude.',false);
+async function nRefine(){
+  const pr=$('nPrompt').value.trim();if(!pr){$('nPrompt').focus();return}if(!aiS||!nDoc||aiBusy)return;
+  aiBusy=true;aiState('Claude is updating the newsletter…',true);$('nApply').disabled=true;$('nOut').classList.add('busy');
+  const cur={title:nDoc.title,edition:nDoc.edition,intro:nDoc.intro,stories:nDoc.stories,analysis:nDoc.analysis};
+  const data=nDoc.cmp?{compare:`${nDoc.cmp.cur} vs ${nDoc.cmp.last}`,rows:nDoc.cmp.rows.map(r=>({measure:r.m,[nDoc.cmp.last]:r.a,[nDoc.cmp.cur]:r.b,change:chg(r),better:r.good}))}:null;
+  const input=`You edit an internal HR newsletter. Apply the instruction below and reply with ONLY a JSON object, no other text, in exactly this shape:
+{"title":string,"edition":string,"intro":string,"stories":[{"title":string,"body":string}],"analysis":[string]}
+Rules: plain text only (no markdown, no HTML). Never invent figures: use only numbers present in the newsletter or the year-on-year data. "analysis" is 2 to 6 short sentences interpreting the year-on-year data for HR leadership, or [] if there is no data. Keep every story unless the instruction asks to drop or merge some. Keep the edition unless asked.
+Instruction: ${pr}
+Current newsletter: ${JSON.stringify(cur)}
+Year-on-year data: ${JSON.stringify(data)}`;
+  try{
+    const res=await aiS(input,{modelTier:'default',onText:({text})=>{$('nAIst').textContent=`Claude is writing… ${text.length} characters`}});
+    const m=String(res.text).match(/\{[\s\S]*\}/);if(!m)throw{message:'Claude did not return a newsletter. Try rephrasing.'};
+    const j=JSON.parse(m[0]),S=x=>typeof x=='string'?x.slice(0,4000):'';
+    const nd={...nDoc,title:S(j.title)||nDoc.title,edition:S(j.edition)||nDoc.edition,intro:S(j.intro)||nDoc.intro,
+      stories:Array.isArray(j.stories)?j.stories.slice(0,15).map(s=>({title:S(s&&s.title),body:S(s&&s.body)})).filter(s=>s.title||s.body):nDoc.stories,
+      analysis:Array.isArray(j.analysis)?j.analysis.slice(0,8).map(S).filter(Boolean):nDoc.analysis};
+    nDoc=nd;nVers.push({label:pr,doc:JSON.parse(JSON.stringify(nd))});nVi=nVers.length-1;nVerR();
+    $('nTitle').value=nd.title;$('nEd').value=nd.edition;$('nIntro').value=nd.intro;nShow();$('nPrompt').value='';
+    log(`Newsletter updated with Claude: "${pr.slice(0,60)}"`);toast('Newsletter updated - earlier versions are in the Version menu');
+    aiState('Done. Ask for another change, or switch versions to compare.',true);
+  }catch(err){
+    if(err&&err.code=='not_granted'){aiS=null;aiState('AI edits were not allowed in this view.',false)}
+    else if(err&&err.code=='rate_limited')aiState('Claude is busy right now. Try again in a minute.',true);
+    else aiState((err&&err.message)||'Something went wrong. Try again.',true);
+  }finally{aiBusy=false;$('nOut').classList.remove('busy');if(aiS)$('nApply').disabled=false}
+}
+$('nApply').addEventListener('click',nRefine);
+$('nPrompt').addEventListener('keydown',e=>{if(e.key=='Enter'&&(e.ctrlKey||e.metaKey))nRefine()});
+srcs=JSON.parse(JSON.stringify(S_STORIES));Object.entries(S_DATA).forEach(([n,t])=>dfs.push(...parseData(n,t)));zipName='sample_hr_pack.zip';
 
 /* ---------- MAILERS LIST (upcoming / sent) ---------- */
 const AT=(d,h,m)=>{const x=new Date();x.setDate(x.getDate()+d);x.setHours(h,m,0,0);return x.getTime()};
@@ -1127,7 +1270,7 @@ applyPrefs();
 /* ---------- init ---------- */
 const tm=new Date(Date.now()+864e5);
 $('mD').value=`${tm.getFullYear()}-${String(tm.getMonth()+1).padStart(2,'0')}-${String(tm.getDate()).padStart(2,'0')}`;$('mT').value='09:30';
-mTplList();mLoad(SAMPLE,'hr_cases_sample.csv');nRenderSrcs();nRenderTpls();nShow();aRender();vRender();cLoad(SAMPLE,'hr_cases_sample.csv');obRender();tRender();route();
+mTplList();mLoad(SAMPLE,'hr_cases_sample.csv');nRenderSrcs();nRenderTpls();nGenerate();nShow();aRender();vRender();cLoad(SAMPLE,'hr_cases_sample.csv');obRender();tRender();route();
 }
 </script>
 </body>
