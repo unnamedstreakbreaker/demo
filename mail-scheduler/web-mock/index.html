@@ -286,6 +286,26 @@ tbody tr{cursor:pointer}
 .top{position:relative;z-index:6}.topwrap{position:static}
 .pop{right:14px}
 @media(max-width:600px){.top{flex-wrap:nowrap;align-items:flex-start}.topr{flex:none}.pop{left:12px;right:12px;width:auto}}
+
+/* HR portal: light, airy, forced light unless the user picks Dark */
+html:root[data-mode=light]{color-scheme:light}html:root[data-mode=dark]{color-scheme:dark}
+.logo span small{display:block;font:500 11.5px Inter,sans-serif;color:var(--mute);margin-top:1px}
+:root[data-style=classic] body{background:light-dark(#f6f8fb,#0f1719)}
+.hello,:root[data-style=classic] .hello{background:linear-gradient(120deg,light-dark(color-mix(in srgb,var(--t) 13%,#fff),color-mix(in srgb,var(--t) 22%,#16222a)) 0%,light-dark(#fff,#16222a) 72%);color:var(--ink);border:1px solid light-dark(color-mix(in srgb,var(--t) 18%,#fff),#24343b)}
+.hello p{color:var(--mute);opacity:1}
+.hello::after{background:rgba(var(--r2),.10);box-shadow:-60px 150px 0 -40px rgba(var(--r2),.07)}
+.qa a,:root[data-style=classic] .qa a{background:light-dark(#fff,#1b2a31);color:var(--ink);border:1px solid light-dark(#d5dbe1,#2a3a40);-webkit-backdrop-filter:none;backdrop-filter:none}
+.qa a:first-child{background:var(--t);color:#fff;border-color:var(--t)}
+.qa a:hover{background:light-dark(color-mix(in srgb,var(--t) 8%,#fff),#22333a)}.qa a:first-child:hover{background:var(--d1)}
+.qa a svg{color:var(--td)}.qa a:first-child svg{color:#fff}
+.kpi .ic{box-shadow:none;border:0}
+.ic.c1{background:light-dark(#e0f2fe,#0c2b3d);color:light-dark(#0369a1,#7dd3fc)}
+.ic.c2{background:light-dark(#fef3c7,#3a2c0b);color:light-dark(#b45309,#fcd34d)}
+.ic.c3{background:light-dark(#ede9fe,#2a2346);color:light-dark(#6d28d9,#c4b5fd)}
+.ic.c4{background:light-dark(color-mix(in srgb,var(--t) 14%,#fff),#0f2e2b);color:var(--td)}
+
+:root .qa a:first-child,:root[data-style=classic] .qa a:first-child{background:var(--t);color:#fff;border-color:var(--t)}
+:root .qa a:first-child:hover,:root[data-style=classic] .qa a:first-child:hover{background:var(--d1)}
 </style>
 </head>
 <body>
@@ -301,7 +321,7 @@ tbody tr{cursor:pointer}
 </svg>
 <div class="shell">
   <aside class="side glass">
-    <div class="sidetop"><a class="logo" href="#home"><i></i><span>WorkDesk</span></a><button class="ib colb" id="colBtn" aria-label="Collapse menu" title="Collapse menu"><svg><use href="#i-chev"/></svg></button></div>
+    <div class="sidetop"><a class="logo" href="#home"><i></i><span>WorkDesk<small>HR Portal</small></span></a><button class="ib colb" id="colBtn" aria-label="Collapse menu" title="Collapse menu"><svg><use href="#i-chev"/></svg></button></div>
     <div class="sidelab">Workspace</div>
     <nav class="navl" aria-label="Main">
       <a href="#home" data-v="home"><svg><use href="#i-home"/></svg><span>Dashboard</span></a>
@@ -343,10 +363,10 @@ tbody tr{cursor:pointer}
       </div>
     </div>
     <div class="kpis s5">
-      <div class="kpi neu"><span class="ic neu-in"><svg><use href="#i-mail"/></svg></span><b id="sMail">0</b><span>Mails queued</span><em id="eMail">today</em></div>
-      <div class="kpi neu"><span class="ic neu-in"><svg><use href="#i-cal"/></svg></span><b id="sInv">0</b><span>Meeting invites</span><em>today</em></div>
-      <div class="kpi neu"><span class="ic neu-in"><svg><use href="#i-news"/></svg></span><b id="sNews">0</b><span>Newsletters</span><em id="eNews">generated</em></div>
-      <div class="kpi neu"><span class="ic neu-in"><svg><use href="#i-task"/></svg></span><b id="sTask">0</b><span>Open tasks</span><em id="sDue">0 due today</em></div>
+      <div class="kpi neu"><span class="ic c1"><svg><use href="#i-mail"/></svg></span><b id="sMail">0</b><span>Mails queued</span><em id="eMail">today</em></div>
+      <div class="kpi neu"><span class="ic c2"><svg><use href="#i-cal"/></svg></span><b id="sInv">0</b><span>Meeting invites</span><em>today</em></div>
+      <div class="kpi neu"><span class="ic c3"><svg><use href="#i-news"/></svg></span><b id="sNews">0</b><span>Newsletters</span><em id="eNews">generated</em></div>
+      <div class="kpi neu"><span class="ic c4"><svg><use href="#i-task"/></svg></span><b id="sTask">0</b><span>Open tasks</span><em id="sDue">0 due today</em></div>
     </div>
 
     <a class="mod glass s4" href="#mailer">
@@ -652,10 +672,10 @@ $('qaMeet').addEventListener('click',()=>setTimeout(()=>document.querySelector('
 
 /* ---------- appearance ---------- */
 const DEF={mode:'light',acc:'teal',style:'classic',side:'open'};
-let prefs={...DEF,...store.get('prefs',{})};
-function applyPrefs(){const r=document.documentElement;if(prefs.mode=='system')r.removeAttribute('data-theme');else r.dataset.theme=prefs.mode;r.dataset.accent=prefs.acc;r.dataset.style=prefs.style;r.dataset.side=prefs.side;
+let prefs={...DEF,...store.get('prefs2',{})};
+function applyPrefs(){const r=document.documentElement;if(prefs.mode=='system'){r.removeAttribute('data-mode')}else{r.dataset.mode=prefs.mode}r.dataset.accent=prefs.acc;r.dataset.style=prefs.style;r.dataset.side=prefs.side;
   document.querySelectorAll('[data-pref]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k==prefs[g.dataset.pref])));
-  $('colBtn').setAttribute('aria-label',prefs.side=='collapsed'?'Expand menu':'Collapse menu');$('colBtn').title=$('colBtn').getAttribute('aria-label');store.set('prefs',prefs)}
+  $('colBtn').setAttribute('aria-label',prefs.side=='collapsed'?'Expand menu':'Collapse menu');$('colBtn').title=$('colBtn').getAttribute('aria-label');store.set('prefs2',prefs)}
 document.querySelectorAll('[data-pref]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;prefs[g.dataset.pref]=b.dataset.k;applyPrefs()}));
 $('colBtn').addEventListener('click',()=>{prefs.side=prefs.side=='collapsed'?'open':'collapsed';applyPrefs()});
 $('setBtn').addEventListener('click',e=>{e.stopPropagation();const o=$('setPop').hidden;$('setPop').hidden=!o;$('setBtn').setAttribute('aria-expanded',o)});
