@@ -306,6 +306,33 @@ html:root[data-mode=light]{color-scheme:light}html:root[data-mode=dark]{color-sc
 
 :root .qa a:first-child,:root[data-style=classic] .qa a:first-child{background:var(--t);color:#fff;border-color:var(--t)}
 :root .qa a:first-child:hover,:root[data-style=classic] .qa a:first-child:hover{background:var(--d1)}
+
+/* admin */
+.adm{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:22px;align-items:start}
+.adm2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tlist{display:grid;gap:10px;margin-top:14px;max-height:520px;overflow:auto;padding:4px}
+.ti{display:grid;gap:3px;text-align:left;padding:12px 14px;border-radius:14px;min-height:auto;font-weight:500;justify-items:start}
+.ti .tih{display:flex;justify-content:space-between;gap:8px;width:100%;align-items:center}.ti b{font-weight:600;font-size:14.5px}
+.ti small{color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.ti.on{outline:2px solid var(--t);outline-offset:-2px;background:light-dark(color-mix(in srgb,var(--t) 6%,#fff),#16262b)}
+.chip.used{background:var(--t);color:#fff;border-color:var(--t)}
+.fmt{margin-top:14px;font-size:14px}.fmt summary{cursor:pointer;font-weight:600;color:var(--td);min-height:32px}
+.fmt pre{font-size:12.5px;background:light-dark(#f6f8fa,#111b20);border:1px solid var(--line);padding:12px;border-radius:10px;white-space:pre-wrap;margin:8px 0}
+.route{margin:8px 0 0}.route b{color:var(--ink);font-weight:600}.route a{color:var(--td);font-weight:600}
+h4.sub{font-size:15px;margin:18px 0 10px}
+.cmap{display:grid;gap:8px}
+.cm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;border:1px solid var(--line)}
+.cm b{display:block;font-weight:600;font-size:14px}.cm small{color:var(--mute);font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm select{min-height:40px;padding:6px 10px;font-size:14px}
+.statrow{display:flex;flex-wrap:wrap;gap:10px}
+.sc{padding:10px 14px;display:flex;gap:10px;align-items:center;border-radius:14px}.sc b{font:700 22px "Space Grotesk",sans-serif}
+code{font-size:13px;color:var(--td)}
+#ePrev.nl{max-height:460px}
+@media(max-width:1180px){.adm,.adm2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cm{grid-template-columns:minmax(0,1fr) auto}.cm select{grid-column:1/-1;grid-row:2}}
+
+:root .chip.used,:root[data-style=classic] .chip.used{background:var(--t);color:#fff;border-color:var(--t)}
+#aFilt button{padding:0 12px}
 </style>
 </head>
 <body>
@@ -317,6 +344,7 @@ html:root[data-mode=light]{color-scheme:light}html:root[data-mode=dark]{color-sc
   <symbol id="i-task" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-admin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
 </svg>
 <div class="shell">
@@ -328,6 +356,7 @@ html:root[data-mode=light]{color-scheme:light}html:root[data-mode=dark]{color-sc
       <a href="#mailer" data-v="mailer"><svg><use href="#i-mail"/></svg><span>Mailer &amp; Meetings</span></a>
       <a href="#newsletter" data-v="newsletter"><svg><use href="#i-news"/></svg><span>Newsletter Studio</span></a>
       <a href="#tracker" data-v="tracker"><svg><use href="#i-task"/></svg><span>Team Tracker</span></a>
+      <a href="#admin" data-v="admin"><svg><use href="#i-admin"/></svg><span>Admin</span></a>
     </nav>
     <div class="mates">
       <div class="sidelab" style="margin:0 0 2px">Team</div>
@@ -403,6 +432,7 @@ html:root[data-mode=light]{color-scheme:light}html:root[data-mode=dark]{color-sc
       <div class="step"><h3><span class="n">2</span>What to send</h3>
         <div class="seg" id="mType"><button class="on" data-k="mail">Mail</button><button data-k="meet">Meeting invite</button></div>
         <label class="l" for="mTpl">Template</label><select id="mTpl"></select>
+        <p class="note route" id="mRoute"></p>
         <label class="l" for="mSubj">Subject</label><input id="mSubj">
         <label class="l" for="mBody">Body</label><textarea id="mBody"></textarea>
         <div class="chips" id="mChips"></div>
@@ -471,6 +501,64 @@ html:root[data-mode=light]{color-scheme:light}html:root[data-mode=dark]{color-sc
   <div class="board" id="tBoard"></div>
   <div class="panel glass"><h3>Reminders</h3><ul class="feed" id="tRem"></ul></div>
 </section>
+<!-- ADMIN -->
+<section class="view" id="v-admin">
+  <div class="tbar glass"><div class="seg" id="aTab"><button class="on" data-k="tpl">Templates</button><button data-k="vars">Variables &amp; CSV check</button></div><span class="note">Saved in this browser · used by Mailer and Newsletter</span></div>
+  <div class="adm" id="aTpl">
+    <div class="panel glass">
+      <h3>Template library</h3>
+      <div class="row"><label class="filebtn">Upload template…<input type="file" id="aUp" multiple accept=".txt,.html,.htm,.md,.json"></label><button id="aNew">New template</button></div>
+      <div class="seg" id="aFilt" style="margin-top:14px"><button class="on" data-k="all">All</button><button data-k="mail">Mail</button><button data-k="meet">Meeting</button><button data-k="news">Newsletter</button></div>
+      <input id="aSearch" placeholder="Search templates" aria-label="Search templates" style="margin-top:12px">
+      <div class="tlist" id="aList"></div>
+      <details class="fmt"><summary>Template file format</summary>
+<pre>Type: Mail            (Mail, Meeting or Newsletter)
+Name: Pending action follow-up
+To: {EmpEmail}
+CC: {DMEmail};{SPOCEmail}
+When: Pending, On hold   (optional Status filter)
+Subject: Action pending: {ActionPending}
+
+Hi {EmpName},
+Your case is {Status}. Pending: {ActionPending}.</pre>
+<p class="note">Save it as .txt or .md. A newsletter format is an .html file with {Title} {Edition} {Intro} {Stories}. A .json file can hold one template or a list of them.</p></details>
+      <button class="sm" id="aReset" style="margin-top:12px">Restore default templates</button>
+    </div>
+    <div class="panel glass" id="aEd">
+      <h3>Edit template</h3>
+      <div class="g2"><div><label class="l" for="eName">Name</label><input id="eName"></div><div><label class="l" for="eType">Type</label><select id="eType"><option value="mail">Mail</option><option value="meet">Meeting invite</option><option value="news">Newsletter format</option></select></div></div>
+      <div id="eMailF">
+        <div class="g2"><div><label class="l" for="eTo">To</label><input id="eTo" placeholder="{EmpEmail}"></div><div><label class="l" for="eCc">CC</label><input id="eCc" placeholder="{DMEmail};{SPOCEmail}"></div></div>
+        <label class="l" for="eWhen">Send only when Status is (optional)</label><input id="eWhen" placeholder="Pending, On hold">
+        <label class="l" for="eSubj">Subject</label><input id="eSubj">
+      </div>
+      <label class="l" for="eBody" id="eBodyL">Body</label><textarea id="eBody" style="min-height:190px"></textarea>
+      <p class="note" id="eBuiltin" hidden>This is a built-in layout. Duplicate it to make your own HTML version.</p>
+      <label class="l">Variables · click to insert</label><div class="chips" id="eVars" style="margin-top:0"></div>
+      <div class="warn" id="eWarn" style="margin-top:8px"></div>
+      <div class="row" style="margin-top:16px"><button class="p" id="eSave">Save template</button><button id="eDup">Duplicate</button><button id="eUse">Use now</button><button id="eDel">Delete</button></div>
+      <label class="l" style="margin-top:18px">Preview with a sample row</label>
+      <div class="mail" id="ePrev"></div>
+    </div>
+  </div>
+  <div class="adm adm2" id="aVars" hidden>
+    <div class="panel glass">
+      <h3>Variables</h3>
+      <p class="note" style="margin:-4px 0 12px">Use these in any template as {Name}. CSV columns such as "Employee Mail" or "SPOC Mail" are matched to them automatically.</p>
+      <div class="scroll" style="max-height:none"><table id="vTbl"></table></div>
+      <form class="row" id="vForm" style="margin-top:14px"><input id="vKey" placeholder="New variable, e.g. Location" aria-label="New variable name" style="flex:1 1 160px;width:auto" required><input id="vMean" placeholder="What it means" aria-label="Meaning" style="flex:2 1 160px;width:auto"><button class="p" type="submit">Add variable</button></form>
+    </div>
+    <div class="panel glass">
+      <h3>CSV check</h3>
+      <div class="row"><label class="filebtn">Upload CSV…<input type="file" id="cFile" accept=".csv,text/csv"></label><button id="cSample">Use sample</button><span class="note" id="cName"></span></div>
+      <h4 class="sub">Column mapping</h4><div class="cmap" id="cMap"></div>
+      <h4 class="sub">Template readiness</h4><div class="rl" id="cReady"></div>
+      <h4 class="sub">Status and pending actions</h4><div class="statrow" id="cStat"></div><div class="rl" id="cPend" style="margin-top:12px"></div>
+      <button class="p" id="cApply" style="margin-top:16px">Use this file in Mailer</button>
+    </div>
+  </div>
+</section>
+
     <p class="foot2">WorkDesk mock · the Mailer runs on Outlook through a Python desktop app; this page simulates every action with sample data.</p>
   </main>
 </div>
@@ -492,73 +580,106 @@ function log(msg){feed.unshift({t:Date.now(),msg});feed=feed.slice(0,8);store.se
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
 
 /* ---------- routing ---------- */
-const views=['home','mailer','newsletter','tracker'];
-const VT={home:['Dashboard','Mail runs, newsletters and team tasks at a glance'],mailer:['Mailer & Meetings','Sample data · nothing is sent from this mock'],newsletter:['Newsletter Studio','Sample sources · add your own .txt, .eml or .pdf'],tracker:['Team Tracker','Shared board for Aashriha and Revati']};
+const views=['home','mailer','newsletter','tracker','admin'];
+const VT={home:['Dashboard','Mail runs, newsletters and team tasks at a glance'],mailer:['Mailer & Meetings','Sample data · nothing is sent from this mock'],newsletter:['Newsletter Studio','Sample sources · add your own .txt, .eml or .pdf'],tracker:['Team Tracker','Shared board for Aashriha and Revati'],admin:['Admin','Templates, variables and CSV checks used across WorkDesk']};
 function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';views.forEach(x=>$('v-'+x).classList.toggle('on',x==v));document.querySelectorAll('.navl a').forEach(a=>a.classList.toggle('on',a.dataset.v==v));$('vTitle').textContent=VT[v][0];$('vSub').textContent=VT[v][1];if(v=='home')renderHome();window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
+/* ---------- SHARED: variables + template library ---------- */
+const SAMPLE=`DM Name,DM Mail,Employee Name,Emp ID,Employee Mail,SPOC Name,SPOC Mail,Status,Action Pending,Due Date,Send Time,Location
+Ravi,ravi.dm@company.com,Anil Kumar,100234,anil.kumar@company.com,Meena,meena.spoc@company.com,Pending,Submit access review form,2026-11-30,,Hyderabad
+Priya,priya.dm@company.com,Sneha Rao,100567,sneha.rao@company.com,Meena,meena.spoc@company.com,Completed,,,,Chennai
+Kiran,kiran.dm@company.com,Mahesh Varma,100912,mahesh.varma@company.com,Arjun,arjun.spoc@company.com,Pending,Update project allocation in portal,2026-12-02,2026-11-28 09:30,Pune
+Lakshmi,lakshmi.dm@company.com,Divya Reddy,101045,divya.reddy@company.com,Arjun,arjun.spoc@company.com,On hold,Share relieving documents,2026-12-05,,Bengaluru
+Suresh,suresh.dm@company.com,Farhan Ali,101233,farhan.ali@company.com,Meena,meena.spoc@company.com,Pending,Complete mandatory POSH training,2026-12-01,,Hyderabad`;
+const VARS_DEF=[['EmpName','Employee name','Anil Kumar'],['EmpID','Employee ID','100234'],['EmpEmail','Employee mail','anil.kumar@company.com'],['DMName','Delivery manager name','Ravi'],['DMEmail','DM mail','ravi.dm@company.com'],['SPOCName','SPOC name','Meena'],['SPOCEmail','SPOC mail','meena.spoc@company.com'],['Status','Current status of the case','Pending'],['ActionPending','Action pending from them','Submit access review form'],['DueDate','Due date for the action','2026-11-30'],['CCEmail','Any extra CC address','hr.ops@company.com'],['SendTime','Per-row send time (optional)','2026-11-28 09:30']];
+let vars=store.get('vars',null)||VARS_DEF.map(([k,m,e])=>({k,m,e}));
+const SYN={empname:['employeename','employee','name','associatename','associate'],empid:['employeeid','empno','employeeno','id','psno'],empemail:['employeeemail','employeemail','empmail','email','mail','associateemail'],dmname:['deliverymanager','dm','managername','manager'],dmemail:['dmmail','deliverymanageremail','manageremail','managermail'],spocname:['spoc','spocperson'],spocemail:['spocmail'],status:['currentstatus','state'],actionpending:['pendingaction','action','actionrequired','pending','pendingitem'],duedate:['due','deadline','dueon'],ccemail:['cc','ccmail'],sendtime:['sendat','scheduletime','sendon']};
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function autoMap(h){const n=norm(h);const v=vars.find(v=>norm(v.k)==n);if(v)return v.k;for(const v of vars){if((SYN[v.k.toLowerCase()]||[]).includes(n))return v.k}return''}
+const NEWS_HTML=`<div style="font-family:Arial,sans-serif;color:#1f2937">
+<div style="background:#f0fdfa;border-bottom:4px solid #0d9488;padding:20px 24px">
+<div style="font-size:13px;color:#0f766e">HR Bulletin · {Edition}</div>
+<div style="font-size:26px;font-weight:700;margin-top:4px">{Title}</div></div>
+<div style="padding:18px 24px"><p style="margin-top:0">{Intro}</p>{Stories}</div>
+<div style="padding:12px 24px;background:#f8fafc;font-size:12px;color:#64748b">HR Operations · hr.ops@company.com</div></div>`;
+const LIB_DEF=[
+ {id:'t1',type:'mail',name:'Pending action follow-up',to:'{EmpEmail}',cc:'{DMEmail};{SPOCEmail}',when:'Pending, On hold',subject:'Action pending: {ActionPending}',body:'Hi {EmpName},\n\nYour case is currently marked {Status}. The action pending from you is:\n{ActionPending} (due by {DueDate}).\n\nIf you need help, please reach out to your SPOC {SPOCName} ({SPOCEmail}). {DMName} is copied for visibility.\n\nRegards,\nAashriha\nHR Operations'},
+ {id:'t2',type:'mail',name:'DM status update',to:'{DMEmail}',cc:'{SPOCEmail}',when:'',subject:'Status of {EmpName} ({EmpID}): {Status}',body:'Hi {DMName},\n\nQuick update on {EmpName} ({EmpID}):\nStatus: {Status}\nAction pending: {ActionPending}\nDue by: {DueDate}\n\n{SPOCName} (SPOC) is copied for follow-up.\n\nRegards,\nAashriha\nHR Operations'},
+ {id:'t3',type:'mail',name:'Employee details to DM',to:'{DMEmail}',cc:'{EmpEmail}',when:'',subject:'Employee details - {EmpName} ({EmpID})',body:'Hi {DMName},\n\nPlease find the details below:\nEmployee: {EmpName}\nEmp ID: {EmpID}\nMail: {EmpEmail}\n\nRegards,\nAashriha'},
+ {id:'t4',type:'mail',name:'Onboarding welcome',to:'{DMEmail}',cc:'{EmpEmail};{SPOCEmail}',when:'',subject:'Welcome aboard, {EmpName}',body:'Hi {DMName},\n\n{EmpName} ({EmpID}) joins your team this week. I have copied them and their SPOC {SPOCName} so you can connect directly.\n\nRegards,\nAashriha'},
+ {id:'t5',type:'meet',name:'1:1 connect',to:'{DMEmail}',cc:'{EmpEmail}',when:'',subject:'1:1 connect - {EmpName} & {DMName}',body:'Hi {DMName},\n\nSetting up a quick connect with {EmpName} ({EmpID}) to align on current priorities.\n\nAgenda:\n- Current work and blockers\n- Next steps\n\nRegards,\nAashriha'},
+ {id:'t6',type:'meet',name:'SPOC follow-up call',to:'{SPOCEmail}',cc:'{EmpEmail};{DMEmail}',when:'Pending, On hold',subject:'Follow-up: {ActionPending} - {EmpName}',body:'Hi {SPOCName},\n\nA short call to close the pending action for {EmpName} ({EmpID}): {ActionPending}, due {DueDate}. Current status: {Status}.\n\nRegards,\nAashriha'},
+ {id:'n1',type:'news',name:'Monthly digest',builtin:'digest',body:'Masthead, intro, full stories'},
+ {id:'n2',type:'news',name:'Highlights brief',builtin:'brief',body:'One-line bullets, quick read'},
+ {id:'n3',type:'news',name:'Card grid',builtin:'spot',body:'Story cards in two columns'},
+ {id:'n4',type:'news',name:'HR bulletin',body:NEWS_HTML}];
+let lib=store.get('lib',null)||JSON.parse(JSON.stringify(LIB_DEF));
+const saveLib=()=>{store.set('lib',lib);mTplList();nRenderTpls();if(nOn)nShow()};
+const TN={mail:'Mail',meet:'Meeting',news:'Newsletter'};
+const looksHtml=s=>/<[a-z][\s\S]*>/i.test(s||'');
+function clean(html){const d=new DOMParser().parseFromString(`<div>${html}</div>`,'text/html');d.querySelectorAll('script,iframe,object,embed,link,meta,style,form,base').forEach(n=>n.remove());d.querySelectorAll('*').forEach(el=>[...el.attributes].forEach(a=>{if(/^on/i.test(a.name)||/^\s*(javascript|data):/i.test(a.value))el.removeAttribute(a.name)}));return d.body.firstChild?d.body.firstChild.innerHTML:''}
+const usedVars=t=>[...new Set(((t.to||'')+(t.cc||'')+(t.subject||'')+(t.builtin?'':t.body||'')).match(/\{(\w+)\}/g)||[])].map(x=>x.slice(1,-1));
+const stCls=s=>{const n=norm(s);return /pending|overdue|open/.test(n)?'w':/complete|done|closed/.test(n)?'m':n?'k':'m'};
+
 /* ---------- MAILER ---------- */
-const SAMPLE=`DMName,DMEmail,EmpName,EmpID,CCEmail,SendTime
-Ravi,ravi.dm@company.com,Anil Kumar,100234,anil.kumar@company.com,
-Priya,priya.dm@company.com,Sneha Rao,100567,sneha.rao@company.com,2026-11-28 09:30
-Kiran,kiran.dm@company.com,Mahesh Varma,100912,mahesh.varma@company.com,
-Lakshmi,lakshmi.dm@company.com,Divya Reddy,101045,divya.reddy@company.com,2026-11-30 10:00`;
-const mTpls={mail:[
- {name:'Employee details',subject:'Employee details - {EmpName} ({EmpID})',body:'Hi {DMName},\n\nPlease find the details below:\nEmployee: {EmpName}\nEmp ID: {EmpID}\n\nRegards,\nAashriha'},
- {name:'Reminder',subject:'Reminder: action needed for {EmpName}',body:'Hi {DMName},\n\nThis is a gentle reminder regarding {EmpName} ({EmpID}).\nPlease take the required action at the earliest.\n\nRegards,\nAashriha'},
- {name:'Onboarding welcome',subject:'Welcome aboard, {EmpName}',body:'Hi {DMName},\n\n{EmpName} ({EmpID}) joins your team this week. I have copied them here so you can connect directly.\n\nRegards,\nAashriha'}],
-meet:[
- {name:'1:1 connect',subject:'1:1 connect - {EmpName} & {DMName}',body:'Hi {DMName},\n\nSetting up a quick connect with {EmpName} ({EmpID}) to align on current priorities.\n\nAgenda:\n- Current work and blockers\n- Next steps\n\nRegards,\nAashriha'},
- {name:'Onboarding sync',subject:'Onboarding sync - {EmpName}',body:'Hi {DMName},\n\nA short onboarding sync for {EmpName} to walk through access, tools and the first week plan.\n\nRegards,\nAashriha'}]};
-let rows=[],cols=[],cur=0,mType='mail',mWhen='now',pending=null;
+let rows=[],cols=[],cur=0,mType='mail',mWhen='now',pending=null,mT=null;
 function parseCSV(text){const out=[];let row=[],f='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c=='"'){if(text[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&text[i+1]=='\n')i++;row.push(f);out.push(row);row=[];f=''}else f+=c}if(f||row.length){row.push(f);out.push(row)}return out.filter(r=>r.some(v=>v.trim()))}
-function mLoad(text,name){const a=parseCSV(text.replace(/^﻿/,''));if(a.length<2){$('mName').textContent='No data rows found';return}cols=a[0].map(h=>h.trim());if(!cols.some(c=>c.toLowerCase()=='dmemail')){$('mName').textContent='Needs a DMEmail column';return}rows=a.slice(1).map(r=>Object.fromEntries(cols.map((c,i)=>[c.toLowerCase(),(r[i]||'').trim()])));cur=0;$('mName').textContent=`${name} · ${rows.length} rows`;mRender()}
-const fill=(t,r)=>t.replace(/\{(\w+)\}/g,(m,k)=>k.toLowerCase() in r?r[k.toLowerCase()]:m);
-const pT=s=>{if(!s)return null;const d=new Date(s.replace(' ','T'));return isNaN(d)?null:d};
+function mapRows(a,map){const hdr=a[0].map(h=>h.trim());const keys=hdr.map((h,i)=>(map?map[i]:autoMap(h))||h);return{cols:keys,rows:a.slice(1).map(r=>Object.fromEntries(keys.map((k,i)=>[k.toLowerCase(),(r[i]||'').trim()])))}}
+function mSet(m,name){cols=m.cols;rows=m.rows;cur=0;$('mName').textContent=`${name} · ${rows.length} rows`;mRender()}
+function mLoad(text,name){const a=parseCSV(text.replace(/^﻿/,''));if(a.length<2){$('mName').textContent='No data rows found';return}mSet(mapRows(a),name)}
+const fill=(t,r)=>String(t||'').replace(/\{(\w+)\}/g,(m,k)=>k.toLowerCase() in r?r[k.toLowerCase()]:m);
+const fillE=(t,r)=>String(t||'').replace(/\{(\w+)\}/g,(m,k)=>k.toLowerCase() in r?esc(r[k.toLowerCase()]):m);
+const bodyHTML=(b,r)=>looksHtml(b)?clean(fillE(b,r)):esc(fill(b,r)).replace(/\n/g,'<br>');
+const addr=(x,r)=>fill(x,r).split(/[;,]/).map(s=>s.trim()).filter(s=>s&&!/[{}]/.test(s)).join('; ');
+function rowCheck(r){const to=addr(mT.to,r),cc=addr(mT.cc,r);if(!to)return{ok:false,why:'no To address',to,cc};if(mT.when){const ws=mT.when.split(',').map(norm).filter(Boolean);if(ws.length&&!ws.includes(norm(r.status)))return{ok:false,why:`Status is ${r.status||'blank'}`,to,cc}}return{ok:true,to,cc}}
+const pT=s=>{if(!s)return null;const d=new Date(String(s).replace(' ','T'));return isNaN(d)?null:d};
 const gT=()=>mWhen=='now'?null:pT(`${$('mD').value} ${$('mT').value}`);
 function rT(r){if($('mCol').checked&&r.sendtime){const d=pT(r.sendtime);return d&&d>new Date()?d:null}const g=gT();return g&&g>new Date()?g:null}
 function mRender(){
-  $('mTbl').innerHTML=rows.length?`<thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr data-i="${i}" class="${i==cur?'sel':''}">${cols.map(c=>`<td>${esc(r[c.toLowerCase()])}</td>`).join('')}</tr>`).join('')}</tbody>`:'';
+  $('mTbl').innerHTML=rows.length?`<thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr data-i="${i}" class="${i==cur?'sel':''}">${cols.map(c=>{const v=r[c.toLowerCase()];return`<td>${norm(c)=='status'&&v?`<span class="tag ${stCls(v)}">${esc(v)}</span>`:esc(v)}</td>`}).join('')}</tr>`).join('')}</tbody>`:'';
   $('mChips').innerHTML=cols.map(c=>`<button class="chip" data-c="${esc(c)}">{${esc(c)}}</button>`).join('');
   $('mGo').disabled=!rows.length;mPrev();
 }
 function mPrev(){
   const r=rows[cur];$('mInfo').textContent=rows.length?`Preview · row ${cur+1} of ${rows.length}`:'Preview';
   $('mPrev').disabled=cur<=0;$('mNext').disabled=cur>=rows.length-1;
-  if(!r)return;
-  $('pTo').textContent=r.dmemail||'(missing - row skipped)';$('pCc').textContent=r.ccemail||'—';
+  if(!r||!mT)return;
+  const c=rowCheck(r);
+  $('pTo').innerHTML=c.ok?esc(c.to):`<span class="tag w">Skipped · ${esc(c.why)}</span>`;$('pCc').textContent=c.cc||'—';
   const w=rT(r),meet=mType=='meet';
   if(meet&&!w){$('pWhen').innerHTML='<span class="tag w">Pick a meeting time</span>'}
   else $('pWhen').innerHTML=w?`<span class="tag">${meet?'Invite for':'Scheduled'} · ${esc(fmt(w))}</span>`:'<span class="tag k">Send now</span>';
   $('pSubj').textContent=fill($('mSubj').value,r);
-  $('pBody').innerHTML=esc(fill($('mBody').value,r)).replace(/\n/g,'<br>');
+  $('pBody').innerHTML=bodyHTML($('mBody').value,r);
   $('pMeet').hidden=!meet;
-  if(meet)$('pMeet').innerHTML=`<b>${w?esc(fmt(w)):'Time not set'} · ${esc($('mDur').value)}</b><span>${esc($('mLoc').value)} · Required: ${esc(r.dmemail)} · Optional: ${esc(r.ccemail||'—')}</span>`;
-  const unk=[...new Set(($('mSubj').value+$('mBody').value).match(/\{(\w+)\}/g)||[])].filter(p=>!(p.slice(1,-1).toLowerCase() in r));
-  const g=gT();$('mWarn').textContent=(unk.length?`Not in your file: ${unk.join(', ')}. `:'')+(mWhen=='later'&&(!g||g<=new Date())?'Pick a future date and time.':'');
+  if(meet)$('pMeet').innerHTML=`<b>${w?esc(fmt(w)):'Time not set'} · ${esc($('mDur').value)}</b><span>${esc($('mLoc').value)} · Required: ${esc(c.to||'—')} · Optional: ${esc(c.cc||'—')}</span>`;
+  const unk=usedVars({to:mT.to,cc:mT.cc,subject:$('mSubj').value,body:$('mBody').value}).filter(k=>!(k.toLowerCase() in r));
+  const g=gT();$('mWarn').textContent=(unk.length?`Not in your file: ${unk.map(k=>'{'+k+'}').join(', ')}. `:'')+(mWhen=='later'&&(!g||g<=new Date())?'Pick a future date and time.':'');
 }
-function mTplList(){$('mTpl').innerHTML=mTpls[mType].map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('');mFillTpl(0)}
-function mFillTpl(i){const t=mTpls[mType][i];$('mSubj').value=t.subject;$('mBody').value=t.body;mPrev()}
+function mTplList(){const l=lib.filter(t=>t.type==mType);const keep=mT&&l.find(t=>t.id==mT.id);$('mTpl').innerHTML=l.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('');if(l.length)mFillTpl(keep?mT.id:l[0].id)}
+function mFillTpl(id){const t=lib.find(x=>x.id==id);if(!t)return;mT=t;$('mTpl').value=id;$('mSubj').value=t.subject;$('mBody').value=t.body;
+  $('mRoute').innerHTML=`To <b>${esc(t.to||'—')}</b> · CC <b>${esc(t.cc||'—')}</b>${t.when?` · only when Status is <b>${esc(t.when)}</b>`:''} · <a href="#admin" data-edit="${esc(t.id)}">Edit in Admin</a>`;mPrev()}
 function seg(id,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));cb(b.dataset.k)})}
-seg('mType',k=>{mType=k;$('meetOpts').hidden=k!='meet';$('whenH').textContent=k=='meet'?'Meeting time':'When to send';if(k=='meet'){mWhen='later';$('mWhen').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.k=='later'))}mTplList()});
+seg('mType',k=>{mType=k;$('meetOpts').hidden=k!='meet';$('whenH').textContent=k=='meet'?'Meeting time':'When to send';if(k=='meet'){mWhen='later';$('mWhen').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.k=='later'))}mT=null;mTplList()});
 seg('mWhen',k=>{mWhen=k;mPrev()});
-$('mFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>mLoad(rd.result,f.name);rd.readAsText(f)});
-$('mSample').addEventListener('click',()=>mLoad(SAMPLE,'sample_mail_list.csv'));
+$('mFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>mLoad(rd.result,f.name);rd.readAsText(f);e.target.value=''});
+$('mSample').addEventListener('click',()=>mLoad(SAMPLE,'hr_cases_sample.csv'));
 $('mTbl').addEventListener('click',e=>{const tr=e.target.closest('tr[data-i]');if(tr){cur=+tr.dataset.i;mRender()}});
 $('mChips').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(!c)return;const b=$('mBody'),p=b.selectionStart??b.value.length;b.value=b.value.slice(0,p)+`{${c.dataset.c}}`+b.value.slice(b.selectionEnd??p);b.focus();mPrev()});
-$('mTpl').addEventListener('change',()=>mFillTpl(+$('mTpl').value));
+$('mTpl').addEventListener('change',()=>mFillTpl($('mTpl').value));
 ['mSubj','mBody','mD','mT'].forEach(id=>$(id).addEventListener('input',mPrev));
 ['mCol','mDur','mLoc'].forEach(id=>$(id).addEventListener('change',mPrev));
 $('mPrev').addEventListener('click',()=>{if(cur>0){cur--;mRender()}});
 $('mNext').addEventListener('click',()=>{if(cur<rows.length-1){cur++;mRender()}});
 $('mGo').addEventListener('click',()=>{
   const g=gT();if(mWhen=='later'&&(!g||g<=new Date())){mPrev();toast('Pick a future date and time');return}
-  const ok=rows.filter(r=>r.dmemail),sch=ok.filter(r=>rT(r)).length,skip=rows.length-ok.length;
-  $('dlgMsg').textContent=$('mRev').checked?`${ok.length} ${mType=='meet'?'invites':'mails'} will open in Outlook for review.`:mType=='meet'?`${ok.length} meeting invites will be sent${skip?`, ${skip} skipped`:''}.`:`${ok.length-sch} sent now, ${sch} scheduled${skip?`, ${skip} skipped (no DMEmail)`:''}.`;
+  const ch=rows.map(r=>({r,c:rowCheck(r)})),ok=ch.filter(x=>x.c.ok),sch=ok.filter(x=>rT(x.r)).length,skip=ch.length-ok.length,noun=mType=='meet'?'invites':'mails';
+  $('dlgT').textContent='Confirm';$('dlgMsg').textContent=$('mRev').checked?`${ok.length} ${noun} will open in Outlook for review${skip?`, ${skip} skipped`:''}.`:mType=='meet'?`${ok.length} meeting invites will be sent${skip?`, ${skip} skipped`:''}.`:`${ok.length-sch} sent now, ${sch} scheduled${skip?`, ${skip} skipped (status or address)`:''}.`;
   pending=()=>{
-    const items=rows.map(r=>{if(!r.dmemail)return{to:'(no DMEmail)',s:'Skipped',c:'m'};const w=rT(r);if($('mRev').checked)return{to:r.dmemail,s:'Opened for review',c:'k'};if(mType=='meet')return{to:r.dmemail,s:`Invite ${fmt(w||g)}`,c:''};return{to:r.dmemail,s:w?`Scheduled ${fmt(w)}`:'Sent',c:w?'':'k'}});
-    $('mLog').innerHTML=items.map(x=>`<li><span>${esc(x.to)}</span><span class="tag ${x.c}">${esc(x.s)}</span></li>`).join('')+$('mLog').innerHTML;$('mEmpty').hidden=true;
-    if(mType=='meet')stats.inv=(stats.inv||0)+ok.length;else stats.mail+=ok.length;store.set('stats2',stats);log(`${ok.length} ${mType=='meet'?'meeting invites':'mails'} queued from ${$('mName').textContent.split(' ·')[0]}`);toast('Done - see the Outbox');
+    const items=ch.map(({r,c})=>{if(!c.ok)return{to:c.to||r.empname||'(row)',s:`Skipped · ${c.why}`,k:'m'};const w=rT(r);if($('mRev').checked)return{to:c.to,s:'Opened for review',k:'k'};if(mType=='meet')return{to:c.to,s:`Invite ${fmt(w||g)}`,k:''};return{to:c.to,s:w?`Scheduled ${fmt(w)}`:'Sent',k:w?'':'k'}});
+    $('mLog').innerHTML=items.map(x=>`<li><span>${esc(x.to)}</span><span class="tag ${x.k}">${esc(x.s)}</span></li>`).join('')+$('mLog').innerHTML;$('mEmpty').hidden=true;
+    if(mType=='meet')stats.inv=(stats.inv||0)+ok.length;else stats.mail+=ok.length;store.set('stats2',stats);log(`${ok.length} ${mType=='meet'?'meeting invites':'mails'} queued with "${mT.name}"`);toast('Done - see the Outbox');
   };
   $('dlg').classList.add('open');$('yes').focus();
 });
@@ -571,24 +692,27 @@ let srcs=[
  {name:'Q4 delivery wins.eml',type:'EML',title:'Q4 delivery wins',text:'The CMA CGM release went live on schedule with zero P1 defects in the first week. The team closed 46 stories across two sprints and cut the average review time from three days to one. Special thanks to everyone who covered the weekend cutover.'},
  {name:'New joiners.eml',type:'EML',title:'Five new faces in Topaz COE',text:'We welcome five engineers to the COE this month, joining the RAG and agentic AI tracks. They start with a two-week ramp-up on LangChain, Spring AI and our internal evaluation harness. Say hello on the team channel and help them settle in.'},
  {name:'AI guild notes.txt',type:'TXT',title:'AI guild: what we are building',text:'The guild demoed an L1 support agent that resolves password and access tickets without hand-off. Next month the focus moves to a market signal agent and a reusable invoice validator. Anyone can join the Thursday build hour to pair on these.'}];
-const nT=[{id:'digest',name:'Monthly digest',d:'Masthead, intro, full stories'},{id:'brief',name:'Highlights brief',d:'One-line bullets, quick read'},{id:'spot',name:'Card grid',d:'Story cards in two columns'}];
-let nSel='digest',nOn=true;
+let nSel='n1',nOn=true;
+const nList=()=>lib.filter(t=>t.type=='news'),nCur=()=>nList().find(t=>t.id==nSel)||nList()[0],nName=()=>(nCur()||{name:''}).name;
 const sum=(t,n)=>{const s=t.replace(/\s+/g,' ').trim().match(/[^.!?]+[.!?]+/g)||[t];return s.slice(0,n).join(' ').trim()};
 function nRenderSrcs(){
   $('nSrcs').innerHTML=srcs.length?srcs.map((s,i)=>`<div class="src"><span class="ic">${esc(s.type)}</span><div><b>${esc(s.title)}</b><small>${esc(s.name)} · ${s.text.split(/\s+/).length} words</small></div><button class="sm" data-x="${i}" aria-label="Remove ${esc(s.name)}">Remove</button></div>`).join(''):'<div class="empty">Add mails, PDFs or text files to start.</div>';
   $('nCount').textContent=`${srcs.length} source${srcs.length==1?'':'s'}`;
 }
-function nRenderTpls(){$('nTpls').innerHTML=nT.map(t=>`<button class="tp ${t.id==nSel?'on':''}" data-t="${t.id}"><span class="mini"><i></i><i></i><i style="width:70%"></i></span><b style="font-size:14.5px">${esc(t.name)}</b><small class="note">${esc(t.d)}</small></button>`).join('')}
-function nBuild(){
+function nRenderTpls(){if(!nList().some(t=>t.id==nSel)&&nList().length)nSel=nList()[0].id;$('nTpls').innerHTML=nList().map(t=>`<button class="tp ${t.id==nSel?'on':''}" data-t="${esc(t.id)}"><span class="mini"><i></i><i></i><i style="width:70%"></i></span><b style="font-size:14.5px">${esc(t.name)}</b><small class="note">${t.builtin?esc(t.body):'Uploaded format'}</small></button>`).join('')}
+function nBuild(){const t=nCur();return t?newsHTML(t):''}
+function newsHTML(t){
   const title=esc($('nTitle').value),ed=esc($('nEd').value),intro=esc($('nIntro').value);
-  let inner;
+  if(!t.builtin){const stories=srcs.map(s=>`<h3 style="color:#0f766e;margin:16px 0 4px;font-size:17px">${esc(s.title)}</h3><p style="margin:0">${esc(sum(s.text,2))}</p>`).join('');
+    return clean(String(t.body).replace(/\{Title\}/gi,()=>title).replace(/\{Edition\}/gi,()=>ed).replace(/\{Intro\}/gi,()=>intro).replace(/\{Stories\}/gi,()=>stories).replace(/\{Date\}/gi,()=>esc(new Date().toLocaleDateString('en-IN'))))}
+  const k=t.builtin;let inner;
   if(!srcs.length)inner='<p>Add at least one source.</p>';
-  else if(nSel=='brief')inner=`<p>${intro}</p><ul>${srcs.map(s=>`<li><b>${esc(s.title)}</b> - ${esc(sum(s.text,1))}</li>`).join('')}</ul>`;
-  else if(nSel=='spot')inner=`<p>${intro}</p><div class="grid2">${srcs.map(s=>`<article><h4>${esc(s.title)}</h4><div>${esc(sum(s.text,2))}</div></article>`).join('')}</div>`;
+  else if(k=='brief')inner=`<p>${intro}</p><ul>${srcs.map(s=>`<li><b>${esc(s.title)}</b> - ${esc(sum(s.text,1))}</li>`).join('')}</ul>`;
+  else if(k=='spot')inner=`<p>${intro}</p><div class="grid2">${srcs.map(s=>`<article><h4>${esc(s.title)}</h4><div>${esc(sum(s.text,2))}</div></article>`).join('')}</div>`;
   else inner=`<p>${intro}</p>${srcs.map(s=>`<article><h4>${esc(s.title)}</h4><div>${esc(sum(s.text,3))}</div></article>`).join('')}`;
   return `<div class="mast"><small>${ed}</small><h3>${title}</h3></div><div class="in">${inner}</div><div class="foot">Compiled from ${srcs.length} source${srcs.length==1?'':'s'} · reply to this mail to suggest a story</div>`;
 }
-function nShow(){$('nOut').innerHTML=nOn?nBuild():`<div class="in" style="color:#56676a;padding:40px 22px;text-align:center"><p style="margin:0">Pick a template and press <b>Generate newsletter</b>.</p></div>`;$('nMeta').textContent=nOn?nT.find(t=>t.id==nSel).name:''}
+function nShow(){$('nOut').innerHTML=nOn?nBuild():`<div class="in" style="color:#56676a;padding:40px 22px;text-align:center"><p style="margin:0">Pick a template and press <b>Generate newsletter</b>.</p></div>`;$('nMeta').textContent=nOn?nName():''}
 async function readFile(f){
   const ext=f.name.split('.').pop().toLowerCase();
   if(ext=='pdf'){
@@ -609,8 +733,95 @@ $('nAdd').addEventListener('click',()=>{const v=$('nText').value.trim();if(!v)re
 $('nSrcs').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b){srcs.splice(+b.dataset.x,1);nRenderSrcs();if(nOn)nShow()}});
 $('nTpls').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){nSel=b.dataset.t;nRenderTpls();if(nOn)nShow()}});
 ['nTitle','nEd','nIntro'].forEach(id=>$(id).addEventListener('input',()=>{if(nOn)nShow()}));
-$('nGen').addEventListener('click',()=>{if(!srcs.length){toast('Add a source first');return}nOn=true;nShow();stats.news++;store.set('stats2',stats);log(`Newsletter "${$('nTitle').value}" generated (${nT.find(t=>t.id==nSel).name})`);toast('Newsletter generated')});
+$('nGen').addEventListener('click',()=>{if(!srcs.length){toast('Add a source first');return}nOn=true;nShow();stats.news++;store.set('stats2',stats);log(`Newsletter "${$('nTitle').value}" generated (${nName()})`);toast('Newsletter generated')});
 $('nCopy').addEventListener('click',async()=>{if(!nOn){toast('Generate it first');return}try{await navigator.clipboard.writeText(`<div style="font-family:Arial,sans-serif;max-width:640px">${nBuild()}</div>`);toast('HTML copied - paste into Outlook')}catch(e){toast('Copy was blocked by the browser')}});
+
+/* ---------- ADMIN ---------- */
+let aSel=lib[0].id,aFilt='all',cHdr=[],cData=[],cMapSel=[],cFileName='';
+const newId=()=>'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function aRender(){
+  const q=norm($('aSearch').value);
+  const l=lib.filter(t=>(aFilt=='all'||t.type==aFilt)&&(!q||norm(t.name).includes(q)));
+  $('aList').innerHTML=l.length?l.map(t=>{const u=usedVars(t);return`<button class="ti ${t.id==aSel?'on':''}" data-id="${esc(t.id)}"><span class="tih"><b>${esc(t.name)}</b><span class="tag m">${TN[t.type]}</span></span><small>${t.builtin?'Built-in format':u.length?esc(u.map(k=>'{'+k+'}').join(' ')):'No variables'}</small>${t.type!='news'?`<small>To ${esc(t.to||'—')}${t.when?` · when ${esc(t.when)}`:''}</small>`:''}</button>`}).join(''):'<div class="empty">No templates match.</div>';
+  aEdit();
+}
+function aEdit(){
+  const t=lib.find(x=>x.id==aSel);if(!t){$('aEd').hidden=true;return}$('aEd').hidden=false;
+  $('eName').value=t.name;$('eType').value=t.type;$('eTo').value=t.to||'';$('eCc').value=t.cc||'';$('eWhen').value=t.when||'';$('eSubj').value=t.subject||'';$('eBody').value=t.body||'';
+  const news=t.type=='news';$('eMailF').hidden=news;$('eBody').disabled=!!t.builtin;$('eBuiltin').hidden=!t.builtin;
+  $('eBodyL').textContent=news?'Format HTML · use {Title} {Edition} {Intro} {Stories}':'Body · plain text or HTML';
+  $('eDel').disabled=!!t.builtin;aVarsChips();aPreview();
+}
+function aDraft(){const t=lib.find(x=>x.id==aSel);return{...t,name:$('eName').value.trim()||t.name,type:$('eType').value,to:$('eTo').value.trim(),cc:$('eCc').value.trim(),when:$('eWhen').value.trim(),subject:$('eSubj').value,body:t.builtin?t.body:$('eBody').value}}
+function aVarsChips(){
+  const d=aDraft(),used=usedVars(d),known=new Set(vars.map(v=>v.k.toLowerCase())),news=d.type=='news';
+  const pal=news?['Title','Edition','Intro','Stories']:vars.map(v=>v.k);
+  $('eVars').innerHTML=pal.map(k=>`<button class="chip ${used.includes(k)?'used':''}" data-v="${esc(k)}" title="Insert {${esc(k)}}">{${esc(k)}}</button>`).join('');
+  const unk=news?used.filter(k=>!['title','edition','intro','stories','date'].includes(k.toLowerCase())):used.filter(k=>!known.has(k.toLowerCase()));
+  $('eWarn').textContent=unk.length?`Not a known variable: ${unk.map(k=>'{'+k+'}').join(', ')}. Add it under Variables or fix the spelling.`:'';
+}
+function sampleRow(){if(rows.length){const r=rows.find(x=>mT&&rowCheck(x).ok)||rows[0];return r}return Object.fromEntries(vars.map(v=>[v.k.toLowerCase(),v.e||v.k]))}
+function aPreview(){
+  const d=aDraft();
+  if(d.type=='news'){$('ePrev').className='nl';$('ePrev').innerHTML=newsHTML(d);return}
+  const r=sampleRow();$('ePrev').className='mail';
+  $('ePrev').innerHTML=`<div class="mhd"><div><b>To</b><span>${esc(addr(d.to,r)||'—')}</span></div><div><b>CC</b><span>${esc(addr(d.cc,r)||'—')}</span></div>${d.when?`<div><b>When</b><span>Only rows with Status ${esc(d.when)}</span></div>`:''}<div class="subj">${esc(fill(d.subject,r))}</div></div><div class="mb">${bodyHTML(d.body,r)}</div>`;
+}
+function parseTpl(name,txt){
+  const ext=name.split('.').pop().toLowerCase(),base=name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim();
+  if(ext=='json'){const j=JSON.parse(txt);return(Array.isArray(j)?j:[j]).map(o=>({type:['mail','meet','news'].includes(o.type)?o.type:'mail',name:String(o.name||base),to:String(o.to||''),cc:String(o.cc||''),when:String(o.when||''),subject:String(o.subject||''),body:String(o.body||'')}))}
+  if((ext=='html'||ext=='htm')&&/\{Stories\}/i.test(txt))return[{type:'news',name:base,to:'',cc:'',when:'',subject:'',body:txt}];
+  const lines=txt.replace(/\r/g,'').split('\n'),h={};let i=0;
+  for(;i<lines.length;i++){const m=lines[i].match(/^(Type|Name|To|CC|When|Subject):\s*(.*)$/i);if(!m)break;h[m[1].toLowerCase()]=m[2].trim()}
+  const ty=(h.type||'').toLowerCase(),type=ty.startsWith('meet')?'meet':ty.startsWith('news')?'news':'mail';
+  return[{type,name:h.name||base,to:h.to||(type=='news'?'':'{DMEmail}'),cc:h.cc||'',when:h.when||'',subject:h.subject||base,body:lines.slice(i).join('\n').replace(/^\n+/,'')}];
+}
+$('aList').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){aSel=b.dataset.id;aRender()}});
+seg('aFilt',k=>{aFilt=k;aRender()});
+$('aSearch').addEventListener('input',aRender);
+['eName','eTo','eCc','eWhen','eSubj','eBody'].forEach(id=>$(id).addEventListener('input',()=>{aVarsChips();aPreview()}));
+$('eType').addEventListener('change',()=>{$('eMailF').hidden=$('eType').value=='news';aVarsChips();aPreview()});
+$('eVars').addEventListener('click',e=>{const c=e.target.closest('[data-v]');if(!c)return;const tgt=document.activeElement&&['eSubj','eTo','eCc'].includes(document.activeElement.id)?document.activeElement:$('eBody');if(tgt.disabled)return;const p=tgt.selectionStart??tgt.value.length;tgt.value=tgt.value.slice(0,p)+`{${c.dataset.v}}`+tgt.value.slice(tgt.selectionEnd??p);tgt.focus();aVarsChips();aPreview()});
+$('eVars').addEventListener('mousedown',e=>e.preventDefault());
+$('eSave').addEventListener('click',()=>{const i=lib.findIndex(x=>x.id==aSel);const d=aDraft();if(d.type!='news'&&!d.to){toast('Add a To address, e.g. {EmpEmail}');return}lib[i]=d;saveLib();aRender();log(`Template "${d.name}" updated`);toast('Template saved')});
+$('eDup').addEventListener('click',()=>{const d=aDraft();const c={...d,id:newId(),name:d.name+' (copy)'};if(c.builtin){delete c.builtin;c.body=NEWS_HTML}lib.push(c);aSel=c.id;saveLib();aRender();toast('Copy created - edit and save')});
+$('eDel').addEventListener('click',()=>{const t=lib.find(x=>x.id==aSel);if(!t||t.builtin)return;$('dlgT').textContent='Delete template';$('dlgMsg').textContent=`Delete "${t.name}"? Mailer and Newsletter will stop offering it.`;pending=()=>{lib=lib.filter(x=>x!=t);aSel=lib[0].id;saveLib();aRender();toast('Template deleted')};$('dlg').classList.add('open')});
+$('eUse').addEventListener('click',()=>{const t=lib.find(x=>x.id==aSel);if(t.type=='news'){nSel=t.id;nRenderTpls();nShow();location.hash='#newsletter';return}const want=t.type;if(mType!=want)document.querySelector(`#mType [data-k=${want}]`).click();mFillTpl(t.id);location.hash='#mailer'});
+$('aNew').addEventListener('click',()=>{const t={id:newId(),type:aFilt=='all'?'mail':aFilt,name:'New template',to:'{EmpEmail}',cc:'{DMEmail}',when:'',subject:'',body:''};if(t.type=='news'){t.to='';t.cc='';t.body=NEWS_HTML}lib.push(t);aSel=t.id;saveLib();aRender();$('eName').focus();$('eName').select()});
+$('aUp').addEventListener('change',async e=>{let n=0;for(const f of e.target.files){try{for(const t of parseTpl(f.name,await f.text())){t.id=newId();lib.push(t);aSel=t.id;n++}}catch(err){toast(`Couldn't read ${f.name}: ${err.message}`)}}e.target.value='';if(n){saveLib();aRender();log(`${n} template${n>1?'s':''} uploaded`);toast(`${n} template${n>1?'s':''} added`)}});
+$('aReset').addEventListener('click',()=>{$('dlgT').textContent='Restore default templates';$('dlgMsg').textContent='Replace the library with the default templates? Uploaded and edited templates will be removed.';pending=()=>{lib=JSON.parse(JSON.stringify(LIB_DEF));aSel=lib[0].id;saveLib();aRender();toast('Defaults restored')};$('dlg').classList.add('open')});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-edit]');if(a){aSel=a.dataset.edit;aFilt='all';$('aFilt').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.k=='all'));aRender()}});
+seg('aTab',k=>{$('aTpl').hidden=k!='tpl';$('aVars').hidden=k!='vars'});
+
+/* variables */
+function vRender(){
+  store.set('vars',vars);
+  const useCount=k=>lib.filter(t=>usedVars(t).some(u=>u.toLowerCase()==k.toLowerCase())).length;
+  $('vTbl').innerHTML=`<thead><tr><th>Variable</th><th>Meaning</th><th>Example</th><th>Used in</th><th></th></tr></thead><tbody>${vars.map((v,i)=>`<tr><td><code>{${esc(v.k)}}</code></td><td>${esc(v.m)}</td><td>${esc(v.e)}</td><td>${useCount(v.k)} templates</td><td>${i>=VARS_DEF.length?`<button class="sm" data-vx="${i}">Remove</button>`:''}</td></tr>`).join('')}</tbody>`;
+  if(cHdr.length)cRender();
+}
+$('vForm').addEventListener('submit',e=>{e.preventDefault();const k=$('vKey').value.trim().replace(/[^A-Za-z0-9]/g,'');if(!k)return;if(vars.some(v=>v.k.toLowerCase()==k.toLowerCase())){toast('That variable already exists');return}vars.push({k,m:$('vMean').value.trim()||'Custom field',e:''});$('vKey').value='';$('vMean').value='';vRender();toast(`{${k}} added`)});
+$('vTbl').addEventListener('click',e=>{const b=e.target.closest('[data-vx]');if(b){vars.splice(+b.dataset.vx,1);vRender()}});
+
+/* CSV check */
+function cLoad(text,name){const a=parseCSV(text.replace(/^﻿/,''));if(a.length<2){$('cName').textContent='No data rows found';return}cHdr=a[0].map(h=>h.trim());cData=a.slice(1);cMapSel=cHdr.map(h=>autoMap(h));cFileName=name;$('cName').textContent=`${name} · ${cData.length} rows`;cRender()}
+function cRows(){return cData.map(r=>Object.fromEntries(cHdr.map((h,i)=>[(cMapSel[i]||h).toLowerCase(),(r[i]||'').trim()])))}
+function cRender(){
+  const opts=['',...vars.map(v=>v.k)];
+  $('cMap').innerHTML=cHdr.map((h,i)=>`<div class="cm"><span><b>${esc(h)}</b><small>${esc(cData[0]?.[i]||'')}</small></span><select data-ci="${i}" aria-label="Map ${esc(h)}">${opts.map(o=>`<option value="${esc(o)}" ${o==cMapSel[i]?'selected':''}>${o?'{'+esc(o)+'}':'Not used'}</option>`).join('')}</select><span class="tag ${cMapSel[i]?'':'m'}">${cMapSel[i]?'Matched':'Ignored'}</span></div>`).join('');
+  const have=new Set(cMapSel.filter(Boolean).map(k=>k.toLowerCase())),rs=cRows();
+  $('cReady').innerHTML=lib.filter(t=>t.type!='news').map(t=>{const miss=usedVars(t).filter(k=>!have.has(k.toLowerCase())&&k.toLowerCase()!='sendtime');const keep=mT;mT=t;const n=rs.filter(r=>rowCheck(r).ok).length;mT=keep;return`<div class="ri neu"><div><b>${esc(t.name)}</b><small>${TN[t.type]} · ${miss.length?'Missing '+esc(miss.map(k=>'{'+k+'}').join(', ')):`${n} of ${rs.length} rows will receive it`}</small></div><span class="tag ${miss.length?'w':''}">${miss.length?'Needs columns':'Ready'}</span></div>`}).join('');
+  const sk=cMapSel.findIndex(k=>norm(k)=='status');
+  if(sk<0){$('cStat').innerHTML='<span class="note">Map a column to {Status} to see the status summary.</span>';$('cPend').innerHTML='';return}
+  const cnt={};rs.forEach(r=>{const s=r.status||'Blank';cnt[s]=(cnt[s]||0)+1});
+  $('cStat').innerHTML=Object.entries(cnt).map(([s,n])=>`<div class="sc neu"><b>${n}</b><span class="tag ${stCls(s)}">${esc(s)}</span></div>`).join('');
+  const pend=rs.filter(r=>r.actionpending);
+  $('cPend').innerHTML=pend.length?pend.map(r=>`<div class="ri neu"><span class="av">${esc((r.empname||'?')[0])}</span><div><b>${esc(r.empname||r.empemail||'Row')} · ${esc(r.actionpending)}</b><small>DM ${esc(r.dmname||'—')} · SPOC ${esc(r.spocname||'—')}${r.duedate?` · due ${esc(r.duedate)}`:''}</small></div><span class="tag ${stCls(r.status)}">${esc(r.status||'—')}</span></div>`).join(''):'<div class="empty">No pending actions in this file.</div>';
+}
+$('cMap').addEventListener('change',e=>{const s=e.target.closest('[data-ci]');if(s){cMapSel[+s.dataset.ci]=s.value;cRender()}});
+$('cFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>cLoad(rd.result,f.name);rd.readAsText(f);e.target.value=''});
+$('cSample').addEventListener('click',()=>cLoad(SAMPLE,'hr_cases_sample.csv'));
+$('cApply').addEventListener('click',()=>{if(!cHdr.length){toast('Upload a CSV first');return}mSet(mapRows([cHdr,...cData],cMapSel),cFileName);location.hash='#mailer';toast('File loaded in Mailer with your mapping')});
 
 /* ---------- TRACKER ---------- */
 const P=[{id:'a',name:'Aashriha'},{id:'b',name:'Revati'}];
@@ -654,7 +865,7 @@ function renderHome(){
   const base=[14,22,9,26,18,7],vals=[...base,stats.mail],mx=Math.max(...vals,1);
   $('bars').innerHTML=vals.map((v,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return`<div class="bar ${i==6?'today':''}" title="${v} mails"><i style="height:${Math.max(4,Math.round(v/mx*76))}px"></i><small>${i==6?'Today':esc(d.toLocaleDateString('en-IN',{weekday:'short'}).slice(0,3))}</small></div>`}).join('');
   $('wkTotal').textContent=vals.reduce((a,b)=>a+b,0);$('cMail').textContent=`${rows.length} recipients loaded`;
-  $('nlT').textContent=$('nTitle').value;$('nlE').textContent=$('nEd').value;$('nlTpl').textContent=nT.find(t=>t.id==nSel).name;
+  $('nlT').textContent=$('nTitle').value;$('nlE').textContent=$('nEd').value;$('nlTpl').textContent=nName();
   $('cNewsN').textContent=srcs.length;$('cNews').textContent=`${stats.news} generated`;
   const done=tasks.filter(t=>t.st=='done').length,pct=tasks.length?Math.round(done/tasks.length*100):0;
   $('ringArc').setAttribute('stroke-dasharray',`${pct} 100`);$('ringPct').textContent=pct+'%';
@@ -690,7 +901,7 @@ applyPrefs();
 const tm=new Date(Date.now()+864e5);
 $('mD').value=`${tm.getFullYear()}-${String(tm.getMonth()+1).padStart(2,'0')}-${String(tm.getDate()).padStart(2,'0')}`;$('mT').value='09:30';
 const dd=new Date(H(24));$('tDue').value=`${dd.getFullYear()}-${String(dd.getMonth()+1).padStart(2,'0')}-${String(dd.getDate()).padStart(2,'0')}T10:00`;
-mTplList();mLoad(SAMPLE,'sample_mail_list.csv');nRenderSrcs();nRenderTpls();nShow();tRender();route();
+mTplList();mLoad(SAMPLE,'hr_cases_sample.csv');nRenderSrcs();nRenderTpls();nShow();aRender();vRender();cLoad(SAMPLE,'hr_cases_sample.csv');tRender();route();
 }
 </script>
 </body>
