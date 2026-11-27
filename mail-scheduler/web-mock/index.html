@@ -349,6 +349,60 @@ code{font-size:13px;color:var(--td)}
 @media(max-width:600px){.obi{flex-wrap:wrap}.obi .tag{margin-left:50px}}
 
 .tr .obi{flex-wrap:wrap}.tr .obi .tag{margin-left:50px}
+
+/* tracker v2 */
+.fchips{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 4px}
+.fchip{flex:none;min-height:40px;padding:0 6px 0 14px;border-radius:999px;font-size:14px;font-weight:600;gap:10px}
+.fchip b{min-width:26px;height:26px;border-radius:999px;display:grid;place-items:center;font-size:12.5px;background:light-dark(#eef2f5,#1d2c33);color:var(--ink);padding:0 6px}
+:root .fchip.on,:root[data-style=classic] .fchip.on{background:var(--t);color:#fff;border-color:var(--t)}.fchip.on b{background:rgba(255,255,255,.25);color:#fff}
+.fchip.bad b{background:var(--warn);color:#fff}.fchip.hot b{background:#dc2626;color:#fff}
+.nzbar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:light-dark(#fff7ed,#3a2a14);border:1px solid light-dark(#fed7aa,#7c4a14);color:light-dark(#9a3412,#fdba74);flex-wrap:wrap}
+.nzbar span{flex:1;min-width:200px;color:var(--ink)}
+.board4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}
+.board4 .col{min-height:260px;transition:outline-color .15s}
+.board4 .col.over{outline:2px dashed var(--t);outline-offset:-6px}
+button.task{display:grid;gap:8px;text-align:left;width:100%;min-height:auto;padding:14px 14px 14px 18px;font-weight:500;cursor:pointer;align-items:start}
+button.task:hover{transform:translateY(-1px)}
+.task.dragging{opacity:.5}
+.task.pri-High::before{background:#dc2626}.task.pri-Low::before{background:light-dark(#94a3b8,#64748b)}.task.pri-Normal::before{background:var(--t2)}
+.trow{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.nz{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#dc2626;color:#fff;flex:none}
+.from{color:var(--mute)}.pl{font-weight:600;color:var(--ink)}
+.mini-i{font-size:12px;color:var(--mute);white-space:nowrap}.mini-i.run{color:var(--td);font-weight:600}
+.tag.s{background:light-dark(#fef3c7,#3a2c0b);color:light-dark(#92400e,#fcd34d)}
+.tag.pulse{animation:pl 1.4s ease-in-out infinite}
+@keyframes pl{50%{opacity:.6}}
+@media(prefers-reduced-motion:reduce){.tag.pulse{animation:none}}
+.prof.me{outline:2px solid var(--t);outline-offset:-2px}
+.rib{width:100%;text-align:left;min-height:auto;font-weight:500}
+.tbox{max-width:920px;max-height:calc(100vh - 32px);overflow:auto;padding:22px 24px}
+:root[data-style=classic] .tbox{background:light-dark(#fff,#16222a)}
+.ttl{font:500 clamp(20px,2.4vw,26px)/1.25 "Space Grotesk",sans-serif;border:0!important;box-shadow:none!important;padding:4px 0;background:transparent!important}
+.ttl:focus-visible{outline:2px solid var(--t);outline-offset:4px;border-radius:6px}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin-top:6px}
+.tside{border-left:1px solid var(--line);padding-left:22px}
+.cdbig{font:600 15px Inter,sans-serif;padding:12px 14px;border-radius:12px;text-align:center;background:light-dark(color-mix(in srgb,var(--t) 10%,#fff),#0f2e2b);color:var(--td)}
+.cdbig.w{background:light-dark(#fee2e2,#3b1414);color:light-dark(#b91c1c,#fca5a5)}.cdbig.s{background:light-dark(#fef3c7,#3a2c0b);color:light-dark(#92400e,#fcd34d)}.cdbig.m{background:light-dark(#f1f5f9,#1b2a31);color:var(--mute)}
+.segw{display:flex;flex-wrap:wrap}.segw button{flex:1 1 auto;justify-content:center;min-height:36px;padding:0 10px;font-size:13.5px}
+.ck{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:4px}
+.ck li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}
+.ck .check{margin:0;font-size:14.5px}.struck{text-decoration:line-through;color:var(--mute)}
+.xs{min-height:28px;width:28px;padding:0;justify-content:center;border-radius:8px;font-size:16px;box-shadow:none}
+.ckp{display:flex;align-items:center;gap:10px;margin-bottom:6px}.ckp .track{flex:1;height:8px}.ckp small{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.notes{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px;max-height:260px;overflow:auto}
+.notes li{display:flex;gap:10px;align-items:flex-start}.notes .av{width:30px;height:30px;font-size:12px}
+.notes small{color:var(--mute);font-size:12.5px}.notes small b{color:var(--ink)}.notes p{margin:2px 0 0;font-size:14.5px}
+.notes li.sys p{color:var(--mute);font-size:13.5px}.notes li.sys .dt{width:9px;height:9px;border-radius:50%;background:var(--line);margin:6px 10px 0 10px;flex:none}
+.timer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px}
+.timer b{font:700 22px "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.nudgeb{color:light-dark(#9a3412,#fdba74)}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.acts2 .p{grid-column:1/-1;justify-content:center}.acts2 button{justify-content:center}
+button.danger{color:light-dark(#b91c1c,#fca5a5)}
+@media(max-width:1180px){.board4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.tgrid{grid-template-columns:minmax(0,1fr)}.tside{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:8px;order:-1}.tbox{padding:18px}}
+@media(max-width:600px){.board4{grid-template-columns:minmax(0,1fr)}#tSearch{max-width:none!important;flex:1}}
+
+@media(max-width:600px){#v-tracker .tbar>.row{flex:1 1 100%}#v-tracker .tbar>.row:last-child{flex-wrap:nowrap}#tAdd{flex:none}.prof{padding:12px 14px;gap:12px}.prof .av{width:44px;height:44px;font-size:17px}.prof h4{font-size:17px}.prof .nums{gap:14px}.prof .nums b{font-size:18px}}
 </style>
 </head>
 <body>
@@ -361,6 +415,8 @@ code{font-size:13px;color:var(--td)}
   <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
   <symbol id="i-admin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
 </svg>
 <div class="shell">
@@ -506,17 +562,15 @@ code{font-size:13px;color:var(--td)}
 
 <!-- TRACKER -->
 <section class="view" id="v-tracker">
-  <div class="tbar glass"><div class="people" id="tPeople"></div><span class="note">Tasks are saved in this browser</span></div>
+  <div class="tbar glass">
+    <div class="row"><span class="note">Viewing as</span><div class="seg" id="tMe"><button data-k="a">Aashriha</button><button data-k="b">Revati</button></div></div>
+    <div class="row" style="flex:1;justify-content:flex-end"><input id="tSearch" placeholder="Search tasks" aria-label="Search tasks" style="max-width:240px"><button class="p" id="tAdd"><svg width="18" height="18"><use href="#i-plus"/></svg>Assign work</button></div>
+  </div>
+  <div class="nzbar" id="tNudge" hidden></div>
+  <div class="fchips" id="tChips"></div>
   <div class="profs" id="tProfs"></div>
-  <form class="addbar glass" id="tForm">
-    <div class="t"><label class="l" for="tTitle">New task</label><input id="tTitle" placeholder="e.g. Share Q4 access review list" required></div>
-    <div><label class="l" for="tOwner">Owner</label><select id="tOwner"></select></div>
-    <div><label class="l" for="tDue">Due</label><input type="datetime-local" id="tDue"></div>
-    <div><label class="l" for="tPri">Priority</label><select id="tPri"><option>Normal</option><option>High</option></select></div>
-    <button class="p" type="submit">Add task</button>
-  </form>
-  <div class="board" id="tBoard"></div>
-  <div class="panel glass"><h3>Reminders</h3><ul class="feed" id="tRem"></ul></div>
+  <div class="board4" id="tBoard"></div>
+  <p class="note" style="margin:0">Tip: drag a card to another column to change its status, or open it to update details.</p>
 </section>
 <!-- ADMIN -->
 <section class="view" id="v-admin">
@@ -585,6 +639,34 @@ Your case is {Status}. Pending: {ActionPending}.</pre>
   <div class="mdh"><div><h3 id="mdT">Mailer</h3><p class="note" id="mdSub" style="margin:2px 0 0"></p></div><button class="ib" id="mdX" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="mail" id="mdMail"></div>
   <div class="row" style="justify-content:flex-end" id="mdAct"></div>
+</div></div>
+<div class="dialog" id="tdlg" role="dialog" aria-modal="true" aria-labelledby="dHead"><div class="dbox glass tbox">
+  <div class="mdh"><span class="note" id="dHead">Task</span><button class="ib" id="dX" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <input id="dTitle" class="ttl" placeholder="What needs to be done?" aria-label="Task title">
+  <div class="tgrid">
+    <div class="tmain">
+      <label class="l" for="dDesc">Details</label><textarea id="dDesc" placeholder="Add context, links or what done looks like"></textarea>
+      <label class="l">Checklist</label><div class="ckp" id="dCkP"></div><ul class="ck" id="dCk"></ul>
+      <form class="row" id="dCkForm"><input id="dCkIn" placeholder="Add a checklist item" aria-label="New checklist item" style="flex:1;width:auto"><button class="sm" type="submit">Add</button></form>
+      <label class="l">Updates and activity</label>
+      <form class="row" id="dNoteForm"><input id="dNoteIn" placeholder="Write an update" aria-label="Write an update" style="flex:1;width:auto"><button class="sm p" type="submit">Post</button></form>
+      <ul class="notes" id="dNotes"></ul>
+    </div>
+    <div class="tside">
+      <div class="cdbig" id="dCd"></div>
+      <label class="l">Status</label><div class="seg segw" id="dSt"><button data-k="todo">To do</button><button data-k="doing">In progress</button><button data-k="blocked">Blocked</button><button data-k="done">Done</button></div>
+      <label class="l" for="dOwner">Assigned to</label><select id="dOwner"></select><small class="note" id="dBy"></small>
+      <label class="l" for="dDue">Due</label><input type="datetime-local" id="dDue">
+      <label class="l">Priority</label><div class="seg segw" id="dPri"><button data-k="Low">Low</button><button data-k="Normal">Normal</button><button data-k="High">High</button></div>
+      <div id="dExisting">
+        <label class="l">Time spent</label><div class="timer neu-in"><b id="dSpent">00:00:00</b><button class="sm" id="dRun">Start timer</button></div>
+        <button id="dNudge" class="nudgeb" style="margin-top:14px;width:100%;justify-content:center"><svg width="18" height="18"><use href="#i-bell"/></svg>Nudge</button>
+        <small class="note" id="dNudgeInfo" style="display:block;margin-top:6px"></small>
+        <div class="acts2"><button class="p" id="dDone">Mark done</button><button id="dArchive">Close task</button><button id="dDel" class="danger">Delete</button></div>
+      </div>
+      <div class="acts2" id="dCreateRow" hidden><button class="p" id="dCreate" style="width:100%;justify-content:center">Assign task</button></div>
+    </div>
+  </div>
 </div></div>
 <div class="toast glass" id="toast"></div>
 
@@ -885,39 +967,125 @@ $('cApply').addEventListener('click',()=>{if(!cHdr.length){toast('Upload a CSV f
 /* ---------- TRACKER ---------- */
 const P=[{id:'a',name:'Aashriha'},{id:'b',name:'Revati'}];
 const H=h=>{const d=new Date();d.setMinutes(0,0,0);d.setHours(d.getHours()+h);return d.getTime()};
-let tasks=store.get('tasks',null)||[
- {id:1,title:'Prepare WorkDesk demo for review',owner:'a',due:H(20),pri:'High',st:'todo'},
- {id:2,title:'Validate CSV columns for DM mail run',owner:'b',due:H(3),pri:'Normal',st:'doing'},
- {id:3,title:'Draft November newsletter intro',owner:'a',due:H(-2),pri:'Normal',st:'todo'},
- {id:4,title:'Book 1:1 slots with new joiners',owner:'b',due:H(44),pri:'Normal',st:'todo'},
- {id:5,title:'Close L1 automation retro notes',owner:'a',due:H(-26),pri:'Normal',st:'done'}];
-let who='all';
-const COLS=[{k:'todo',n:'To do'},{k:'doing',n:'In progress'},{k:'done',n:'Done'}];
-const nm=id=>P.find(p=>p.id==id).name;
-function dueTag(t){if(t.st=='done')return'<span class="tag m">Done</span>';const d=t.due-Date.now();if(!t.due)return'';if(d<0)return`<span class="tag w">Overdue · ${esc(fmt(new Date(t.due)))}</span>`;if(d<864e5)return`<span class="tag">Due ${esc(fmt(new Date(t.due)))}</span>`;return`<span class="tag m">${esc(fmt(new Date(t.due)))}</span>`}
-function tRender(){
-  store.set('tasks',tasks);
-  $('tPeople').innerHTML=[{id:'all',name:'Both'},...P].map(p=>`<button class="who ${who==p.id?'on':''}" data-w="${p.id}">${p.id=='all'?'<span class="av" style="background:var(--base);color:var(--td);box-shadow:inset 2px 2px 5px var(--sd),inset -2px -2px 5px var(--sl)">2</span>':`<span class="av ${p.id=='b'?'b':''}">${esc(p.name[0])}</span>`}${esc(p.name)} <span class="note">${tasks.filter(t=>t.st!='done'&&(p.id=='all'||t.owner==p.id)).length}</span></button>`).join('');
-  const eod=new Date();eod.setHours(23,59,59,999);
-  $('tProfs').innerHTML=P.map(p=>{const mine=tasks.filter(t=>t.owner==p.id),open=mine.filter(t=>t.st!='done');return`<div class="prof neu"><span class="av ${p.id=='b'?'b':''}">${esc(p.name[0])}</span><div><h4>${esc(p.name)}</h4><div class="nums"><span><b>${open.length}</b>open</span><span><b>${open.filter(t=>t.due&&t.due<=eod.getTime()).length}</b>due today</span><span><b>${open.filter(t=>t.due&&t.due<Date.now()).length}</b>overdue</span><span><b>${mine.filter(t=>t.st=='done').length}</b>done</span></div></div></div>`}).join('');
-  const vis=tasks.filter(t=>who=='all'||t.owner==who);
-  $('tBoard').innerHTML=COLS.map((c,ci)=>{const l=vis.filter(t=>t.st==c.k).sort((x,y)=>(x.due||9e15)-(y.due||9e15));return`<div class="col glass"><h4>${c.n}<span>${l.length}</span></h4>${l.map(t=>`<div class="task neu ${t.owner=='b'?'b':''} ${t.st=='done'?'done':''}"><b>${esc(t.title)}</b><div class="meta"><span class="av ${t.owner=='b'?'b':''}">${esc(nm(t.owner)[0])}</span>${esc(nm(t.owner))}${t.pri=='High'?' · <span style="color:var(--warn);font-weight:600">High</span>':''}</div><div class="meta">${dueTag(t)}</div><div class="acts">${ci>0?`<button class="sm" data-mv="${t.id}" data-d="-1">← ${COLS[ci-1].n}</button>`:''}${ci<2?`<button class="sm" data-mv="${t.id}" data-d="1">${COLS[ci+1].n} →</button>`:''}<button class="sm" data-del="${t.id}" aria-label="Delete task">Delete</button></div></div>`).join('')||'<div class="empty2">Nothing here</div>'}</div>`}).join('');
-  const up=tasks.filter(t=>t.st!='done'&&t.due).sort((a,b)=>a.due-b.due).slice(0,6);
-  $('tRem').innerHTML=up.length?up.map(t=>`<li><time>${t.due<Date.now()?'Overdue':esc(fmt(new Date(t.due)).split(',')[0])}</time><span><b>${esc(nm(t.owner))}</b> - ${esc(t.title)} ${dueTag(t)}</span></li>`).join(''):'<li>No upcoming reminders.</li>';
-  const open=tasks.filter(t=>t.st!='done');renderHome();
+const MIN=6e4;
+const T_SEED=[
+ {id:1,title:'Prepare WorkDesk demo for HR review',desc:'Walk HR through the dashboard, mailer, newsletter and tracker. Keep it to 15 minutes with sample data.',owner:'a',by:'b',due:H(20),pri:'High',st:'doing',spent:80*MIN,
+  check:[{t:'Finalise sample CSV',d:true},{t:'Rehearse the mailer flow',d:true},{t:'Prepare two backup screenshots',d:false}],
+  notes:[{who:'b',ts:Date.now()-150*MIN,t:'Please include the newsletter with the HR bulletin format.'},{who:'a',ts:Date.now()-90*MIN,t:'Added. Will share the link by tonight.'}],nudges:[]},
+ {id:2,title:'Validate CSV columns for DM mail run',desc:'Check the November DM file against the variable list in Admin. Flag any missing SPOC mail ids.',owner:'b',by:'a',due:H(3),pri:'Normal',st:'doing',spent:25*MIN,check:[{t:'Run CSV check in Admin',d:true},{t:'Fix missing SPOC mails',d:false}],
+  notes:[],nudges:[{from:'a',ts:Date.now()-40*MIN,seen:false}]},
+ {id:3,title:'Draft November newsletter intro',desc:'Two to three lines for the Topaz COE Monthly intro.',owner:'a',by:'a',due:H(-2),pri:'Normal',st:'todo',spent:0,check:[],notes:[],nudges:[{from:'b',ts:Date.now()-20*MIN,seen:false}]},
+ {id:4,title:'Book 1:1 slots with new joiners',desc:'Five joiners this month. Use the 1:1 connect meeting template.',owner:'b',by:'a',due:H(44),pri:'Normal',st:'todo',spent:0,check:[{t:'Get DM availability',d:false},{t:'Send invites from Mailer',d:false}],notes:[],nudges:[]},
+ {id:5,title:'Collect relieving documents from Divya Reddy',desc:'Waiting on DM approval before the documents can be shared.',owner:'b',by:'b',due:H(70),pri:'Low',st:'blocked',spent:10*MIN,check:[],notes:[{who:'b',ts:Date.now()-300*MIN,t:'Blocked: DM approval pending since Monday.'}],nudges:[]},
+ {id:6,title:'Close L1 automation retro notes',desc:'',owner:'a',by:'a',due:H(-26),pri:'Normal',st:'done',spent:45*MIN,check:[],notes:[],nudges:[]}];
+let tasks=store.get('tasks2',null)||T_SEED;
+let me=store.get('me','a'),tView='all',tQ='',tOpen=null,tNew=false;
+const COLS=[{k:'todo',n:'To do'},{k:'doing',n:'In progress'},{k:'blocked',n:'Blocked'},{k:'done',n:'Done'}];
+const nm=id=>(P.find(p=>p.id==id)||{name:'—'}).name;
+const other=id=>id=='a'?'b':'a';
+const av=(id,cls='')=>`<span class="av ${id=='b'?'b':''} ${cls}">${esc(nm(id)[0])}</span>`;
+const span=ms=>{const s=Math.max(0,Math.round(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;return d?`${d}d ${h}h`:h?`${h}h ${m}m`:m>=10?`${m}m`:`${m}m ${x}s`};
+const hms=ms=>{const s=Math.floor(ms/1000);return[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,'0')).join(':')};
+function cd(t){if(t.st=='done')return{c:'m',t:'Done'};if(!t.due)return{c:'m',t:'No due date'};const d=t.due-Date.now();if(d<0)return{c:'w',t:`Overdue by ${span(-d)}`};if(d<36e5)return{c:'w pulse',t:`Due in ${span(d)}`};if(d<864e5)return{c:'s',t:`Due in ${span(d)}`};return{c:'m',t:`Due ${fmt(new Date(t.due))}`}}
+const unseen=t=>(t.nudges||[]).filter(n=>!n.seen&&t.owner==me&&n.from!=me);
+const spentNow=t=>(t.spent||0)+(t.runAt?Date.now()-t.runAt:0);
+const tSave=()=>{store.set('tasks2',tasks)};
+function addNote(t,txt,who=me,sys=false){(t.notes=t.notes||[]).push({who,ts:Date.now(),t:txt,sys})}
+function tFiltered(){
+  const now=Date.now(),q=norm(tQ);
+  return tasks.filter(t=>!t.archived&&(!q||norm(t.title+' '+(t.desc||'')).includes(q))&&(
+    tView=='all'||(tView=='mine'&&t.owner==me)||(tView=='byme'&&t.by==me&&t.owner!=me)||
+    (tView=='soon'&&t.st!='done'&&t.due&&t.due>now&&t.due-now<864e5)||(tView=='late'&&t.st!='done'&&t.due&&t.due<now)||(tView=='nudge'&&unseen(t).length)));
 }
-$('tOwner').innerHTML=P.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
-$('tPeople').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){who=b.dataset.w;tRender()}});
-$('tBoard').addEventListener('click',e=>{const m=e.target.closest('[data-mv]'),d=e.target.closest('[data-del]');
-  if(m){const t=tasks.find(x=>x.id==m.dataset.mv),i=COLS.findIndex(c=>c.k==t.st)+ +m.dataset.d;t.st=COLS[i].k;if(t.st=='done')log(`${nm(t.owner)} completed "${t.title}"`);tRender()}
-  if(d){const t=tasks.find(x=>x.id==d.dataset.del);tasks=tasks.filter(x=>x!=t);tRender();toast('Task deleted')}});
-$('tForm').addEventListener('submit',e=>{e.preventDefault();const title=$('tTitle').value.trim();if(!title)return;const due=$('tDue').value?new Date($('tDue').value).getTime():null;tasks.push({id:Date.now(),title,owner:$('tOwner').value,due,pri:$('tPri').value,st:'todo'});log(`New task for ${nm($('tOwner').value)}: "${title}"`);$('tTitle').value='';tRender();toast(due?'Task added with reminder':'Task added')});
+function tRender(){
+  tSave();const now=Date.now(),open=tasks.filter(t=>!t.archived&&t.st!='done');
+  $('tMe').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k==me));
+  const cnt={all:tasks.filter(t=>!t.archived).length,mine:open.filter(t=>t.owner==me).length,byme:open.filter(t=>t.by==me&&t.owner!=me).length,soon:open.filter(t=>t.due&&t.due>now&&t.due-now<864e5).length,late:open.filter(t=>t.due&&t.due<now).length,nudge:tasks.filter(t=>unseen(t).length).length};
+  const lab={all:'All tasks',mine:'Assigned to me',byme:'Waiting on '+nm(other(me)),soon:'Due in 24h',late:'Overdue',nudge:'Nudges for me'};
+  $('tChips').innerHTML=Object.keys(lab).map(k=>`<button class="fchip ${tView==k?'on':''} ${k=='late'&&cnt[k]?'bad':''} ${k=='nudge'&&cnt[k]?'hot':''}" data-f="${k}">${esc(lab[k])}<b>${cnt[k]}</b></button>`).join('');
+  const nz=tasks.flatMap(t=>unseen(t).map(n=>({t,n})));
+  $('tNudge').hidden=!nz.length;
+  if(nz.length)$('tNudge').innerHTML=`<svg width="20" height="20"><use href="#i-bell"/></svg><span><b>${esc(nm(nz[0].n.from))} nudged you</b> about "${esc(nz[0].t.title)}"${nz.length>1?` and ${nz.length-1} more`:''} · ${esc(ago(nz[0].n.ts))}</span><button class="sm" data-open="${nz[0].t.id}">Open task</button>`;
+  const eod=new Date();eod.setHours(23,59,59,999);
+  $('tProfs').innerHTML=P.map(p=>{const mine=tasks.filter(t=>t.owner==p.id&&!t.archived),o=mine.filter(t=>t.st!='done');return`<div class="prof neu ${p.id==me?'me':''}">${av(p.id)}<div><h4>${esc(p.name)}${p.id==me?' <span class="tag m">You</span>':''}</h4><div class="nums"><span><b>${o.length}</b>open</span><span><b>${o.filter(t=>t.due&&t.due<=eod.getTime()).length}</b>due today</span><span><b>${o.filter(t=>t.due&&t.due<now).length}</b>overdue</span><span><b>${mine.filter(t=>t.st=='done').length}</b>done</span></div></div></div>`}).join('');
+  const vis=tFiltered();
+  $('tBoard').innerHTML=COLS.map(c=>{const l=vis.filter(t=>t.st==c.k).sort((x,y)=>(x.st=='done'?(y.due||0)-(x.due||0):(x.due||9e15)-(y.due||9e15)));return`<div class="col glass" data-col="${c.k}"><h4>${c.n}<span>${l.length}</span></h4>${l.map(tCard).join('')||'<div class="empty2">Nothing here</div>'}</div>`}).join('');
+  renderHome();
+}
+function tCard(t){const c=cd(t),ck=t.check||[],dn=ck.filter(x=>x.d).length,nz=unseen(t).length,run=!!t.runAt;
+  return`<button class="task neu pri-${esc(t.pri||'Normal')} ${t.st=='done'?'done':''}" data-open="${t.id}" draggable="true" data-drag="${t.id}">
+  <span class="trow"><b>${esc(t.title)}</b>${nz?'<span class="nz" title="You were nudged"><svg width="14" height="14"><use href="#i-bell"/></svg></span>':''}</span>
+  <span class="meta">${av(t.owner)}${esc(nm(t.owner))}${t.by!=t.owner?` <span class="from">from ${esc(nm(t.by))}</span>`:''}${t.pri!='Normal'?` · <span class="pl">${esc(t.pri)}</span>`:''}</span>
+  <span class="meta"><span class="tag ${c.c}" data-cd="${t.id}">${esc(c.t)}</span>${ck.length?`<span class="mini-i">✓ ${dn}/${ck.length}</span>`:''}${(t.notes||[]).filter(n=>!n.sys).length?`<span class="mini-i">${(t.notes||[]).filter(n=>!n.sys).length} update${(t.notes||[]).filter(n=>!n.sys).length==1?'':'s'}</span>`:''}${run?'<span class="mini-i run">● timer on</span>':''}</span></button>`}
+/* modal */
+function tShow(id){tNew=false;tOpen=tasks.find(x=>x.id==id);if(!tOpen)return;
+  let ch=false;(tOpen.nudges||[]).forEach(n=>{if(!n.seen&&tOpen.owner==me&&n.from!=me){n.seen=true;ch=true}});if(ch){tSave();tRender()}
+  tFill();$('tdlg').classList.add('open');setTimeout(()=>$('dX').focus(),30)}
+function tCreate(){tNew=true;tOpen={id:Date.now(),title:'',desc:'',owner:other(me),by:me,due:H(24),pri:'Normal',st:'todo',spent:0,check:[],notes:[],nudges:[]};tFill();$('tdlg').classList.add('open');setTimeout(()=>$('dTitle').focus(),30)}
+const dtl=ms=>{const d=new Date(ms-new Date(ms).getTimezoneOffset()*6e4);return d.toISOString().slice(0,16)};
+function tFill(){const t=tOpen;
+  $('dHead').textContent=tNew?'Assign work':'Task';$('dTitle').value=t.title;$('dDesc').value=t.desc||'';
+  $('dOwner').innerHTML=P.map(p=>`<option value="${p.id}" ${p.id==t.owner?'selected':''}>${esc(p.name)}${p.id==me?' (you)':''}</option>`).join('');
+  $('dBy').textContent=`Assigned by ${nm(t.by)}`;$('dDue').value=t.due?dtl(t.due):'';
+  $('dSt').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k==t.st));
+  $('dPri').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k==t.pri));
+  $('dExisting').hidden=tNew;$('dCreateRow').hidden=!tNew;
+  tCheckR();tNotesR();tTick();
+}
+function tCheckR(){const ck=tOpen.check||[],dn=ck.filter(x=>x.d).length;
+  $('dCkP').innerHTML=ck.length?`<span class="track neu-in"><i style="width:${Math.round(dn/ck.length*100)}%"></i></span><small>${dn} of ${ck.length}</small>`:'';
+  $('dCk').innerHTML=ck.map((x,i)=>`<li><label class="check" style="margin:0"><input type="checkbox" data-ck="${i}" ${x.d?'checked':''}><span class="${x.d?'struck':''}">${esc(x.t)}</span></label><button class="xs" data-ckx="${i}" aria-label="Remove item">×</button></li>`).join('')}
+function tNotesR(){const n=(tOpen.notes||[]).slice().reverse();
+  $('dNotes').innerHTML=n.length?n.map(x=>`<li class="${x.sys?'sys':''}">${x.sys?'<span class="dt"></span>':av(x.who)}<div><small><b>${esc(nm(x.who))}</b> · ${esc(ago(x.ts))}</small><p>${esc(x.t)}</p></div></li>`).join(''):'<li class="sys"><div><small>No updates yet.</small></div></li>'}
+function tTick(){
+  document.querySelectorAll('[data-cd]').forEach(el=>{const t=tasks.find(x=>x.id==el.dataset.cd);if(!t)return;const c=cd(t);el.textContent=c.t;el.className='tag '+c.c});
+  const now=Date.now();tasks.forEach(t=>{if(t.st!='done'&&!t.archived&&t.owner==me&&t.due&&t.due>now&&t.due-now<36e5&&!t._warned){t._warned=1;toast(`Due soon: "${t.title}" in ${span(t.due-now)}`)}});
+  if(!$('tdlg').classList.contains('open')||!tOpen)return;
+  const t=tOpen,c=cd(t);$('dCd').textContent=tNew?(t.due?`Due ${fmt(new Date(t.due))}`:'No due date'):c.t;$('dCd').className='cdbig '+c.c.replace('pulse','');
+  $('dSpent').textContent=hms(spentNow(t));$('dRun').textContent=t.runAt?'Stop timer':'Start timer';$('dRun').classList.toggle('p',!t.runAt);
+  const o=t.owner!=me&&t.st!='done';$('dNudge').hidden=tNew||!o;{const h=`<svg width="18" height="18"><use href="#i-bell"/></svg>Nudge ${esc(nm(t.owner))}`;if($('dNudge').dataset.h!=h){$('dNudge').innerHTML=h;$('dNudge').dataset.h=h}}
+  const last=(t.nudges||[]).slice(-1)[0];$('dNudgeInfo').textContent=last?`Last nudge ${ago(last.ts)} by ${nm(last.from)}${last.seen?' · seen':''}`:'';
+}
+setInterval(tTick,1000);
+function tUpd(fn,msg){if(!tOpen)return;fn(tOpen);if(!tNew){if(msg)addNote(tOpen,msg,me,true);tRender();tNotesR()}tTick()}
+const tClose=()=>{$('tdlg').classList.remove('open');tOpen=null;tNew=false};
+$('dX').addEventListener('click',tClose);
+$('tdlg').addEventListener('click',e=>{if(e.target.id=='tdlg')tClose()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('tdlg').classList.contains('open'))tClose()});
+$('dTitle').addEventListener('change',()=>tUpd(t=>t.title=$('dTitle').value.trim()||t.title));
+$('dDesc').addEventListener('change',()=>tUpd(t=>t.desc=$('dDesc').value));
+$('dOwner').addEventListener('change',()=>{const v=$('dOwner').value;tUpd(t=>{t.owner=v;t.by=me;t._warned=0},`Reassigned to ${nm(v)}`)});
+$('dDue').addEventListener('change',()=>{const v=$('dDue').value;tUpd(t=>{t.due=v?new Date(v).getTime():null;t._warned=0},v?`Due date set to ${fmt(new Date(v))}`:'Due date removed')});
+seg('dSt',k=>tUpd(t=>{if(k=='done'&&t.runAt){t.spent=spentNow(t);t.runAt=null}t.st=k},`Status changed to ${COLS.find(c=>c.k==k).n}`));
+seg('dPri',k=>tUpd(t=>t.pri=k,`Priority set to ${k}`));
+$('dCk').addEventListener('change',e=>{const c=e.target.closest('[data-ck]');if(c)tUpd(t=>t.check[+c.dataset.ck].d=c.checked);tCheckR()});
+$('dCk').addEventListener('click',e=>{const x=e.target.closest('[data-ckx]');if(x){tUpd(t=>t.check.splice(+x.dataset.ckx,1));tCheckR()}});
+$('dCkForm').addEventListener('submit',e=>{e.preventDefault();const v=$('dCkIn').value.trim();if(!v)return;tUpd(t=>(t.check=t.check||[]).push({t:v,d:false}));$('dCkIn').value='';tCheckR()});
+$('dNoteForm').addEventListener('submit',e=>{e.preventDefault();const v=$('dNoteIn').value.trim();if(!v)return;addNote(tOpen,v);$('dNoteIn').value='';if(!tNew){tRender();log(`${nm(me)} updated "${tOpen.title}"`)}tNotesR()});
+$('dRun').addEventListener('click',()=>tUpd(t=>{if(t.runAt){t.spent=spentNow(t);t.runAt=null}else{t.runAt=Date.now();if(t.st=='todo')t.st='doing'}}));
+$('dNudge').addEventListener('click',()=>{tUpd(t=>(t.nudges=t.nudges||[]).push({from:me,ts:Date.now(),seen:false}),`${nm(me)} nudged ${nm(tOpen.owner)}`);log(`${nm(me)} nudged ${nm(tOpen.owner)} about "${tOpen.title}"`);toast(`Nudge sent to ${nm(tOpen.owner)}`)});
+$('dDone').addEventListener('click',()=>{tUpd(t=>{if(t.runAt){t.spent=spentNow(t);t.runAt=null}t.st='done'},'Marked as done');log(`${nm(me)} completed "${tOpen.title}"`);toast('Task completed');tClose()});
+$('dArchive').addEventListener('click',()=>{tUpd(t=>{t.archived=true;if(t.st!='done')t.st='done'},'Task closed');toast('Task closed and archived');tClose()});
+$('dDel').addEventListener('click',()=>{const t=tOpen;tClose();$('dlgT').textContent='Delete task';$('dlgMsg').textContent=`Delete "${t.title}"? This can't be undone.`;pending=()=>{tasks=tasks.filter(x=>x!=t);tRender();toast('Task deleted')};$('dlg').classList.add('open')});
+$('dCreate').addEventListener('click',()=>{const t=tOpen;t.title=$('dTitle').value.trim();if(!t.title){toast('Give the task a title');$('dTitle').focus();return}t.desc=$('dDesc').value;t.owner=$('dOwner').value;t.due=$('dDue').value?new Date($('dDue').value).getTime():null;
+  addNote(t,`Assigned to ${nm(t.owner)} by ${nm(me)}`,me,true);tasks.push(t);tNew=false;tRender();log(`${nm(me)} assigned "${t.title}" to ${nm(t.owner)}`);toast(t.owner==me?'Task added':`Assigned to ${nm(t.owner)}`);tClose()});
+/* board events */
+$('tMe').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){me=b.dataset.k;store.set('me',me);tRender()}});
+$('tChips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){tView=b.dataset.f;tRender()}});
+$('tSearch').addEventListener('input',()=>{tQ=$('tSearch').value;tRender()});
+$('tAdd').addEventListener('click',tCreate);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){if(location.hash!='#tracker'&&b.closest('#v-home'))location.hash='#tracker';tShow(+b.dataset.open)}});
+$('tBoard').addEventListener('dragstart',e=>{const c=e.target.closest('[data-drag]');if(c){e.dataTransfer.setData('text/plain',c.dataset.drag);c.classList.add('dragging')}});
+$('tBoard').addEventListener('dragend',e=>{const c=e.target.closest('[data-drag]');if(c)c.classList.remove('dragging')});
+$('tBoard').addEventListener('dragover',e=>{const c=e.target.closest('[data-col]');if(c){e.preventDefault();c.classList.add('over')}});
+$('tBoard').addEventListener('dragleave',e=>{const c=e.target.closest('[data-col]');if(c&&!c.contains(e.relatedTarget))c.classList.remove('over')});
+$('tBoard').addEventListener('drop',e=>{const c=e.target.closest('[data-col]');if(!c)return;e.preventDefault();const t=tasks.find(x=>x.id==e.dataTransfer.getData('text/plain'));if(t&&t.st!=c.dataset.col){if(c.dataset.col=='done'&&t.runAt){t.spent=spentNow(t);t.runAt=null}t.st=c.dataset.col;addNote(t,`Status changed to ${COLS.find(x=>x.k==t.st).n}`,me,true);if(t.st=='done')log(`${nm(me)} completed "${t.title}"`)}tRender()});
 
 /* ---------- HOME ---------- */
 function renderHome(){
   const now=Date.now(),h=new Date().getHours();$('greet').textContent=`Good ${h<12?'morning':h<17?'afternoon':'evening'}, Aashriha & Revati`;
   $('today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
-  const open=tasks.filter(t=>t.st!='done'),over=open.filter(t=>t.due&&t.due<now).length,e=new Date();e.setHours(23,59,59,999);
+  const open=tasks.filter(t=>t.st!='done'&&!t.archived),over=open.filter(t=>t.due&&t.due<now).length,e=new Date();e.setHours(23,59,59,999);
   const dueT=open.filter(t=>t.due&&t.due<=e.getTime()).length;
   $('helloSub').textContent=`${open.length} open tasks, ${dueT} due today${over?` and ${over} overdue`:''}. ${rows.length} recipients are loaded for the next mail run.`;
   $('sMail').textContent=stats.mail;$('sInv').textContent=stats.inv||0;$('sNews').textContent=stats.news;$('sTask').textContent=open.length;$('sDue').textContent=`${dueT} due today`;
@@ -932,7 +1100,7 @@ function renderHome(){
   $('cTask').textContent=`${open.length} open`;$('cOver').textContent=over?`${over} overdue`:'Nothing overdue';
   const st=t=>t.due<now?'<span class="tag w">Overdue</span>':t.due<=e.getTime()?'<span class="tag">Today</span>':`<span class="tag m">${esc(new Date(t.due).toLocaleDateString('en-IN',{day:'numeric',month:'short'}))}</span>`;
   const up=open.filter(t=>t.due).sort((a,b)=>a.due-b.due).slice(0,4);
-  $('homeRem').innerHTML=up.length?up.map(t=>`<div class="ri neu"><span class="av ${t.owner=='b'?'b':''}">${esc(nm(t.owner)[0])}</span><div><b>${esc(t.title)}</b><small>${esc(nm(t.owner))} · ${esc(fmt(new Date(t.due)))}</small></div>${st(t)}</div>`).join(''):'<div class="empty">No upcoming reminders.</div>';
+  $('homeRem').innerHTML=up.length?up.map(t=>`<button class="ri neu rib" data-open="${t.id}"><span class="av ${t.owner=='b'?'b':''}">${esc(nm(t.owner)[0])}</span><div><b>${esc(t.title)}</b><small>${esc(nm(t.owner))} · ${esc(fmt(new Date(t.due)))}</small></div>${st(t)}</button>`).join(''):'<div class="empty">No upcoming reminders.</div>';
   $('team').innerHTML=P.map(p=>{const m=tasks.filter(t=>t.owner==p.id),o=m.filter(t=>t.st!='done');return`<div class="tmc neu"><div class="hd"><span class="av ${p.id=='b'?'b':''}">${esc(p.name[0])}</span><div><h4>${esc(p.name)}</h4><small>${o.filter(t=>t.st=='doing').length} in progress</small></div></div><div class="nums"><span class="neu-in"><b>${o.length}</b>open</span><span class="neu-in"><b>${o.filter(t=>t.due&&t.due<=e.getTime()).length}</b>today</span><span class="neu-in"><b>${m.length-o.length}</b>done</span></div></div>`}).join('');
   P.forEach((p,i)=>{$(i?'mB':'mA').textContent=`${tasks.filter(t=>t.owner==p.id&&t.st!='done').length} open tasks`});
   const f=feed.length?feed:[{t:now,msg:'Welcome to WorkDesk. Open a module to get started.'}];
@@ -959,7 +1127,6 @@ applyPrefs();
 /* ---------- init ---------- */
 const tm=new Date(Date.now()+864e5);
 $('mD').value=`${tm.getFullYear()}-${String(tm.getMonth()+1).padStart(2,'0')}-${String(tm.getDate()).padStart(2,'0')}`;$('mT').value='09:30';
-const dd=new Date(H(24));$('tDue').value=`${dd.getFullYear()}-${String(dd.getMonth()+1).padStart(2,'0')}-${String(dd.getDate()).padStart(2,'0')}T10:00`;
 mTplList();mLoad(SAMPLE,'hr_cases_sample.csv');nRenderSrcs();nRenderTpls();nShow();aRender();vRender();cLoad(SAMPLE,'hr_cases_sample.csv');obRender();tRender();route();
 }
 </script>
