@@ -333,6 +333,22 @@ code{font-size:13px;color:var(--td)}
 
 :root .chip.used,:root[data-style=classic] .chip.used{background:var(--t);color:#fff;border-color:var(--t)}
 #aFilt button{padding:0 12px}
+
+/* mailers list + popup */
+.obh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.obh h3{font-size:17px}
+.obh .seg button{min-height:34px;padding:0 12px;font-size:13.5px}
+.oblist{display:grid;gap:8px;max-height:420px;overflow:auto;padding:2px}
+.obi{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:14px;min-height:60px;font-weight:500;width:100%}
+.obic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;background:light-dark(#e0f2fe,#0c2b3d);color:light-dark(#0369a1,#7dd3fc)}
+.obic.mt{background:light-dark(#fef3c7,#3a2c0b);color:light-dark(#b45309,#fcd34d)}
+.obt{flex:1;min-width:0;display:grid}.obt b{font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.obt small{color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#homeOb{max-height:none}
+.mbox{max-width:640px;max-height:calc(100vh - 32px);overflow:auto}
+.mdh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+:root[data-style=classic] .mbox{background:light-dark(#fff,#16222a)}
+@media(max-width:600px){.obi{flex-wrap:wrap}.obi .tag{margin-left:50px}}
+
+.tr .obi{flex-wrap:wrap}.tr .obi .tag{margin-left:50px}
 </style>
 </head>
 <body>
@@ -415,6 +431,7 @@ code{font-size:13px;color:var(--td)}
       <div class="mfoot"><span id="cTask"></span><span id="cOver"></span></div>
     </a>
 
+    <div class="panel glass s12"><h3>Upcoming mailers <a href="#mailer">Open Mailer</a></h3><div class="oblist" id="homeOb"></div></div>
     <div class="panel glass s5 rem"><h3>Upcoming reminders <a href="#tracker">View board</a></h3><div class="rl" id="homeRem"></div></div>
     <div class="panel glass s4 act"><h3>Recent activity</h3><ul class="feed" id="feed"></ul></div>
     <div class="panel glass s3"><h3>Team</h3><div class="tm" id="team"></div></div>
@@ -457,7 +474,7 @@ code{font-size:13px;color:var(--td)}
         <div class="mb" id="pBody"></div>
       </div>
       <div class="warn" id="mWarn"></div>
-      <div><h3 style="font-size:17px;margin-bottom:8px">Outbox</h3><ul class="log" id="mLog"></ul><div class="empty" id="mEmpty">Nothing sent or scheduled yet.</div></div>
+      <div><div class="obh"><h3>Mailers</h3><div class="seg" id="obF"><button class="on" data-k="up">Upcoming</button><button data-k="sent">Sent</button><button data-k="all">All</button></div></div><div class="oblist" id="mLog"></div></div>
     </div>
   </div>
 </section>
@@ -564,6 +581,11 @@ Your case is {Status}. Pending: {ActionPending}.</pre>
 </div>
 
 <div class="dialog" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="dbox glass"><h3 id="dlgT">Confirm</h3><p id="dlgMsg" style="margin:0"></p><div class="row" style="justify-content:flex-end"><button id="no">Cancel</button><button class="p" id="yes">Continue</button></div></div></div>
+<div class="dialog" id="mdlg" role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="dbox glass mbox">
+  <div class="mdh"><div><h3 id="mdT">Mailer</h3><p class="note" id="mdSub" style="margin:2px 0 0"></p></div><button class="ib" id="mdX" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="mail" id="mdMail"></div>
+  <div class="row" style="justify-content:flex-end" id="mdAct"></div>
+</div></div>
 <div class="toast glass" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -678,7 +700,9 @@ $('mGo').addEventListener('click',()=>{
   $('dlgT').textContent='Confirm';$('dlgMsg').textContent=$('mRev').checked?`${ok.length} ${noun} will open in Outlook for review${skip?`, ${skip} skipped`:''}.`:mType=='meet'?`${ok.length} meeting invites will be sent${skip?`, ${skip} skipped`:''}.`:`${ok.length-sch} sent now, ${sch} scheduled${skip?`, ${skip} skipped (status or address)`:''}.`;
   pending=()=>{
     const items=ch.map(({r,c})=>{if(!c.ok)return{to:c.to||r.empname||'(row)',s:`Skipped · ${c.why}`,k:'m'};const w=rT(r);if($('mRev').checked)return{to:c.to,s:'Opened for review',k:'k'};if(mType=='meet')return{to:c.to,s:`Invite ${fmt(w||g)}`,k:''};return{to:c.to,s:w?`Scheduled ${fmt(w)}`:'Sent',k:w?'':'k'}});
-    $('mLog').innerHTML=items.map(x=>`<li><span>${esc(x.to)}</span><span class="tag ${x.k}">${esc(x.s)}</span></li>`).join('')+$('mLog').innerHTML;$('mEmpty').hidden=true;
+    const subj=$('mSubj').value,body=$('mBody').value,rev=$('mRev').checked;
+    ok.forEach(({r,c})=>{const w=rT(r),at=mType=='meet'?(w||g):w;outbox.unshift({id:newId(),type:mType,tpl:mT.name,name:r.empname||'',to:c.to,cc:c.cc,subject:fill(subj,r),html:bodyHTML(body,r),when:at?at.getTime():Date.now(),st:rev?'Review':mType=='meet'?'Invite':w?'Scheduled':'Sent',dur:mType=='meet'?$('mDur').value:'',loc:mType=='meet'?$('mLoc').value:''})});
+    if(skip)toast(`${skip} row${skip>1?'s':''} skipped (status or address)`);obSave();
     if(mType=='meet')stats.inv=(stats.inv||0)+ok.length;else stats.mail+=ok.length;store.set('stats2',stats);log(`${ok.length} ${mType=='meet'?'meeting invites':'mails'} queued with "${mT.name}"`);toast('Done - see the Outbox');
   };
   $('dlg').classList.add('open');$('yes').focus();
@@ -735,6 +759,41 @@ $('nTpls').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(
 ['nTitle','nEd','nIntro'].forEach(id=>$(id).addEventListener('input',()=>{if(nOn)nShow()}));
 $('nGen').addEventListener('click',()=>{if(!srcs.length){toast('Add a source first');return}nOn=true;nShow();stats.news++;store.set('stats2',stats);log(`Newsletter "${$('nTitle').value}" generated (${nName()})`);toast('Newsletter generated')});
 $('nCopy').addEventListener('click',async()=>{if(!nOn){toast('Generate it first');return}try{await navigator.clipboard.writeText(`<div style="font-family:Arial,sans-serif;max-width:640px">${nBuild()}</div>`);toast('HTML copied - paste into Outlook')}catch(e){toast('Copy was blocked by the browser')}});
+
+/* ---------- MAILERS LIST (upcoming / sent) ---------- */
+const AT=(d,h,m)=>{const x=new Date();x.setDate(x.getDate()+d);x.setHours(h,m,0,0);return x.getTime()};
+const OB_SEED=[
+ {id:'o1',type:'mail',tpl:'Pending action follow-up',name:'Mahesh Varma',to:'mahesh.varma@company.com',cc:'kiran.dm@company.com; arjun.spoc@company.com',subject:'Action pending: Update project allocation in portal',html:'Hi Mahesh Varma,<br><br>Your case is currently marked Pending. The action pending from you is:<br>Update project allocation in portal (due by 2026-12-02).<br><br>If you need help, please reach out to your SPOC Arjun (arjun.spoc@company.com). Kiran is copied for visibility.<br><br>Regards,<br>Aashriha<br>HR Operations',when:AT(1,9,30),st:'Scheduled'},
+ {id:'o2',type:'meet',tpl:'SPOC follow-up call',name:'Divya Reddy',to:'arjun.spoc@company.com',cc:'divya.reddy@company.com; lakshmi.dm@company.com',subject:'Follow-up: Share relieving documents - Divya Reddy',html:'Hi Arjun,<br><br>A short call to close the pending action for Divya Reddy (101045): Share relieving documents, due 2026-12-05. Current status: On hold.<br><br>Regards,<br>Aashriha',when:AT(1,15,0),st:'Invite',dur:'30 min',loc:'Microsoft Teams'},
+ {id:'o3',type:'mail',tpl:'DM status update',name:'Farhan Ali',to:'suresh.dm@company.com',cc:'meena.spoc@company.com',subject:'Status of Farhan Ali (101233): Pending',html:'Hi Suresh,<br><br>Quick update on Farhan Ali (101233):<br>Status: Pending<br>Action pending: Complete mandatory POSH training<br>Due by: 2026-12-01<br><br>Meena (SPOC) is copied for follow-up.<br><br>Regards,<br>Aashriha<br>HR Operations',when:AT(3,10,0),st:'Scheduled'},
+ {id:'o4',type:'mail',tpl:'Employee details to DM',name:'Sneha Rao',to:'priya.dm@company.com',cc:'sneha.rao@company.com',subject:'Employee details - Sneha Rao (100567)',html:'Hi Priya,<br><br>Please find the details below:<br>Employee: Sneha Rao<br>Emp ID: 100567<br>Mail: sneha.rao@company.com<br><br>Regards,<br>Aashriha',when:AT(0,11,15),st:'Sent'},
+ {id:'o5',type:'mail',tpl:'Pending action follow-up',name:'Anil Kumar',to:'anil.kumar@company.com',cc:'ravi.dm@company.com; meena.spoc@company.com',subject:'Action pending: Submit access review form',html:'Hi Anil Kumar,<br><br>Your case is currently marked Pending. The action pending from you is:<br>Submit access review form (due by 2026-11-30).<br><br>If you need help, please reach out to your SPOC Meena (meena.spoc@company.com). Ravi is copied for visibility.<br><br>Regards,<br>Aashriha<br>HR Operations',when:AT(0,10,5),st:'Sent'}];
+let outbox=store.get('outbox',null)||OB_SEED,obFilt='up',obOpen=null;
+const isUp=o=>(o.st=='Scheduled'||o.st=='Invite')&&o.when>Date.now();
+const obTag=o=>o.st=='Cancelled'?'<span class="tag m">Cancelled</span>':isUp(o)?`<span class="tag">${o.type=='meet'?'Invite':'Scheduled'} · ${esc(fmt(new Date(o.when)))}</span>`:o.st=='Review'?'<span class="tag k">Opened for review</span>':`<span class="tag k">${o.type=='meet'?'Invite sent':'Sent'} · ${esc(fmt(new Date(o.when)))}</span>`;
+const obItem=o=>`<button class="obi" data-ob="${esc(o.id)}"><span class="obic ${o.type=='meet'?'mt':''}"><svg width="18" height="18"><use href="${o.type=='meet'?'#i-cal':'#i-mail'}"/></svg></span><span class="obt"><b>${esc(o.subject)}</b><small>To ${esc(o.to)} · ${esc(o.tpl)}</small></span>${obTag(o)}</button>`;
+function obSave(){store.set('outbox',outbox);obRender()}
+function obRender(){
+  const l=outbox.filter(o=>obFilt=='all'||(obFilt=='up'?isUp(o):!isUp(o))).sort((a,b)=>obFilt=='up'?a.when-b.when:b.when-a.when);
+  $('mLog').innerHTML=l.length?l.map(obItem).join(''):`<div class="empty">${obFilt=='up'?'No upcoming mailers. Schedule one to see it here.':'Nothing here yet.'}</div>`;
+  const up=outbox.filter(isUp).sort((a,b)=>a.when-b.when).slice(0,5);
+  $('homeOb').innerHTML=up.length?up.map(obItem).join(''):'<div class="empty">No upcoming mailers.</div>';
+}
+function obShow(id){const o=outbox.find(x=>x.id==id);if(!o)return;obOpen=o;
+  $('mdT').textContent=o.type=='meet'?'Meeting invite':'Mail';$('mdSub').textContent=`${o.tpl}${o.name?' · '+o.name:''}`;
+  $('mdMail').innerHTML=`<div class="mhd"><div><b>To</b><span>${esc(o.to)}</span></div><div><b>CC</b><span>${esc(o.cc||'—')}</span></div><div><b>When</b><span>${obTag(o)}</span></div><div class="subj">${esc(o.subject)}</div></div>${o.type=='meet'?`<div class="meet"><b>${esc(fmt(new Date(o.when)))} · ${esc(o.dur||'30 min')}</b><span>${esc(o.loc||'Microsoft Teams')}</span></div>`:''}<div class="mb">${clean(o.html)}</div>`;
+  $('mdAct').innerHTML=isUp(o)?'<button id="mdCancel">Cancel</button><button id="mdNow" class="p">Send now</button>':'<button id="mdClose" class="p">Close</button>';
+  $('mdlg').classList.add('open');$('mdX').focus()}
+const mdClose=()=>{$('mdlg').classList.remove('open');obOpen=null};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ob]');if(b)obShow(b.dataset.ob)});
+$('mdX').addEventListener('click',mdClose);
+$('mdlg').addEventListener('click',e=>{if(e.target.id=='mdlg')mdClose()});
+$('mdAct').addEventListener('click',e=>{const o=obOpen;if(!o)return;
+  if(e.target.id=='mdCancel'){o.st='Cancelled';log(`Cancelled "${o.subject}"`);obSave();mdClose();toast('Scheduled mailer cancelled')}
+  if(e.target.id=='mdNow'){o.st=o.type=='meet'?'Invite':'Sent';o.when=Date.now();log(`Sent "${o.subject}" now`);obSave();mdClose();toast(o.type=='meet'?'Invite sent':'Mail sent')}
+  if(e.target.id=='mdClose')mdClose()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')mdClose()});
+seg('obF',k=>{obFilt=k;obRender()});
 
 /* ---------- ADMIN ---------- */
 let aSel=lib[0].id,aFilt='all',cHdr=[],cData=[],cMapSel=[],cFileName='';
@@ -901,7 +960,7 @@ applyPrefs();
 const tm=new Date(Date.now()+864e5);
 $('mD').value=`${tm.getFullYear()}-${String(tm.getMonth()+1).padStart(2,'0')}-${String(tm.getDate()).padStart(2,'0')}`;$('mT').value='09:30';
 const dd=new Date(H(24));$('tDue').value=`${dd.getFullYear()}-${String(dd.getMonth()+1).padStart(2,'0')}-${String(dd.getDate()).padStart(2,'0')}T10:00`;
-mTplList();mLoad(SAMPLE,'hr_cases_sample.csv');nRenderSrcs();nRenderTpls();nShow();aRender();vRender();cLoad(SAMPLE,'hr_cases_sample.csv');tRender();route();
+mTplList();mLoad(SAMPLE,'hr_cases_sample.csv');nRenderSrcs();nRenderTpls();nShow();aRender();vRender();cLoad(SAMPLE,'hr_cases_sample.csv');obRender();tRender();route();
 }
 </script>
 </body>
