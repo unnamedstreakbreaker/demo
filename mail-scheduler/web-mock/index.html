@@ -267,6 +267,25 @@ tbody tr{cursor:pointer}
 :root[data-style=classic] .col{background:light-dark(#f6f8fa,#121d22)}
 :root[data-style=classic] .mod:hover{box-shadow:0 10px 24px -12px rgba(16,24,40,.25)}
 :root[data-style=classic] .dialog{-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* overlap fixes: cards adapt to their own width */
+.mod{container-type:inline-size}
+.bar small{white-space:nowrap;overflow:hidden;max-width:100%}
+.paper h4{overflow-wrap:anywhere}
+@container (max-width:380px){.paper{grid-template-columns:minmax(0,1fr)}.paper .sheet{display:none}.bars{gap:5px;padding:10px 8px 0}.bar small{font-size:10.5px}.mfoot{flex-direction:column;align-items:flex-start;gap:2px}}
+@container (max-width:330px){.trk{grid-template-columns:minmax(0,1fr);height:auto;justify-items:center}.pb{width:100%}}
+@media(max-width:1180px) and (min-width:901px){.mod{grid-column:span 6}.modt{grid-column:span 12}}
+.side{overflow-y:auto}
+
+@media(max-width:1180px) and (min-width:601px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.kpi .ic{margin-bottom:4px}}
+@media(max-width:1180px){.tool{grid-template-columns:minmax(0,1fr)}.tr{border-left:0;border-top:1px solid var(--gb)}.addbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.addbar .t{grid-column:1/-1}.addbar button{grid-column:1/-1;justify-content:center}}
+@media(max-width:860px){.navl a span{display:none}.navl a{padding:0 14px}}
+.task .tag,.ri .tag{white-space:normal;text-align:center}
+#tRem li{flex-wrap:wrap}
+
+.top{position:relative;z-index:6}.topwrap{position:static}
+.pop{right:14px}
+@media(max-width:600px){.top{flex-wrap:nowrap;align-items:flex-start}.topr{flex:none}.pop{left:12px;right:12px;width:auto}}
 </style>
 </head>
 <body>
@@ -340,7 +359,7 @@ tbody tr{cursor:pointer}
       <div class="paper neu-in"><div><h4 id="nlT"></h4><small id="nlE"></small><div style="margin-top:8px"><span class="tag" id="nlTpl"></span></div></div><div class="sheet"><div class="m"></div><i></i><div class="g"><i></i><i></i></div><i style="width:70%"></i></div></div>
       <div class="mfoot"><span><b id="cNewsN">0</b> sources ready</span><span id="cNews"></span></div>
     </a>
-    <a class="mod glass s4" href="#tracker">
+    <a class="mod glass s4 modt" href="#tracker">
       <div class="mh2"><div><h3>Team Tracker</h3><p>Shared tasks and reminders</p></div><span class="go neu"><svg width="18" height="18"><use href="#i-arrow"/></svg></span></div>
       <div class="trk"><div class="ring neu"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--line)" stroke-width="3.5"/><circle id="ringArc" cx="18" cy="18" r="15.5" fill="none" stroke="url(#rg)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0 100" pathLength="100"/><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" style="stop-color:var(--t2)"/><stop offset="1" style="stop-color:var(--t)"/></linearGradient></defs></svg><div><b id="ringPct">0%</b><small>done</small></div></div>
         <div class="pb" id="pBars"></div></div>
